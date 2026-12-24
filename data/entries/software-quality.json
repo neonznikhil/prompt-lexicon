@@ -1,0 +1,1673 @@
+[
+  {
+    "slug": "idempotent",
+    "term": "Idempotent",
+    "aliases": [
+      "idempotence",
+      "idempotency"
+    ],
+    "domain": "software",
+    "type": "constraint",
+    "tags": [
+      "build",
+      "debug",
+      "test"
+    ],
+    "summary": "An operation whose result is unchanged when repeated; retrying it never creates duplicates or extra side effects.",
+    "body": "Ask for idempotent behaviour when a request, job, or command may run more than once. It forces a stable target state instead of append-only behaviour, which matters for retries, replays, caches, and recovery scripts.",
+    "why": "Idempotence is a checkable property with a clear test: run twice, compare state. It converts vague 'safe to retry' requests into a concrete acceptance criterion.",
+    "useWhen": [
+      "A handler or job may be retried after timeout or crash.",
+      "You want replay, sync, or re-run commands that do not accumulate duplicates."
+    ],
+    "example": {
+      "weak": "Make the import safe to rerun.",
+      "strong": "Make the import idempotent: rerunning it on the same input must leave the database in the same state, with no duplicate rows."
+    },
+    "sources": [
+      {
+        "title": "Idempotence (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Idempotence"
+      }
+    ],
+    "related": [
+      "deterministic",
+      "side-effect",
+      "pure-function"
+    ]
+  },
+  {
+    "slug": "deterministic",
+    "term": "Deterministic",
+    "aliases": [
+      "determinism"
+    ],
+    "domain": "software",
+    "type": "constraint",
+    "tags": [
+      "build",
+      "debug",
+      "test"
+    ],
+    "summary": "The same input always produces the same output and passes through the same states, with no hidden timing or randomness.",
+    "body": "Use deterministic to remove clocks, random seeds, unordered iteration, and shared mutable state from the behaviour. It is the property behind reproducible tests, stable caches, and replayable failures.",
+    "why": "Determinism is checkable and lets the model plan fixes: sort inputs, inject a seed, pin time. Vague requests for 'reliable' code give it nothing concrete to verify.",
+    "useWhen": [
+      "A bug reproduces only sometimes and ordering or timing is suspected.",
+      "You need reproducible tests, fixtures, or replays."
+    ],
+    "example": {
+      "weak": "Sort these records, it sometimes gives a weird order.",
+      "strong": "Sort these records deterministically by created_at then id so equal timestamps never reorder between runs."
+    },
+    "sources": [
+      {
+        "title": "Deterministic algorithm (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Deterministic_algorithm"
+      }
+    ],
+    "related": [
+      "idempotent",
+      "pure-function",
+      "side-effect"
+    ]
+  },
+  {
+    "slug": "pure-function",
+    "term": "Pure function",
+    "aliases": [
+      "purely functional",
+      "referentially transparent"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "build",
+      "review",
+      "test"
+    ],
+    "summary": "A function whose result depends only on its arguments and which has no side effects.",
+    "body": "Asking for pure functions separates computation from mutation, I/O, and global state. They are easier to test, memoise, and reason about, and they compose without hidden ordering constraints.",
+    "why": "Purity is a binary, checkable property. It gives the model a concrete target instead of a generic 'clean code' request.",
+    "useWhen": [
+      "You want logic that is easy to unit test in isolation.",
+      "You are refactoring stateful code into testable pieces."
+    ],
+    "example": {
+      "weak": "Make this helper testable.",
+      "strong": "Refactor this helper into a pure function that takes all inputs as parameters and returns the result without mutating state."
+    },
+    "sources": [
+      {
+        "title": "Pure function (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Pure_function"
+      }
+    ],
+    "related": [
+      "side-effect",
+      "deterministic",
+      "idempotent"
+    ]
+  },
+  {
+    "slug": "side-effect",
+    "term": "Side effect",
+    "aliases": [
+      "side effects",
+      "observable effect"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "build",
+      "debug",
+      "review"
+    ],
+    "summary": "Any observable effect of an operation beyond returning a value, such as mutation, I/O, or changing external state.",
+    "body": "Name side effects explicitly when asking for changes so the model knows which observable behaviours must be preserved. It helps separate safe refactoring from behaviour changes.",
+    "why": "Side effects are concrete and countable: mutation, I/O, global state. Listing them is more actionable than asking for 'clean' code.",
+    "useWhen": [
+      "You are refactoring code and must preserve external behaviour.",
+      "You need to audit what a function actually changes."
+    ],
+    "example": {
+      "weak": "Refactor this without breaking anything.",
+      "strong": "Refactor this while keeping its side effects identical: the same database writes, log lines, and returned value."
+    },
+    "sources": [
+      {
+        "title": "Side effect (computer science) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Side_effect_(computer_science)"
+      }
+    ],
+    "related": [
+      "pure-function",
+      "idempotent",
+      "deterministic"
+    ]
+  },
+  {
+    "slug": "immutable",
+    "term": "Immutable",
+    "aliases": [
+      "immutability",
+      "immutable object"
+    ],
+    "domain": "software",
+    "type": "constraint",
+    "tags": [
+      "build",
+      "review",
+      "secure"
+    ],
+    "summary": "State that cannot be modified after creation; new values are produced by creating new objects.",
+    "body": "Ask for immutable data when shared state, concurrency, or auditability matters. It removes accidental mutation and makes data flow explicit.",
+    "why": "Immutability is a precise, checkable constraint. It prevents a class of bugs that 'be careful' cannot.",
+    "useWhen": [
+      "Shared data is passed between threads or components.",
+      "You want simpler reasoning about state changes."
+    ],
+    "example": {
+      "weak": "Don't let this object change.",
+      "strong": "Make this value object immutable: all fields read-only and updates return a new instance."
+    },
+    "sources": [
+      {
+        "title": "Immutable object (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Immutable_object"
+      }
+    ],
+    "related": [
+      "stateless",
+      "pure-function",
+      "side-effect"
+    ]
+  },
+  {
+    "slug": "stateless",
+    "term": "Stateless",
+    "aliases": [
+      "statelessness"
+    ],
+    "domain": "software",
+    "type": "constraint",
+    "tags": [
+      "build",
+      "optimize",
+      "design"
+    ],
+    "summary": "A component that keeps no session state between requests; each request carries everything needed.",
+    "body": "Use stateless to simplify scaling, retries, and recovery. It pushes session state into explicit inputs or storage rather than hidden memory.",
+    "why": "Statelessness is concrete and testable: restart the service and verify a request still works. It removes hidden coupling to process memory.",
+    "useWhen": [
+      "You are designing a service that must scale horizontally.",
+      "You want requests to be independently reproducible."
+    ],
+    "example": {
+      "weak": "Make the API scalable.",
+      "strong": "Make this endpoint stateless: no session data in process memory; all required context in the request or a store."
+    },
+    "sources": [
+      {
+        "title": "Stateless protocol (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Stateless_protocol"
+      }
+    ],
+    "related": [
+      "immutable",
+      "idempotent",
+      "deterministic"
+    ]
+  },
+  {
+    "slug": "atomic",
+    "term": "Atomic",
+    "aliases": [
+      "atomicity",
+      "atomic operation"
+    ],
+    "domain": "software",
+    "type": "constraint",
+    "tags": [
+      "build",
+      "debug",
+      "test"
+    ],
+    "summary": "An operation that either completes fully or has no effect at all, with no observable intermediate state.",
+    "body": "Ask for atomic updates when partial writes would leave data inconsistent. It applies to transactions, file writes, and multi-step state changes.",
+    "why": "Atomicity is a clear contract: all or nothing. It is easier to test than 'consistent eventually'.",
+    "useWhen": [
+      "A multi-step update must not be observed half-done.",
+      "You are protecting against crashes mid-write."
+    ],
+    "example": {
+      "weak": "Update these records safely.",
+      "strong": "Make this update atomic: either all three records change or none, and no reader sees a partial result."
+    },
+    "sources": [
+      {
+        "title": "Atomicity (database systems) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Atomicity_(database_systems)"
+      }
+    ],
+    "related": [
+      "idempotent",
+      "fail-fast"
+    ]
+  },
+  {
+    "slug": "fail-fast",
+    "term": "Fail fast",
+    "aliases": [
+      "fail-fast"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "debug",
+      "build",
+      "review"
+    ],
+    "summary": "Detect and report errors at the earliest point instead of continuing in a broken state.",
+    "body": "Use fail-fast to surface invalid input, missing dependencies, and broken assumptions immediately. It shortens debugging loops and prevents silent corruption.",
+    "why": "Fail-fast is concrete: it names where and when to stop. It converts 'handle errors' into a measurable behaviour.",
+    "useWhen": [
+      "Invalid input could propagate and corrupt later state.",
+      "You want clearer root-cause errors instead of downstream symptoms."
+    ],
+    "example": {
+      "weak": "Handle bad input gracefully.",
+      "strong": "Fail fast: validate all required fields at the entry point and return a 400 with the first invalid field named."
+    },
+    "sources": [
+      {
+        "title": "Fail-fast system (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Fail-fast_system"
+      }
+    ],
+    "related": [
+      "defensive-programming",
+      "input-validation",
+      "fail-closed"
+    ]
+  },
+  {
+    "slug": "fail-closed",
+    "term": "Fail closed",
+    "aliases": [
+      "fail-closed",
+      "fail secure"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "secure",
+      "build",
+      "review"
+    ],
+    "summary": "On error or missing information, default to denying access or stopping the operation rather than allowing it.",
+    "body": "Specify fail-closed for permission checks, validation gates, and safety controls. It makes the default outcome safe when data is missing or ambiguous.",
+    "why": "Fail-closed removes ambiguity about the default. It is a single, testable decision rule.",
+    "useWhen": [
+      "A permission or safety check cannot be completed.",
+      "Missing data should never grant access."
+    ],
+    "example": {
+      "weak": "Block access if something is wrong.",
+      "strong": "Fail closed: if the user's role cannot be verified, deny the request and log the reason."
+    },
+    "sources": [
+      {
+        "title": "Fail-safe (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Fail-safe"
+      }
+    ],
+    "related": [
+      "fail-fast",
+      "defensive-programming",
+      "input-validation"
+    ]
+  },
+  {
+    "slug": "defensive-programming",
+    "term": "Defensive programming",
+    "aliases": [
+      "defensive design"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "build",
+      "review",
+      "debug"
+    ],
+    "summary": "Writing code that anticipates misuse, invalid input, and unexpected state and responds predictably.",
+    "body": "Use defensive programming to state invariants, validate boundaries, and avoid trusting internal data. It trades some verbosity for fewer latent bugs.",
+    "why": "It is a named practice with concrete techniques (assertions, validation, canonicalisation). That is more actionable than 'be careful'.",
+    "useWhen": [
+      "Code handles external or untrusted input.",
+      "You want invariants checked during development and tests."
+    ],
+    "example": {
+      "weak": "Be careful with this input.",
+      "strong": "Apply defensive programming: validate and canonicalise the input at the boundary, then assert the invariant inside."
+    },
+    "sources": [
+      {
+        "title": "Defensive programming (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Defensive_programming"
+      }
+    ],
+    "related": [
+      "input-validation",
+      "fail-fast",
+      "fail-closed"
+    ]
+  },
+  {
+    "slug": "input-validation",
+    "term": "Input validation",
+    "aliases": [
+      "data validation",
+      "validate input"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "build",
+      "secure",
+      "test"
+    ],
+    "summary": "Checking that input has the expected type, format, range, and consistency before it is processed.",
+    "body": "Ask for input validation at trust boundaries. It is the first line of defence against malformed data, injection, and silent corruption.",
+    "why": "Validation is concrete: type, range, format, consistency. Each is testable and has clear failure behaviour.",
+    "useWhen": [
+      "Data enters from a user, file, or network.",
+      "You need to reject malformed data before it spreads."
+    ],
+    "example": {
+      "weak": "Validate the form.",
+      "strong": "Validate input: email must match RFC format, age must be 0-120, and end date must be after start date."
+    },
+    "sources": [
+      {
+        "title": "Data validation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Data_validation"
+      }
+    ],
+    "related": [
+      "defensive-programming",
+      "edge-cases",
+      "fail-fast"
+    ]
+  },
+  {
+    "slug": "edge-cases",
+    "term": "Edge cases",
+    "aliases": [
+      "edge case"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "test",
+      "debug",
+      "review"
+    ],
+    "summary": "Situations that occur only at extreme or boundary values of operating parameters.",
+    "body": "Name edge cases explicitly to force tests at extremes: empty collections, maximum values, leap days, zero divisions. They are where latent bugs usually surface.",
+    "why": "Edge case is a standard term with a clear testing implication. It is more actionable than 'handle weird inputs'.",
+    "useWhen": [
+      "You are reviewing test coverage for boundary behaviour.",
+      "A feature must work at minimum and maximum inputs."
+    ],
+    "example": {
+      "weak": "Test the weird cases.",
+      "strong": "Add tests for edge cases: empty list, one item, maximum page size, and a date on 29 February."
+    },
+    "sources": [
+      {
+        "title": "Edge case (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Edge_case"
+      }
+    ],
+    "related": [
+      "boundary-conditions",
+      "happy-path",
+      "off-by-one-error"
+    ]
+  },
+  {
+    "slug": "happy-path",
+    "term": "Happy path",
+    "aliases": [
+      "happy flow",
+      "golden path"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "test",
+      "explain",
+      "design"
+    ],
+    "summary": "The default scenario with no errors or exceptions, producing the expected successful result.",
+    "body": "Use happy path to scope a first working slice or a baseline test. It keeps initial work focused before error handling is added.",
+    "why": "Happy path names the success scenario precisely. It prevents scope creep into every failure mode at once.",
+    "useWhen": [
+      "You want a minimal working example first.",
+      "You are defining the baseline expected behaviour."
+    ],
+    "example": {
+      "weak": "Make the checkout work.",
+      "strong": "Implement the happy path first: valid cart, valid payment, successful order creation with no errors."
+    },
+    "sources": [
+      {
+        "title": "Happy path (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Happy_path"
+      }
+    ],
+    "related": [
+      "edge-cases",
+      "boundary-conditions",
+      "off-by-one-error"
+    ]
+  },
+  {
+    "slug": "boundary-conditions",
+    "term": "Boundary conditions",
+    "aliases": [
+      "boundary values",
+      "boundary value analysis"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "test",
+      "debug",
+      "review"
+    ],
+    "summary": "Values at the edges of valid ranges, where behaviour changes and bugs commonly occur.",
+    "body": "Ask for boundary condition tests around minimum, maximum, and adjacent invalid values. This is a standard, repeatable test design technique.",
+    "why": "Boundary conditions convert 'test enough' into an explicit set of cases. They are easy to enumerate and review.",
+    "useWhen": [
+      "A function accepts a numeric or date range.",
+      "You need a compact, high-value test set."
+    ],
+    "example": {
+      "weak": "Test the limits.",
+      "strong": "Test boundary conditions for age 0, 1, 17, 18, 120, and 121, plus a negative value."
+    },
+    "sources": [
+      {
+        "title": "Boundary-value analysis (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Boundary-value_analysis"
+      }
+    ],
+    "related": [
+      "edge-cases",
+      "off-by-one-error",
+      "happy-path"
+    ]
+  },
+  {
+    "slug": "off-by-one-error",
+    "term": "Off-by-one error",
+    "aliases": [
+      "off by one",
+      "fencepost error"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "debug",
+      "review",
+      "test"
+    ],
+    "summary": "A logic error where a value differs from the intended one by exactly one, often in loops or ranges.",
+    "body": "Name off-by-one errors when reviewing loops, slices, and pagination. They are a common, well-defined bug class with known causes.",
+    "why": "It is a precise bug label. It tells the model to check loop bounds, zero-based indexing, and half-open intervals.",
+    "useWhen": [
+      "A loop runs one time too many or too few.",
+      "Pagination or slicing returns the wrong count."
+    ],
+    "example": {
+      "weak": "Fix the loop count.",
+      "strong": "Check for an off-by-one error: the loop should use a half-open interval from 0 to n, not 0 to n inclusive."
+    },
+    "sources": [
+      {
+        "title": "Off-by-one error (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Off-by-one_error"
+      }
+    ],
+    "related": [
+      "boundary-conditions",
+      "edge-cases"
+    ]
+  },
+  {
+    "slug": "null-safety",
+    "term": "Null safety",
+    "aliases": [
+      "null-safe",
+      "void safety"
+    ],
+    "domain": "software",
+    "type": "constraint",
+    "tags": [
+      "build",
+      "secure",
+      "debug"
+    ],
+    "summary": "A compile-time guarantee that no reference will be null where a non-null value is required.",
+    "body": "Ask for null safety to remove a whole class of runtime null-reference failures. It makes absence explicit through types.",
+    "why": "Null safety is concrete and language-supported. It replaces 'be careful with null' with a checked type rule.",
+    "useWhen": [
+      "A language supports nullable and non-nullable types.",
+      "Null dereferences are a recurring failure mode."
+    ],
+    "example": {
+      "weak": "Avoid null pointer errors.",
+      "strong": "Make this function null-safe: parameters and returns must be non-null unless explicitly marked nullable."
+    },
+    "sources": [
+      {
+        "title": "Void safety (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Void_safety"
+      }
+    ],
+    "related": [
+      "type-safety",
+      "defensive-programming",
+      "input-validation"
+    ]
+  },
+  {
+    "slug": "type-safety",
+    "term": "Type safety",
+    "aliases": [
+      "type-safe",
+      "strongly typed"
+    ],
+    "domain": "software",
+    "type": "constraint",
+    "tags": [
+      "build",
+      "review",
+      "debug"
+    ],
+    "summary": "The degree to which a language prevents operations on values of the wrong type.",
+    "body": "Use type safety to catch category errors at compile time instead of runtime. It is a measurable language property.",
+    "why": "Type safety is a well-defined, testable property. It gives the model a concrete target for refactoring.",
+    "useWhen": [
+      "You are choosing or configuring a type system.",
+      "Runtime type errors are common in the codebase."
+    ],
+    "example": {
+      "weak": "Make the code safer.",
+      "strong": "Increase type safety by replacing stringly-typed identifiers with distinct types and removing unsafe casts."
+    },
+    "sources": [
+      {
+        "title": "Type safety (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Type_safety"
+      }
+    ],
+    "related": [
+      "null-safety",
+      "defensive-programming"
+    ]
+  },
+  {
+    "slug": "backward-compatible",
+    "term": "Backward compatible",
+    "aliases": [
+      "backward compatibility",
+      "backwards compatible"
+    ],
+    "domain": "software",
+    "type": "constraint",
+    "tags": [
+      "build",
+      "review",
+      "design"
+    ],
+    "summary": "A change that keeps older clients, data, or callers working without modification.",
+    "body": "Specify backward compatibility when changing APIs, schemas, or formats. It forces explicit migration and versioning plans.",
+    "why": "Backward compatibility is a concrete acceptance test: old callers still work. It is more actionable than 'don't break things'.",
+    "useWhen": [
+      "You are changing a public API or data format.",
+      "Existing clients cannot be updated at once."
+    ],
+    "example": {
+      "weak": "Don't break the API.",
+      "strong": "Keep this change backward compatible: existing clients sending the old request shape must still receive a valid response."
+    },
+    "sources": [
+      {
+        "title": "Backward compatibility (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Backward_compatibility"
+      }
+    ],
+    "related": [
+      "graceful-degradation",
+      "feature-flag"
+    ]
+  },
+  {
+    "slug": "graceful-degradation",
+    "term": "Graceful degradation",
+    "aliases": [
+      "fail soft",
+      "degrade gracefully"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "build",
+      "optimize",
+      "design"
+    ],
+    "summary": "Continuing to operate at reduced capability when a component fails, instead of failing completely.",
+    "body": "Ask for graceful degradation to define fallback behaviour under partial failure. It keeps systems useful when dependencies are unavailable.",
+    "why": "Graceful degradation names a concrete fallback outcome. It is testable under fault injection.",
+    "useWhen": [
+      "A dependency may be unavailable and full failure is unacceptable.",
+      "You are defining fallback behaviour for partial outages."
+    ],
+    "example": {
+      "weak": "Handle outages better.",
+      "strong": "Degrade gracefully: if recommendations are unavailable, return popular items and a degraded flag instead of an error."
+    },
+    "sources": [
+      {
+        "title": "Fault tolerance (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Fault_tolerance"
+      }
+    ],
+    "related": [
+      "backward-compatible",
+      "observability"
+    ]
+  },
+  {
+    "slug": "solid",
+    "term": "SOLID",
+    "aliases": [
+      "SOLID principles"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "design",
+      "review",
+      "refactor"
+    ],
+    "summary": "A mnemonic for five object-oriented design principles: single responsibility, open-closed, Liskov, interface segregation, dependency inversion.",
+    "body": "Reference SOLID when asking for structural review or refactoring. It gives a shared vocabulary for coupling and responsibility problems.",
+    "why": "SOLID is a named, well-documented set of principles. It is more precise than 'make it cleaner'.",
+    "useWhen": [
+      "You are reviewing class responsibilities and dependencies.",
+      "You want a refactor that reduces coupling."
+    ],
+    "example": {
+      "weak": "Clean up this class.",
+      "strong": "Refactor this class to follow SOLID: split responsibilities and depend on interfaces, not concrete classes."
+    },
+    "sources": [
+      {
+        "title": "SOLID (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/SOLID"
+      }
+    ],
+    "related": [
+      "cohesion",
+      "coupling",
+      "abstraction",
+      "encapsulation"
+    ]
+  },
+  {
+    "slug": "dry",
+    "term": "DRY",
+    "aliases": [
+      "don't repeat yourself"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "refactor",
+      "review",
+      "build"
+    ],
+    "summary": "Every piece of knowledge should have a single, unambiguous, authoritative representation in the system.",
+    "body": "Use DRY to remove duplicated logic or configuration. It reduces the number of places that must change together.",
+    "why": "DRY is a concrete rule: one authoritative representation. It is easier to check than 'avoid duplication'.",
+    "useWhen": [
+      "The same rule or value is implemented in multiple places.",
+      "You are consolidating duplicated logic."
+    ],
+    "example": {
+      "weak": "Remove the duplication.",
+      "strong": "Apply DRY: extract the shared validation rule into one function and call it from both sites."
+    },
+    "sources": [
+      {
+        "title": "Don't repeat yourself (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Don%27t_repeat_yourself"
+      }
+    ],
+    "related": [
+      "solid",
+      "cohesion",
+      "coupling"
+    ]
+  },
+  {
+    "slug": "kiss",
+    "term": "KISS",
+    "aliases": [
+      "keep it simple, stupid"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "design",
+      "review",
+      "refactor"
+    ],
+    "summary": "Prefer the simplest solution that works, avoiding unnecessary complexity.",
+    "body": "Use KISS to push back on over-engineering. It favours fewer moving parts and easier maintenance.",
+    "why": "KISS is a named, widely understood principle. It converts 'simplify' into a review criterion.",
+    "useWhen": [
+      "A proposed design adds abstraction without clear benefit.",
+      "You want the smallest change that solves the problem."
+    ],
+    "example": {
+      "weak": "Simplify this.",
+      "strong": "Apply KISS: replace the generic plugin system with a single function until a second use case appears."
+    },
+    "sources": [
+      {
+        "title": "KISS principle (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/KISS_principle"
+      }
+    ],
+    "related": [
+      "yagni",
+      "dry",
+      "solid"
+    ]
+  },
+  {
+    "slug": "yagni",
+    "term": "YAGNI",
+    "aliases": [
+      "you aren't gonna need it"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "design",
+      "review",
+      "plan"
+    ],
+    "summary": "Do not add functionality until it is actually needed.",
+    "body": "Use YAGNI to avoid speculative features and unused extensibility. It keeps scope aligned with current requirements.",
+    "why": "YAGNI is a concrete rule with a clear test: is there a current requirement? It prevents premature work.",
+    "useWhen": [
+      "A feature is proposed 'just in case'.",
+      "You are scoping a minimal implementation."
+    ],
+    "example": {
+      "weak": "Don't overbuild.",
+      "strong": "Apply YAGNI: implement only the two required export formats and remove the plugin hook."
+    },
+    "sources": [
+      {
+        "title": "You aren't gonna need it (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it"
+      }
+    ],
+    "related": [
+      "kiss",
+      "dry",
+      "solid"
+    ]
+  },
+  {
+    "slug": "cohesion",
+    "term": "Cohesion",
+    "aliases": [
+      "high cohesion"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "design",
+      "review",
+      "refactor"
+    ],
+    "summary": "The degree to which elements inside a module belong together and serve one purpose.",
+    "body": "Ask for high cohesion to group related behaviour and data. It improves readability, reuse, and maintenance.",
+    "why": "Cohesion is a measurable design quality with established types. It is more precise than 'organised code'.",
+    "useWhen": [
+      "A module does several unrelated things.",
+      "You are splitting a large class or file."
+    ],
+    "example": {
+      "weak": "Make this module cleaner.",
+      "strong": "Increase cohesion by moving payment parsing into a dedicated module that only handles payment data."
+    },
+    "sources": [
+      {
+        "title": "Cohesion (computer science) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cohesion_(computer_science)"
+      }
+    ],
+    "related": [
+      "coupling",
+      "solid",
+      "abstraction"
+    ]
+  },
+  {
+    "slug": "coupling",
+    "term": "Coupling",
+    "aliases": [
+      "loose coupling",
+      "tight coupling"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "design",
+      "review",
+      "refactor"
+    ],
+    "summary": "The degree of interdependence between modules; lower coupling means fewer ripple effects.",
+    "body": "Use coupling to discuss dependencies and change impact. Lower coupling makes modules easier to test and reuse.",
+    "why": "Coupling is a standard, measurable quality attribute. It converts 'reduce dependencies' into a reviewable property.",
+    "useWhen": [
+      "Changes in one module force changes in others.",
+      "You are defining module boundaries."
+    ],
+    "example": {
+      "weak": "Reduce dependencies.",
+      "strong": "Reduce coupling by having the service depend on an interface, not the concrete repository."
+    },
+    "sources": [
+      {
+        "title": "Coupling (computer programming) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Coupling_(computer_programming)"
+      }
+    ],
+    "related": [
+      "cohesion",
+      "solid",
+      "abstraction"
+    ]
+  },
+  {
+    "slug": "abstraction",
+    "term": "Abstraction",
+    "aliases": [
+      "abstraction layer",
+      "abstract"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "design",
+      "explain",
+      "refactor"
+    ],
+    "summary": "Exposing what matters while hiding irrelevant details, so callers depend on a simpler interface.",
+    "body": "Ask for abstraction to hide implementation details behind a stable interface. It reduces cognitive load and change impact.",
+    "why": "Abstraction is a precise design term. It is more actionable than 'make it simpler'.",
+    "useWhen": [
+      "Implementation details leak into callers.",
+      "You are designing a reusable component."
+    ],
+    "example": {
+      "weak": "Hide the details.",
+      "strong": "Introduce an abstraction: a Storage interface with put/get, hiding the database implementation."
+    },
+    "sources": [
+      {
+        "title": "Abstraction (computer science) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Abstraction_(computer_science)"
+      }
+    ],
+    "related": [
+      "encapsulation",
+      "cohesion",
+      "coupling"
+    ]
+  },
+  {
+    "slug": "encapsulation",
+    "term": "Encapsulation",
+    "aliases": [
+      "information hiding"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "design",
+      "review",
+      "secure"
+    ],
+    "summary": "Bundling data with the methods that operate on it and restricting direct access to internal state.",
+    "body": "Use encapsulation to protect invariants and present a stable interface. It keeps internal representation changeable without breaking callers.",
+    "why": "Encapsulation is a concrete mechanism with language support. It is more precise than 'hide the fields'.",
+    "useWhen": [
+      "Internal state must not be mutated directly.",
+      "You are designing an object's public interface."
+    ],
+    "example": {
+      "weak": "Protect this state.",
+      "strong": "Encapsulate the balance behind deposit and withdraw methods; encapsulation hides direct field access."
+    },
+    "sources": [
+      {
+        "title": "Encapsulation (computer programming) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)"
+      }
+    ],
+    "related": [
+      "abstraction",
+      "cohesion",
+      "coupling"
+    ]
+  },
+  {
+    "slug": "test-driven-development",
+    "term": "Test-driven development",
+    "aliases": [
+      "TDD",
+      "test-first development"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "test",
+      "build",
+      "design"
+    ],
+    "summary": "Writing a failing automated test first, then the minimal code to pass it, then refactoring.",
+    "body": "Use TDD to force requirements and design before implementation. It produces tests as a by-product and supports safe refactoring.",
+    "why": "TDD is a defined cycle with contested evidence: meta-analyses suggest fewer defects and better maintainability, but industrial results vary by task. State both when citing it.",
+    "useWhen": [
+      "You want behaviour defined before code is written.",
+      "You need a regression safety net during refactoring."
+    ],
+    "example": {
+      "weak": "Write tests for this.",
+      "strong": "Use test-driven development: write a failing test for the discount rule, implement the minimum code, then refactor."
+    },
+    "sources": [
+      {
+        "title": "Test-driven development (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Test-driven_development"
+      }
+    ],
+    "related": [
+      "unit-test",
+      "integration-test"
+    ]
+  },
+  {
+    "slug": "unit-test",
+    "term": "Unit test",
+    "aliases": [
+      "unit testing"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "test",
+      "build",
+      "debug"
+    ],
+    "summary": "A test of isolated source code validating one expected behaviour.",
+    "body": "Ask for unit tests to pin down small behaviours independently of databases, networks, or UI. They are fast and precise.",
+    "why": "Unit test is a standard term with clear scope. It distinguishes isolated tests from integration tests.",
+    "useWhen": [
+      "You need fast feedback on a single function.",
+      "You are refactoring internal logic."
+    ],
+    "example": {
+      "weak": "Test this function.",
+      "strong": "Add a unit test that asserts parseDate('2026-01-01') returns the expected date object."
+    },
+    "sources": [
+      {
+        "title": "Unit testing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Unit_testing"
+      }
+    ],
+    "related": [
+      "integration-test",
+      "regression-test",
+      "test-driven-development"
+    ]
+  },
+  {
+    "slug": "integration-test",
+    "term": "Integration test",
+    "aliases": [
+      "integration testing"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "test",
+      "build",
+      "debug"
+    ],
+    "summary": "A test of multiple components together, verifying their interactions and data exchange.",
+    "body": "Use integration tests to catch mismatches at boundaries: APIs, databases, queues. They complement unit tests by covering real wiring.",
+    "why": "Integration test has a clear, distinct scope. It prevents 'unit tests pass but system fails' surprises.",
+    "useWhen": [
+      "Components must work together across a real boundary.",
+      "You are verifying a service integration."
+    ],
+    "example": {
+      "weak": "Test the service.",
+      "strong": "Add an integration test that calls the API with a real database and checks the persisted row."
+    },
+    "sources": [
+      {
+        "title": "Integration testing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Integration_testing"
+      }
+    ],
+    "related": [
+      "unit-test",
+      "end-to-end-test",
+      "test-pyramid"
+    ]
+  },
+  {
+    "slug": "end-to-end-test",
+    "term": "End-to-end test",
+    "aliases": [
+      "E2E test",
+      "system test"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "test",
+      "build",
+      "debug"
+    ],
+    "summary": "A test of the complete system from the user's perspective, through all layers.",
+    "body": "Use end-to-end tests sparingly for critical user journeys. They are slow but catch integration and deployment issues unit tests cannot.",
+    "why": "End-to-end test names the highest test level. It sets expectations about cost and coverage.",
+    "useWhen": [
+      "You need to verify a critical user journey.",
+      "You are validating a deployed system."
+    ],
+    "example": {
+      "weak": "Test the whole flow.",
+      "strong": "Add an end-to-end test that signs up, checks out, and confirms the order email is sent."
+    },
+    "sources": [
+      {
+        "title": "System testing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/System_testing"
+      }
+    ],
+    "related": [
+      "integration-test",
+      "unit-test",
+      "test-pyramid"
+    ]
+  },
+  {
+    "slug": "regression-test",
+    "term": "Regression test",
+    "aliases": [
+      "regression testing"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "test",
+      "debug"
+    ],
+    "summary": "A test that pins down a bug so it cannot quietly return.",
+    "body": "Ask for a regression test with every bug fix. It turns a one-off fix into a durable guarantee and documents the failure case.",
+    "why": "Regression tests are concrete and high-value. They are the standard way to prove a fix addressed the reported case.",
+    "useWhen": [
+      "You just fixed a bug.",
+      "An automated patch needs proof it addresses the reported case."
+    ],
+    "example": {
+      "weak": "Fix the login bug.",
+      "strong": "Fix the login bug and add a regression test that fails on the current code, covering an expired token."
+    },
+    "sources": [
+      {
+        "title": "Regression testing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Regression_testing"
+      }
+    ],
+    "related": [
+      "unit-test",
+      "snapshot-test",
+      "test-driven-development"
+    ]
+  },
+  {
+    "slug": "snapshot-test",
+    "term": "Snapshot test",
+    "aliases": [
+      "snapshot testing"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "test",
+      "review"
+    ],
+    "summary": "A test that compares current output to a saved golden copy and fails on any difference.",
+    "body": "Use snapshot tests for stable, complex output such as rendered UI or serialised data. Review diffs carefully to avoid locking in bugs.",
+    "why": "Snapshot testing is a concrete technique with known trade-offs: fast to write, but can hide unintended changes if unreviewed.",
+    "useWhen": [
+      "Output is large and mostly stable.",
+      "You want a quick regression net for rendered output."
+    ],
+    "example": {
+      "weak": "Snapshot this output.",
+      "strong": "Add a snapshot test for the rendered invoice and review any diff before accepting it."
+    },
+    "sources": [
+      {
+        "title": "Snapshot testing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Snapshot_testing"
+      }
+    ],
+    "related": [
+      "golden-test",
+      "regression-test",
+      "unit-test"
+    ]
+  },
+  {
+    "slug": "golden-test",
+    "term": "Golden test",
+    "aliases": [
+      "golden master test",
+      "characterization test"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "test",
+      "review",
+      "debug"
+    ],
+    "summary": "A test that compares output to an approved reference file, often used to characterise existing behaviour.",
+    "body": "Use golden tests to capture current behaviour of legacy or complex code. They are useful when no specification exists.",
+    "why": "Golden tests make implicit behaviour explicit. They are a pragmatic way to add safety nets to untested code.",
+    "useWhen": [
+      "You are working with legacy code and need a safety net.",
+      "Behaviour is complex and hard to specify upfront."
+    ],
+    "example": {
+      "weak": "Lock down the current output.",
+      "strong": "Add a golden test that compares the report output to the approved file in tests/golden."
+    },
+    "sources": [
+      {
+        "title": "Golden master (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Golden_master"
+      }
+    ],
+    "related": [
+      "snapshot-test",
+      "regression-test"
+    ]
+  },
+  {
+    "slug": "property-based-testing",
+    "term": "Property-based testing",
+    "aliases": [
+      "property based testing",
+      "generative testing"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "test",
+      "debug",
+      "reason"
+    ],
+    "summary": "Testing that a property holds for many generated inputs rather than a few hand-picked examples.",
+    "body": "Use property-based testing for parsers, serializers, and invariants. It finds edge cases humans rarely enumerate.",
+    "why": "Property-based testing replaces example lists with universal claims. It is especially effective for round-trip and invariant checks.",
+    "useWhen": [
+      "You are testing encode/decode or parse/serialize pairs.",
+      "You want to find edge cases automatically."
+    ],
+    "example": {
+      "weak": "Test more inputs.",
+      "strong": "Use property-based testing to assert that decode(encode(x)) equals x for all generated strings."
+    },
+    "sources": [
+      {
+        "title": "Property-based testing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Property-based_testing"
+      }
+    ],
+    "related": [
+      "fuzzing",
+      "unit-test",
+      "boundary-conditions"
+    ]
+  },
+  {
+    "slug": "fuzzing",
+    "term": "Fuzzing",
+    "aliases": [
+      "fuzz testing",
+      "fuzzer"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "test",
+      "secure",
+      "debug"
+    ],
+    "summary": "Automatically feeding random or mutated inputs to find crashes and unexpected behaviour.",
+    "body": "Use fuzzing to find parser, protocol, and security bugs. It complements example-based tests by exploring unusual inputs.",
+    "why": "Fuzzing is a defined technique with measurable coverage. It is more concrete than 'test random inputs'.",
+    "useWhen": [
+      "You are testing a parser or protocol handler.",
+      "You want to find crash-inducing inputs."
+    ],
+    "example": {
+      "weak": "Try random inputs.",
+      "strong": "Run a fuzzer on the parser for 10 minutes and report any inputs that cause a crash or hang."
+    },
+    "sources": [
+      {
+        "title": "Fuzzing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Fuzzing"
+      }
+    ],
+    "related": [
+      "property-based-testing",
+      "edge-cases",
+      "defensive-programming"
+    ]
+  },
+  {
+    "slug": "test-pyramid",
+    "term": "Test pyramid",
+    "aliases": [
+      "testing pyramid"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "test",
+      "design",
+      "review"
+    ],
+    "summary": "A heuristic for test suites: many fast unit tests, fewer integration tests, few end-to-end tests.",
+    "body": "Reference the test pyramid when balancing a test suite. It trades coverage breadth against execution speed and maintenance cost.",
+    "why": "The test pyramid is a named, widely used model. It gives a concrete target for test distribution.",
+    "useWhen": [
+      "You are deciding how many tests of each kind to write.",
+      "A suite is slow and flaky due to too many end-to-end tests."
+    ],
+    "example": {
+      "weak": "Fix the test suite.",
+      "strong": "Rebalance toward the test pyramid: replace three slow end-to-end tests with unit tests for the same logic."
+    },
+    "sources": [
+      {
+        "title": "Test pyramid (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Test_pyramid"
+      }
+    ],
+    "related": [
+      "unit-test",
+      "integration-test",
+      "end-to-end-test"
+    ]
+  },
+  {
+    "slug": "observability",
+    "term": "Observability",
+    "aliases": [
+      "observable"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "debug",
+      "optimize",
+      "review"
+    ],
+    "summary": "The ability to understand a system's internal state from its external outputs.",
+    "body": "Ask for observability to require logs, metrics, and traces that explain behaviour. It makes production issues diagnosable.",
+    "why": "Observability is a concrete property with standard signals. It is more actionable than 'add logging'.",
+    "useWhen": [
+      "You cannot tell why a production issue occurred.",
+      "You are designing a new service."
+    ],
+    "example": {
+      "weak": "Add logging.",
+      "strong": "Make this service observable: structured logs, request latency metrics, and a trace ID per request."
+    },
+    "sources": [
+      {
+        "title": "Observability (software) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Observability_(software)"
+      }
+    ],
+    "related": [
+      "structured-logging",
+      "tracing",
+      "metrics"
+    ]
+  },
+  {
+    "slug": "structured-logging",
+    "term": "Structured logging",
+    "aliases": [
+      "structured logs"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "debug",
+      "optimize",
+      "build"
+    ],
+    "summary": "Logging events as machine-readable key-value data rather than free-form text.",
+    "body": "Use structured logging for queryable, filterable logs. It enables reliable alerting and analysis.",
+    "why": "Structured logging is a concrete format choice. It converts 'better logs' into a parseable schema.",
+    "useWhen": [
+      "Logs must be queried or alerted on.",
+      "You are adding logging to a new service."
+    ],
+    "example": {
+      "weak": "Log this error.",
+      "strong": "Use structured logging: log this error as JSON with fields error, userId, and requestId."
+    },
+    "sources": [
+      {
+        "title": "Structured logging (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Structured_logging"
+      }
+    ],
+    "related": [
+      "observability",
+      "tracing",
+      "metrics"
+    ]
+  },
+  {
+    "slug": "tracing",
+    "term": "Tracing",
+    "aliases": [
+      "distributed tracing",
+      "trace"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "debug",
+      "optimize"
+    ],
+    "summary": "Recording the path of a request through components to find latency and failures.",
+    "body": "Ask for tracing to follow a request across services. It pinpoints where time is spent and where errors occur.",
+    "why": "Tracing is a concrete observability signal. It is more actionable than 'profile this'.",
+    "useWhen": [
+      "A request spans multiple services.",
+      "You need to find the slow or failing component."
+    ],
+    "example": {
+      "weak": "Find the slow part.",
+      "strong": "Add tracing with a span per service call and propagate the trace ID in headers."
+    },
+    "sources": [
+      {
+        "title": "Distributed tracing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Distributed_tracing"
+      }
+    ],
+    "related": [
+      "observability",
+      "structured-logging",
+      "metrics"
+    ]
+  },
+  {
+    "slug": "metrics",
+    "term": "Metrics",
+    "aliases": [
+      "telemetry",
+      "metric"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "optimize",
+      "debug",
+      "review"
+    ],
+    "summary": "Numeric measurements of system behaviour over time, such as counts, rates, and latencies.",
+    "body": "Ask for metrics to make performance and reliability measurable. They enable dashboards and alerts.",
+    "why": "Metrics are concrete and aggregate. They convert 'is it fast?' into a number.",
+    "useWhen": [
+      "You need to monitor a service in production.",
+      "You are defining performance targets."
+    ],
+    "example": {
+      "weak": "Track performance.",
+      "strong": "Expose metrics for request count, error rate, and p99 latency per endpoint."
+    },
+    "sources": [
+      {
+        "title": "Software metric (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Software_metric"
+      }
+    ],
+    "related": [
+      "observability",
+      "slo",
+      "error-budget"
+    ]
+  },
+  {
+    "slug": "slo",
+    "term": "SLO",
+    "aliases": [
+      "service level objective",
+      "service-level objective"
+    ],
+    "domain": "software",
+    "type": "constraint",
+    "tags": [
+      "optimize",
+      "review",
+      "design"
+    ],
+    "summary": "A target value or range for a service level indicator, such as availability or latency.",
+    "body": "Define SLOs to set measurable reliability targets. They align engineering work with user expectations.",
+    "why": "An SLO is a concrete, numeric target. It is more actionable than 'be reliable'.",
+    "useWhen": [
+      "You are setting reliability targets.",
+      "You need to prioritise reliability work."
+    ],
+    "example": {
+      "weak": "Keep the service reliable.",
+      "strong": "Set an SLO of 99.9% availability measured over 30 days for the checkout API."
+    },
+    "sources": [
+      {
+        "title": "Service-level objective (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Service-level_objective"
+      }
+    ],
+    "related": [
+      "metrics",
+      "error-budget",
+      "observability"
+    ]
+  },
+  {
+    "slug": "error-budget",
+    "term": "Error budget",
+    "aliases": [
+      "error budgets"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "optimize",
+      "review",
+      "design"
+    ],
+    "summary": "The allowed amount of unreliability within an SLO period, used to balance speed and stability.",
+    "body": "Use an error budget to decide when to ship features versus fix reliability. It makes trade-offs explicit.",
+    "why": "An error budget is a concrete number derived from an SLO. It converts reliability debates into arithmetic.",
+    "useWhen": [
+      "You are balancing feature delivery with reliability.",
+      "You need a policy for when to freeze changes."
+    ],
+    "example": {
+      "weak": "Don't break things too often.",
+      "strong": "With a 99.9% SLO, the error budget is 43 minutes per month; freeze releases if it is exhausted."
+    },
+    "sources": [
+      {
+        "title": "Error budget (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Error_budget"
+      }
+    ],
+    "related": [
+      "slo",
+      "metrics",
+      "observability"
+    ]
+  },
+  {
+    "slug": "postmortem",
+    "term": "Postmortem",
+    "aliases": [
+      "post-mortem",
+      "blameless postmortem"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "debug",
+      "review",
+      "explain"
+    ],
+    "summary": "A structured review after an incident that records timeline, root cause, and follow-up actions.",
+    "body": "Ask for a postmortem to turn an incident into documented learning. It should be blameless and action-oriented.",
+    "why": "A postmortem is a concrete artifact with required sections. It is more useful than 'write up what happened'.",
+    "useWhen": [
+      "An incident has been resolved.",
+      "You need to prevent recurrence."
+    ],
+    "example": {
+      "weak": "Write up the outage.",
+      "strong": "Write a blameless postmortem with timeline, root cause, contributing factors, and dated action items."
+    },
+    "sources": [
+      {
+        "title": "Postmortem documentation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Postmortem_documentation"
+      }
+    ],
+    "related": [
+      "runbook",
+      "observability"
+    ]
+  },
+  {
+    "slug": "runbook",
+    "term": "Runbook",
+    "aliases": [
+      "run book",
+      "operational runbook"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "debug",
+      "explain",
+      "build"
+    ],
+    "summary": "A documented set of steps for operating or recovering a system.",
+    "body": "Ask for a runbook to make operations repeatable and on-call friendly. It reduces guesswork during incidents.",
+    "why": "A runbook is a concrete, step-by-step artifact. It is more actionable than 'document the process'.",
+    "useWhen": [
+      "A task is performed repeatedly by on-call engineers.",
+      "You are documenting recovery steps."
+    ],
+    "example": {
+      "weak": "Document how to restart it.",
+      "strong": "Write a runbook with exact commands to drain, restart, and verify the service, plus rollback steps."
+    },
+    "sources": [
+      {
+        "title": "Runbook (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Runbook"
+      }
+    ],
+    "related": [
+      "postmortem",
+      "observability"
+    ]
+  },
+  {
+    "slug": "feature-flag",
+    "term": "Feature flag",
+    "aliases": [
+      "feature toggle",
+      "feature switch"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "build",
+      "design",
+      "test"
+    ],
+    "summary": "A runtime switch that enables or disables a feature without redeploying.",
+    "body": "Use feature flags to decouple deployment from release. They support gradual rollout, experimentation, and kill switches.",
+    "why": "A feature flag is a concrete mechanism. It is more actionable than 'ship safely'.",
+    "useWhen": [
+      "You want to deploy code before enabling it.",
+      "You need a kill switch for a risky feature."
+    ],
+    "example": {
+      "weak": "Ship it behind a toggle.",
+      "strong": "Add a feature flag named new_checkout that defaults off and can be enabled per user cohort."
+    },
+    "sources": [
+      {
+        "title": "Feature toggle (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Feature_toggle"
+      }
+    ],
+    "related": [
+      "backward-compatible",
+      "graceful-degradation"
+    ]
+  }
+]

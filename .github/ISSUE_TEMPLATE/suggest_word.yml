@@ -1,0 +1,42 @@
+name: Suggest a word
+description: Propose a word to add to the lexicon
+title: "Word: "
+labels: ["word-suggestion"]
+body:
+  - type: input
+    id: term
+    attributes:
+      label: Term
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      options: [core, software, website, game, 3d, animation, images]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it helps
+      description: What does the word make the model do better?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Link to a real source that supports the claim.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example (weak -> strong)
+  - type: checkboxes
+    id: checks
+    attributes:
+      options:
+        - label: I checked for duplicates in the domain file.
+          required: true

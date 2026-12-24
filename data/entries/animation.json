@@ -1,0 +1,902 @@
+[
+  {
+    "slug": "squash-and-stretch",
+    "term": "Squash and stretch",
+    "aliases": ["squash & stretch", "volume preservation"],
+    "domain": "animation",
+    "type": "principle",
+    "tags": ["design", "generate"],
+    "summary": "Deforming an object on impact and in motion to suggest weight, flexibility, and energy while preserving volume.",
+    "body": "Squash and stretch is the first Disney principle. On impact a ball flattens (squash); in flight it elongates (stretch). The volume of the object stays constant, so width and depth compensate for height. Taken to extremes it reads as comedy; used with restraint it adds physical credibility and life.",
+    "why": "Without this principle, motion looks rigid and weightless. Naming it tells the model to deform forms with volume preserved rather than scaling them uniformly.",
+    "useWhen": [
+      "Animating a bouncing ball, a jump landing, or a facial expression.",
+      "Reviewing motion that feels stiff or floaty."
+    ],
+    "example": {
+      "weak": "Animate a ball bouncing.",
+      "strong": "Animate a ball with squash and stretch: flatten it on impact, stretch it in flight, and keep its volume constant so the bounce reads as heavy and elastic."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["anticipation", "follow-through-and-overlapping-action", "exaggeration"]
+  },
+  {
+    "slug": "anticipation",
+    "term": "Anticipation",
+    "aliases": ["wind-up", "pre-action"],
+    "domain": "animation",
+    "type": "principle",
+    "tags": ["design", "generate"],
+    "summary": "A preparatory motion before the main action that signals intent and makes the action readable.",
+    "body": "Anticipation prepares the audience for what is about to happen: a pitcher winds back before throwing, a character crouches before jumping. It can be physical or attentional, such as a glance toward an object before picking it up. It improves realism and clarity.",
+    "why": "Omitting anticipation makes actions feel abrupt and unmotivated. Naming it prompts the model to add a wind-up or cue before key actions.",
+    "useWhen": [
+      "Blocking a character action or a UI gesture.",
+      "Reviewing a transition that feels sudden."
+    ],
+    "example": {
+      "weak": "Make the button shrink when clicked.",
+      "strong": "Add anticipation to the button press: a slight scale-up and shadow shift before the click shrink, so the action feels intentional."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["staging", "timing-and-spacing", "exaggeration"]
+  },
+  {
+    "slug": "staging",
+    "term": "Staging",
+    "aliases": ["scene staging", "visual clarity"],
+    "domain": "animation",
+    "type": "principle",
+    "tags": ["design", "review"],
+    "summary": "Presenting an idea so its meaning is unmistakable through placement, framing, and focus.",
+    "body": "Staging directs attention to what matters in a scene using character placement, lighting, camera angle, and removal of clutter. The goal is clarity: the audience should know exactly what to look at and what the action means. It mirrors theatrical staging.",
+    "why": "Busy or ambiguous scenes confuse viewers. Naming staging keeps prompts focused on one clear idea at a time.",
+    "useWhen": [
+      "Planning a shot, a transition, or a micro-interaction.",
+      "Reviewing an animation that feels cluttered."
+    ],
+    "example": {
+      "weak": "Animate a character discovering an item.",
+      "strong": "Stage the discovery with clear staging: frame the character and item together, dim the background, and hold on the reaction beat before any secondary motion."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["anticipation", "appeal", "camera-shake"]
+  },
+  {
+    "slug": "pose-to-pose",
+    "term": "Pose to pose",
+    "aliases": ["pose-to-pose animation", "key pose animation"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "Building an animation from key poses first, then filling in the in-betweens.",
+    "body": "Pose to pose starts with strong key poses that define composition and emotion, then adds in-betweens. It suits dramatic or emotional scenes where spatial relationships matter. Computers can auto-generate in-betweens, but poses still need authoring.",
+    "why": "Without a pose plan, motion drifts. Naming pose to pose forces the model to define key poses before interpolating.",
+    "useWhen": [
+      "Blocking a character performance or a UI transition.",
+      "Reviewing motion with weak extremes."
+    ],
+    "example": {
+      "weak": "Animate a character waving.",
+      "strong": "Animate the wave pose to pose: define the start pose, the peak wave pose, and the settle pose, then in-between with timing."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["straight-ahead-action", "keyframe", "in-between"]
+  },
+  {
+    "slug": "straight-ahead-action",
+    "term": "Straight ahead action",
+    "aliases": ["straight-ahead animation", "frame-by-frame forward"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "Animating sequentially from start to end without predefined key poses.",
+    "body": "Straight ahead action is drawn frame by frame from beginning to end. It produces fluid, dynamic, organic motion but makes exact poses and proportions harder to control. It is often combined with pose to pose.",
+    "why": "It is the right tool for fire, water, smoke, and loose motion. Naming it prevents forcing rigid key poses onto organic effects.",
+    "useWhen": [
+      "Animating organic effects or loose character motion.",
+      "Choosing an animation approach for a shot."
+    ],
+    "example": {
+      "weak": "Animate a campfire flicker.",
+      "strong": "Animate the campfire straight ahead action, drawing each frame forward so the flames feel organic and unpredictable."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["pose-to-pose", "in-between", "timing-and-spacing"]
+  },
+  {
+    "slug": "follow-through-and-overlapping-action",
+    "term": "Follow through and overlapping action",
+    "aliases": ["follow-through", "overlapping action", "drag"],
+    "domain": "animation",
+    "type": "principle",
+    "tags": ["design", "generate"],
+    "summary": "Loose parts keep moving after the body stops, and body parts move at different rates.",
+    "body": "Follow through means appendages continue past the stop and settle back. Overlapping action means different parts move on different timing. Drag is the lag of parts when motion starts. Together they convey inertia and physical weight.",
+    "why": "Rigid stops look mechanical. Naming this principle adds settling motion and per-part timing.",
+    "useWhen": [
+      "Animating hair, clothing, tails, or loose body parts.",
+      "Reviewing motion that stops too abruptly."
+    ],
+    "example": {
+      "weak": "Animate a character stopping after a run.",
+      "strong": "Add follow through and overlapping action: the torso stops first, arms and hair overshoot and settle, and the coat lags behind."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["squash-and-stretch", "timing-and-spacing", "arcs"]
+  },
+  {
+    "slug": "slow-in-and-slow-out",
+    "term": "Slow in and slow out",
+    "aliases": ["slow-in slow-out", "ease in and out"],
+    "domain": "animation",
+    "type": "principle",
+    "tags": ["design", "generate"],
+    "summary": "More frames near the extremes and fewer in the middle to show acceleration and deceleration.",
+    "body": "Objects need time to speed up and slow down. Drawing more frames at the start and end of an action creates slow in and slow out. It emphasizes extreme poses and applies to both characters and objects.",
+    "why": "Linear motion reads as robotic. Naming this principle requests eased timing rather than constant speed.",
+    "useWhen": [
+      "Timing any move between two poses.",
+      "Reviewing animation that feels mechanical."
+    ],
+    "example": {
+      "weak": "Move the logo from left to right in 1 second.",
+      "strong": "Move the logo with slow in and slow out: hold frames near the start and end and speed through the middle."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["easing", "timing-and-spacing", "arcs"]
+  },
+  {
+    "slug": "arcs",
+    "term": "Arcs",
+    "aliases": ["motion arcs", "arched trajectory"],
+    "domain": "animation",
+    "type": "principle",
+    "tags": ["design", "generate"],
+    "summary": "Natural movement follows arched trajectories rather than straight lines.",
+    "body": "Most organic action travels along arcs created by rotating joints. Thrown objects follow parabolas. Mechanical motion is the exception and moves in straight lines. Animators often draw the arc lightly as a guide.",
+    "why": "Straight-line motion looks artificial for limbs and objects. Naming arcs keeps paths curved and believable.",
+    "useWhen": [
+      "Animating limbs, throws, or camera moves.",
+      "Reviewing motion that cuts corners."
+    ],
+    "example": {
+      "weak": "Animate an arm reaching for a cup.",
+      "strong": "Animate the arm along motion arcs: the hand follows a curved path from rest to the cup, not a straight line."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["timing-and-spacing", "follow-through-and-overlapping-action", "camera-shake"]
+  },
+  {
+    "slug": "secondary-action",
+    "term": "Secondary action",
+    "aliases": ["supporting action"],
+    "domain": "animation",
+    "type": "principle",
+    "tags": ["design", "generate"],
+    "summary": "Smaller actions that support and enrich the main action without stealing focus.",
+    "body": "Secondary actions add life: arm swings while walking, facial expressions, whistling. They must emphasize rather than distract from the primary action. Place them at the start and end of big movements when they would be missed mid-action.",
+    "why": "Scenes feel dead without supporting detail. Naming secondary action adds life while keeping hierarchy clear.",
+    "useWhen": [
+      "Polishing a character performance.",
+      "Reviewing a scene that feels flat."
+    ],
+    "example": {
+      "weak": "Animate a character walking and talking.",
+      "strong": "Add secondary action to the walk: subtle arm swing and a slight head nod on each step, kept smaller than the walk."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["staging", "anticipation", "appeal"]
+  },
+  {
+    "slug": "timing-and-spacing",
+    "term": "Timing and spacing",
+    "aliases": ["timing", "spacing"],
+    "domain": "animation",
+    "type": "principle",
+    "tags": ["design", "optimize"],
+    "summary": "Timing is frame count per action; spacing is the distance between frames, together defining speed and weight.",
+    "body": "Timing sets how many frames an action takes and conveys mood and physics. Spacing sets the distance traveled between frames and creates acceleration. Correct timing makes objects obey physics and communicate personality.",
+    "why": "Timing and spacing are the core levers of motion feel. Naming them lets prompts target speed, weight, and mood precisely.",
+    "useWhen": [
+      "Tuning the feel of a motion.",
+      "Reviewing animation that is too fast or slow."
+    ],
+    "example": {
+      "weak": "Make the modal appear faster.",
+      "strong": "Tighten timing and spacing: reduce frame count and widen early spacing so the modal snaps in, then ease the settle."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["slow-in-and-slow-out", "easing", "arcs"]
+  },
+  {
+    "slug": "exaggeration",
+    "term": "Exaggeration",
+    "aliases": ["caricature in motion"],
+    "domain": "animation",
+    "type": "principle",
+    "tags": ["design", "generate"],
+    "summary": "Pushing poses and motion beyond realism to keep animation lively and readable.",
+    "body": "Exaggeration counters the dullness of perfect realism. It ranges from subtle emphasis to caricature, and must stay balanced across elements in a scene. Disney's classical definition stays true to reality but presents it in a wilder form.",
+    "why": "Realistic motion can look static. Naming exaggeration prompts stronger poses and clearer silhouettes.",
+    "useWhen": [
+      "Strengthening a pose or a transition.",
+      "Reviewing motion that reads as lifeless."
+    ],
+    "example": {
+      "weak": "Animate a surprised reaction.",
+      "strong": "Use exaggeration for the surprise: widen the eyes, raise the brows, and push the recoil further than realism, keeping it balanced with the scene."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["squash-and-stretch", "appeal", "anticipation"]
+  },
+  {
+    "slug": "solid-drawing",
+    "term": "Solid drawing",
+    "aliases": ["solid construction", "three-dimensional drawing"],
+    "domain": "animation",
+    "type": "principle",
+    "tags": ["design", "review"],
+    "summary": "Giving forms weight, volume, and three-dimensional believability.",
+    "body": "Solid drawing means characters feel like they occupy space, with consistent volume and anatomy across poses. In computer animation the concern shifts to rigging and deformation, but the principle of volume consistency remains.",
+    "why": "Flat or inconsistent volume breaks believability. Naming solid drawing checks for volume and construction.",
+    "useWhen": [
+      "Reviewing character poses and deformations.",
+      "Specifying rig or model requirements."
+    ],
+    "example": {
+      "weak": "Design a character turnaround.",
+      "strong": "Design a solid drawing turnaround: maintain volume and anatomy from every angle so the rig deforms consistently."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["appeal", "squash-and-stretch", "staging"]
+  },
+  {
+    "slug": "appeal",
+    "term": "Appeal",
+    "aliases": ["character appeal", "visual appeal"],
+    "domain": "animation",
+    "type": "principle",
+    "tags": ["design", "generate"],
+    "summary": "Making a character or element interesting and engaging to watch.",
+    "body": "Appeal is not beauty; it is charisma, clarity, and interest. It comes from strong design, readable silhouettes, and personality in motion. It applies to UI elements as much as characters.",
+    "why": "Unappealing design fails to hold attention. Naming appeal keeps focus on clarity and character.",
+    "useWhen": [
+      "Designing characters, icons, or UI elements.",
+      "Reviewing motion that feels bland."
+    ],
+    "example": {
+      "weak": "Design a loading spinner.",
+      "strong": "Design an appealing loader: a clean silhouette, a readable motion, and a personality that fits the brand."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["staging", "exaggeration", "solid-drawing"]
+  },
+  {
+    "slug": "easing",
+    "term": "Easing",
+    "aliases": ["ease", "timing function"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "optimize"],
+    "summary": "Controlling the rate of change over time so motion accelerates and decelerates naturally.",
+    "body": "Easing maps input progress to output progress. Linear easing is constant; eased curves accelerate and decelerate. CSS, GSAP, and motion libraries expose easing as timing functions. Easing is the digital counterpart of slow in and slow out.",
+    "why": "Linear motion looks robotic. Naming easing requests a curve that matches the intended feel.",
+    "useWhen": [
+      "Specifying CSS, GSAP, or Framer Motion transitions.",
+      "Reviewing motion that feels mechanical."
+    ],
+    "example": {
+      "weak": "Animate the panel sliding in.",
+      "strong": "Ease the panel in with ease-out so it arrives quickly and settles gently."
+    },
+    "sources": [
+      { "title": "Easing function (MDN)", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function" },
+      { "title": "Easing (GSAP docs)", "url": "https://gsap.com/docs/v3/Eases/" }
+    ],
+    "related": ["ease-in", "ease-out", "ease-in-out", "cubic-bezier", "slow-in-and-slow-out"]
+  },
+  {
+    "slug": "ease-in",
+    "term": "Ease in",
+    "aliases": ["ease-in", "accelerating start"],
+    "domain": "animation",
+    "type": "parameter",
+    "tags": ["design", "generate"],
+    "summary": "An easing curve that starts slowly and accelerates toward the end.",
+    "body": "Ease in corresponds to cubic-bezier(0.42, 0, 1, 1). It is useful for elements leaving the screen or actions that build momentum. In CSS it is the ease-in keyword.",
+    "why": "Choosing the wrong direction of ease makes exits feel abrupt. Naming ease-in signals an accelerating exit.",
+    "useWhen": [
+      "Animating an element leaving the viewport.",
+      "Specifying a CSS timing function."
+    ],
+    "example": {
+      "weak": "Fade out the modal.",
+      "strong": "Fade out the modal with ease-in so it starts slowly and accelerates out of view."
+    },
+    "sources": [
+      { "title": "Easing function (MDN)", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function" }
+    ],
+    "related": ["ease-out", "ease-in-out", "cubic-bezier"]
+  },
+  {
+    "slug": "ease-out",
+    "term": "Ease out",
+    "aliases": ["ease-out", "decelerating end"],
+    "domain": "animation",
+    "type": "parameter",
+    "tags": ["design", "generate"],
+    "summary": "An easing curve that starts fast and decelerates toward the end.",
+    "body": "Ease out corresponds to cubic-bezier(0, 0, 0.58, 1). It suits elements entering the screen or settling into place. It is the default feel for most UI entrances.",
+    "why": "Entrances feel harsh without deceleration. Naming ease-out requests a fast start and gentle settle.",
+    "useWhen": [
+      "Animating an element entering the viewport.",
+      "Specifying a CSS timing function."
+    ],
+    "example": {
+      "weak": "Slide the drawer in.",
+      "strong": "Slide the drawer in with ease-out so it arrives quickly and settles gently."
+    },
+    "sources": [
+      { "title": "Easing function (MDN)", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function" }
+    ],
+    "related": ["ease-in", "ease-in-out", "cubic-bezier"]
+  },
+  {
+    "slug": "ease-in-out",
+    "term": "Ease in out",
+    "aliases": ["ease-in-out", "standard curve"],
+    "domain": "animation",
+    "type": "parameter",
+    "tags": ["design", "generate"],
+    "summary": "An easing curve that accelerates then decelerates, symmetric around the middle.",
+    "body": "Ease in out corresponds to cubic-bezier(0.42, 0, 0.58, 1). It is the most common curve for on-screen movement between two locations. Material Design calls it the standard curve.",
+    "why": "It is the safe default for most transitions. Naming it avoids linear or one-sided easing.",
+    "useWhen": [
+      "Moving an element between two on-screen positions.",
+      "Specifying a CSS timing function."
+    ],
+    "example": {
+      "weak": "Move the card to the top.",
+      "strong": "Move the card with ease-in-out so it accelerates and decelerates smoothly."
+    },
+    "sources": [
+      { "title": "Easing function (MDN)", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function" },
+      { "title": "Duration and easing (Material Design)", "url": "https://material.io/archive/guidelines/motion/duration-easing.html" }
+    ],
+    "related": ["ease-in", "ease-out", "cubic-bezier", "easing"]
+  },
+  {
+    "slug": "cubic-bezier",
+    "term": "Cubic bezier",
+    "aliases": ["cubic-bezier()", "Bezier easing"],
+    "domain": "animation",
+    "type": "parameter",
+    "tags": ["design", "optimize"],
+    "summary": "A custom easing curve defined by two control points on a cubic Bezier.",
+    "body": "cubic-bezier(x1, y1, x2, y2) maps input progress to output progress. The x coordinates must be in [0, 1]. It is the basis for CSS keyword eases and custom curves. Tools like cubic-bezier.com help author them.",
+    "why": "Custom curves express brand motion. Naming cubic-bezier requests a specific curve instead of a keyword.",
+    "useWhen": [
+      "Specifying a custom CSS or JS easing curve.",
+      "Tuning motion to a brand feel."
+    ],
+    "example": {
+      "weak": "Use a custom ease for the hero.",
+      "strong": "Use cubic-bezier() with values (0.22, 1, 0.36, 1) for the hero entrance so it overshoots slightly and settles."
+    },
+    "sources": [
+      { "title": "cubic-bezier() (MDN)", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier" }
+    ],
+    "related": ["easing", "ease-in", "ease-out", "ease-in-out"]
+  },
+  {
+    "slug": "spring-animation",
+    "term": "Spring animation",
+    "aliases": ["spring", "physics spring"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "Motion driven by stiffness, damping, and mass rather than a fixed duration and curve.",
+    "body": "Springs model real physics: a value follows its target with inertia and can be interrupted mid-flight without jumps. React Spring and Motion use stiffness, damping, and mass. They suit interactive, interruptible UI.",
+    "why": "Fixed-duration tweens feel canned when interrupted. Naming spring animation requests physics-based, interruptible motion.",
+    "useWhen": [
+      "Animating interactive, draggable, or interruptible UI.",
+      "Choosing a motion model for React."
+    ],
+    "example": {
+      "weak": "Animate the card following the cursor.",
+      "strong": "Use a spring animation with stiffness 200, damping 18, mass 1 so the card tracks the cursor with natural inertia."
+    },
+    "sources": [
+      { "title": "React Spring", "url": "https://www.react-spring.dev/" },
+      { "title": "Motion (Framer Motion)", "url": "https://www.framer.com/motion/" }
+    ],
+    "related": ["bounce", "elastic", "easing", "lerp"]
+  },
+  {
+    "slug": "bounce",
+    "term": "Bounce",
+    "aliases": ["bounce ease", "bouncing"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "An easing or motion pattern where the value overshoots and rebounds before settling.",
+    "body": "Bounce easing produces one or more rebounds at the end of a motion, like a ball settling. GSAP and CSS provide bounce eases. It adds playfulness but can feel gimmicky in serious UI.",
+    "why": "Bounce signals playfulness and physical impact. Naming it requests rebound motion.",
+    "useWhen": [
+      "Animating playful entrances or impact feedback.",
+      "Choosing an ease for a notification."
+    ],
+    "example": {
+      "weak": "Make the badge pop in.",
+      "strong": "Bounce the badge in with a bounce ease so it overshoots and settles into place."
+    },
+    "sources": [
+      { "title": "Easing (GSAP docs)", "url": "https://gsap.com/docs/v3/Eases/" }
+    ],
+    "related": ["spring-animation", "elastic", "easing"]
+  },
+  {
+    "slug": "elastic",
+    "term": "Elastic",
+    "aliases": ["elastic ease", "rubber-band"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "An easing pattern that overshoots and oscillates like a spring before settling.",
+    "body": "Elastic easing mimics a spring: the value passes the target and oscillates with decreasing amplitude. It differs from bounce by being smoother and more continuous. Use sparingly in UI.",
+    "why": "Elastic draws attention and implies stretchiness. Naming it requests oscillating settle motion.",
+    "useWhen": [
+      "Animating stretchy or playful elements.",
+      "Choosing an ease for emphasis."
+    ],
+    "example": {
+      "weak": "Make the icon wiggle.",
+      "strong": "Apply an elastic ease to the icon scale so it overshoots and wobbles before resting."
+    },
+    "sources": [
+      { "title": "Easing (GSAP docs)", "url": "https://gsap.com/docs/v3/Eases/" }
+    ],
+    "related": ["spring-animation", "bounce", "easing"]
+  },
+  {
+    "slug": "keyframe",
+    "term": "Keyframe",
+    "aliases": ["key frame", "keyframes"],
+    "domain": "animation",
+    "type": "parameter",
+    "tags": ["design", "generate"],
+    "summary": "A frame that defines a significant pose or value; the engine interpolates between keyframes.",
+    "body": "Keyframes mark the extremes and important poses. CSS @keyframes and animation libraries define them as property values at time offsets. Everything between is interpolated.",
+    "why": "Keyframes are the skeleton of any animation. Naming them forces explicit pose and value definitions.",
+    "useWhen": [
+      "Writing CSS @keyframes or GSAP timelines.",
+      "Specifying animation states."
+    ],
+    "example": {
+      "weak": "Animate the box moving and fading.",
+      "strong": "Define keyframes: at 0% the box is off-screen left and opacity 0; at 100% it is centered and opacity 1."
+    },
+    "sources": [
+      { "title": "Using CSS animations (MDN)", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using" }
+    ],
+    "related": ["in-between", "tween", "lerp", "pose-to-pose"]
+  },
+  {
+    "slug": "in-between",
+    "term": "In-between",
+    "aliases": ["inbetween", "tween frame"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "The frames drawn between keyframes to create smooth motion.",
+    "body": "In-betweens fill the gaps between keyframes. In traditional animation they are drawn by assistants; in software they are interpolated. Spacing of in-betweens controls acceleration.",
+    "why": "Quality of motion depends on in-between spacing. Naming it targets the frames between poses.",
+    "useWhen": [
+      "Refining motion between key poses.",
+      "Reviewing choppy animation."
+    ],
+    "example": {
+      "weak": "Smooth the jump animation.",
+      "strong": "Add in-betweens between the crouch and peak jump with tight spacing near the extremes."
+    },
+    "sources": [
+      { "title": "Inbetweening (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Inbetweening" }
+    ],
+    "related": ["keyframe", "pose-to-pose", "timing-and-spacing"]
+  },
+  {
+    "slug": "on-twos",
+    "term": "On twos",
+    "aliases": ["2s", "animating on twos"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["optimize", "design"],
+    "summary": "Holding each drawing for two frames, common in hand-drawn and limited animation.",
+    "body": "Animating on twos means 12 drawings per second at 24 fps. On ones is 24 drawings per second. Twos save work and suit slower action; ones suit fast action. Mixing is normal.",
+    "why": "Frame count affects cost and feel. Naming on twos sets a specific cadence.",
+    "useWhen": [
+      "Planning frame rate and workload.",
+      "Specifying hand-drawn animation cadence."
+    ],
+    "example": {
+      "weak": "Animate the walk at 24fps.",
+      "strong": "Animate the walk on twos at 24fps for a classic feel, switching to ones for fast impacts."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["frame-rate", "keyframe", "in-between"]
+  },
+  {
+    "slug": "frame-rate",
+    "term": "Frame rate",
+    "aliases": ["fps", "frames per second"],
+    "domain": "animation",
+    "type": "parameter",
+    "tags": ["optimize", "build"],
+    "summary": "The number of frames displayed per second, setting temporal resolution and smoothness.",
+    "body": "Common rates are 24 fps for film, 30 for video, 60 for UI. Higher rates are smoother but cost more. Mismatched rates cause judder. Web animation often targets 60 fps.",
+    "why": "Frame rate bounds smoothness and performance. Naming it sets expectations for cadence and cost.",
+    "useWhen": [
+      "Specifying animation playback or capture rate.",
+      "Optimizing motion performance."
+    ],
+    "example": {
+      "weak": "Make the animation smooth.",
+      "strong": "Target 60 fps for the UI animation and 24 fps for the character loop."
+    },
+    "sources": [
+      { "title": "Using CSS animations (MDN)", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using" }
+    ],
+    "related": ["on-twos", "motion-blur", "lerp"]
+  },
+  {
+    "slug": "lerp",
+    "term": "Lerp",
+    "aliases": ["linear interpolation", "lerping"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["build", "generate"],
+    "summary": "Linear interpolation between two values by a factor t in [0, 1].",
+    "body": "lerp(a, b, t) = a + (b - a) * t. It is the basis of tweening and smoothing. Repeated lerping toward a target each frame creates exponential smoothing.",
+    "why": "Lerp is the primitive behind most motion. Naming it specifies exact interpolation math.",
+    "useWhen": [
+      "Writing animation or game code.",
+      "Smoothing a value over time."
+    ],
+    "example": {
+      "weak": "Smooth the camera position.",
+      "strong": "Lerp the camera position toward the target each frame with factor 0.1 for smooth follow."
+    },
+    "sources": [
+      { "title": "Interpolation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Interpolation" }
+    ],
+    "related": ["tween", "spring-animation"]
+  },
+  {
+    "slug": "tween",
+    "term": "Tween",
+    "aliases": ["tweening", "in-betweening"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "Generating intermediate frames between defined states automatically.",
+    "body": "Tweening computes values between keyframes using an easing curve. GSAP and CSS transitions are tween engines. It is the software form of in-betweening.",
+    "why": "Tween is the default way motion is produced. Naming it clarifies that interpolation is expected.",
+    "useWhen": [
+      "Specifying CSS or JS animations.",
+      "Describing expected motion output."
+    ],
+    "example": {
+      "weak": "Tween the opacity.",
+      "strong": "Tween opacity from 0 to 1 over 300ms with ease-out."
+    },
+    "sources": [
+      { "title": "GSAP Tween", "url": "https://gsap.com/docs/v3/GSAP/Tween" }
+    ],
+    "related": ["keyframe", "lerp", "easing", "in-between"]
+  },
+  {
+    "slug": "motion-blur",
+    "term": "Motion blur",
+    "aliases": ["motion blur (animation)", "smear"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "optimize"],
+    "summary": "Blurring fast-moving elements to convey speed and reduce strobing.",
+    "body": "Motion blur smears objects along their path, mimicking camera capture. In 2D animation smear frames achieve a similar effect. It improves perceived smoothness at lower frame rates.",
+    "why": "Fast motion stutters without blur. Naming motion blur requests speed cues and smoother playback.",
+    "useWhen": [
+      "Animating fast UI or character motion.",
+      "Reviewing strobing or judder."
+    ],
+    "example": {
+      "weak": "Make the swipe feel fast.",
+      "strong": "Add motion blur to the swipe so the element smears along its path and reads as fast."
+    },
+    "sources": [
+      { "title": "Motion blur (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Motion_blur" }
+    ],
+    "related": ["frame-rate", "camera-shake"]
+  },
+  {
+    "slug": "parallax-scrolling",
+    "term": "Parallax scrolling",
+    "aliases": ["parallax", "parallax effect"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "Layers move at different speeds during scroll to create depth.",
+    "body": "Parallax scrolling offsets background and foreground layers based on scroll position. It creates depth and immersion. It must respect reduced-motion preferences and performance budgets.",
+    "why": "Parallax adds depth but can cause motion sickness. Naming it requests layered scroll motion with care.",
+    "useWhen": [
+      "Designing scroll-based hero sections.",
+      "Reviewing scroll-driven depth effects."
+    ],
+    "example": {
+      "weak": "Add depth to the hero on scroll.",
+      "strong": "Implement parallax scrolling: background moves at 0.5x scroll speed, foreground at 1x, disabled under reduced motion."
+    },
+    "sources": [
+      { "title": "Parallax scrolling (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Parallax_scrolling" }
+    ],
+    "related": ["stagger", "motion-blur"]
+  },
+  {
+    "slug": "stagger",
+    "term": "Stagger",
+    "aliases": ["staggered animation", "cascade"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "Offsetting the start time of similar animations to create a cascade.",
+    "body": "Stagger delays each item's animation by a small interval, producing a wave or cascade. GSAP and Motion support staggered timelines. It improves perceived organization.",
+    "why": "Simultaneous motion feels flat. Naming stagger requests rhythmic, cascading entrances.",
+    "useWhen": [
+      "Animating lists, grids, or menus.",
+      "Reviewing flat simultaneous motion."
+    ],
+    "example": {
+      "weak": "Fade in the list items.",
+      "strong": "Stagger the list items: fade and slide each 50ms after the previous, cap total delay at 300ms."
+    },
+    "sources": [
+      { "title": "Staggers (GSAP)", "url": "https://gsap.com/resources/getting-started/Staggers" }
+    ],
+    "related": ["parallax-scrolling", "micro-interaction", "kinetic-typography"]
+  },
+  {
+    "slug": "camera-shake",
+    "term": "Camera shake",
+    "aliases": ["screen shake", "camera shake effect"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "Jittering the camera or view to convey impact, vibration, or instability.",
+    "body": "Camera shake adds energy and impact but can cause discomfort. It should be brief, bounded in amplitude, and disabled under reduced-motion preferences. Game UI often avoids it for accessibility.",
+    "why": "Shake conveys impact but risks motion sickness. Naming it bounds intensity and duration.",
+    "useWhen": [
+      "Adding impact feedback to an event.",
+      "Reviewing motion for accessibility."
+    ],
+    "example": {
+      "weak": "Shake the screen on explosion.",
+      "strong": "Apply a brief camera shake: 200ms, small amplitude, decaying, disabled under reduced motion."
+    },
+    "sources": [
+      { "title": "Twelve basic principles of animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation" }
+    ],
+    "related": ["motion-blur", "arcs", "staging"]
+  },
+  {
+    "slug": "walk-cycle",
+    "term": "Walk cycle",
+    "aliases": ["walk cycle animation", "walk loop"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "A looping sequence of poses that creates the illusion of walking.",
+    "body": "A walk cycle repeats contact, down, passing, and up poses. It can be 4, 8, or 12 frames. Weight, timing, and arcs define character personality.",
+    "why": "Walk cycles are the baseline of character motion. Naming them requests structured, loopable gait.",
+    "useWhen": [
+      "Animating character locomotion.",
+      "Building a reusable character rig."
+    ],
+    "example": {
+      "weak": "Animate a character walking.",
+      "strong": "Build an 8-frame walk cycle with contact, down, passing, up poses, preserving weight and arcs."
+    },
+    "sources": [
+      { "title": "Walk cycle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Walk_cycle" }
+    ],
+    "related": ["seamless-loop", "timing-and-spacing"]
+  },
+  {
+    "slug": "seamless-loop",
+    "term": "Seamless loop",
+    "aliases": ["looping animation", "perfect loop"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "An animation whose last frame flows into the first with no visible seam.",
+    "body": "Seamless loops match position, velocity, and easing across the boundary. They are used for backgrounds, loaders, and ambient motion. Careful keyframe alignment is required.",
+    "why": "Visible seams break immersion. Naming seamless loop requests boundary-matched motion.",
+    "useWhen": [
+      "Creating looping backgrounds or loaders.",
+      "Reviewing a loop with a hitch."
+    ],
+    "example": {
+      "weak": "Loop the background.",
+      "strong": "Make a seamless loop: match the first and last frames in position and velocity so the repeat is invisible."
+    },
+    "sources": [
+      { "title": "Animation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Animation" }
+    ],
+    "related": ["walk-cycle", "frame-rate"]
+  },
+  {
+    "slug": "lip-sync",
+    "term": "Lip sync",
+    "aliases": ["lip synchronization", "lip-sync animation"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "Matching mouth shapes to spoken audio syllables and timing.",
+    "body": "Lip sync maps phonemes to visemes and aligns them to audio timing. It requires anticipation and follow-through for natural speech. Automated tools can assist but need cleanup.",
+    "why": "Mismatched mouths break believability. Naming lip sync requests phoneme-accurate mouth motion.",
+    "useWhen": [
+      "Animating dialogue.",
+      "Reviewing speech animation."
+    ],
+    "example": {
+      "weak": "Animate the character talking.",
+      "strong": "Lip sync to the audio: map phonemes to visemes with correct timing and add slight follow-through."
+    },
+    "sources": [
+      { "title": "Lip sync (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lip_sync" }
+    ],
+    "related": ["timing-and-spacing", "anticipation", "follow-through-and-overlapping-action"]
+  },
+  {
+    "slug": "micro-interaction",
+    "term": "Micro-interaction",
+    "aliases": ["micro interaction", "UI micro-animation"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "Small, purposeful animations that give feedback and guide the user.",
+    "body": "Micro-interactions confirm actions, show state, and guide attention. They are short, subtle, and respect reduced-motion. Material and Motion docs emphasize restraint and clarity.",
+    "why": "Feedback reduces uncertainty. Naming micro-interaction requests small, meaningful motion.",
+    "useWhen": [
+      "Designing button, toggle, or form feedback.",
+      "Reviewing UI motion for restraint."
+    ],
+    "example": {
+      "weak": "Add feedback to the toggle.",
+      "strong": "Add a micro-interaction: the toggle thumb slides and the track color fades over 150ms with ease-out."
+    },
+    "sources": [
+      { "title": "Motion overview (Material Design 3)", "url": "https://m3.material.io/styles/motion/overview/specs" }
+    ],
+    "related": ["stagger", "ease-out", "kinetic-typography"]
+  },
+  {
+    "slug": "kinetic-typography",
+    "term": "Kinetic typography",
+    "aliases": ["animated text", "moving type"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "Text that moves or changes over time to convey meaning and emotion.",
+    "body": "Kinetic typography animates words, letters, or lines to reinforce message and rhythm. It ranges from subtle emphasis to full motion graphics. Timing and staging are critical.",
+    "why": "Animated text can carry emphasis and rhythm. Naming it requests intentional type motion.",
+    "useWhen": [
+      "Designing title cards or hero text.",
+      "Animating captions or callouts."
+    ],
+    "example": {
+      "weak": "Animate the headline.",
+      "strong": "Use kinetic typography: reveal the headline word by word with a stagger, then settle with ease-out."
+    },
+    "sources": [
+      { "title": "Motion (Framer Motion)", "url": "https://www.framer.com/motion/" }
+    ],
+    "related": ["stagger", "micro-interaction", "parallax-scrolling"]
+  },
+  {
+    "slug": "morphing",
+    "term": "Morphing",
+    "aliases": ["shape morph", "morph animation"],
+    "domain": "animation",
+    "type": "technique",
+    "tags": ["design", "generate"],
+    "summary": "Smoothly transforming one shape or icon into another.",
+    "body": "Morphing interpolates between compatible shapes or paths. It is used for icon transitions, loader states, and logo reveals. Path point counts must match or be handled by the tool.",
+    "why": "Morphs connect states elegantly. Naming morphing requests shape interpolation rather than cuts.",
+    "useWhen": [
+      "Transitioning between icons or states.",
+      "Designing loader or empty-state motion."
+    ],
+    "example": {
+      "weak": "Switch the play icon to pause.",
+      "strong": "Use morphing to turn the play icon into pause by interpolating the triangle into two bars over 200ms."
+    },
+    "sources": [
+      { "title": "GSAP MorphSVGPlugin", "url": "https://gsap.com/docs/v3/Plugins/MorphSVGPlugin/" }
+    ],
+    "related": ["micro-interaction", "keyframe", "tween"]
+  },
+  {
+    "slug": "lottie",
+    "term": "Lottie",
+    "aliases": ["Lottie animation", "Bodymovin JSON"],
+    "domain": "animation",
+    "type": "format",
+    "tags": ["build", "generate"],
+    "summary": "A JSON-based vector animation format rendered natively on mobile and web.",
+    "body": "Lottie parses Adobe After Effects animations exported via Bodymovin and renders them natively. It enables high-quality vector animation at small file sizes across platforms. It supports interactivity and dynamic properties.",
+    "why": "Lottie bridges design and engineering. Naming it specifies a portable, scalable animation asset.",
+    "useWhen": [
+      "Shipping After Effects animations to apps or web.",
+      "Choosing an animation delivery format."
+    ],
+    "example": {
+      "weak": "Export the animation for the app.",
+      "strong": "Export the animation as Lottie JSON via Bodymovin so it renders natively at small size."
+    },
+    "sources": [
+      { "title": "Introducing Lottie (Airbnb)", "url": "https://airbnb.design/introducing-lottie" }
+    ],
+    "related": ["rive", "keyframe", "seamless-loop"]
+  },
+  {
+    "slug": "rive",
+    "term": "Rive",
+    "aliases": ["Rive animation", "Rive state machine"],
+    "domain": "animation",
+    "type": "format",
+    "tags": ["build", "generate"],
+    "summary": "A real-time animation tool and runtime with state machines for interactive graphics.",
+    "body": "Rive combines design, animation, and logic in one file. State machines drive interactive animations at runtime based on data and input. It behaves more like a game engine than a traditional animation tool.",
+    "why": "Rive enables interactive, state-driven graphics. Naming it requests runtime logic, not a linear clip.",
+    "useWhen": [
+      "Building interactive or data-driven animations.",
+      "Choosing a real-time animation runtime."
+    ],
+    "example": {
+      "weak": "Make an interactive button animation.",
+      "strong": "Build the button in Rive with a state machine so it reacts to hover, press, and loading states."
+    },
+    "sources": [
+      { "title": "State machine overview (Rive)", "url": "https://rive.app/docs/editor/state-machine/state-machine" }
+    ],
+    "related": ["lottie", "micro-interaction", "stagger"]
+  }
+]

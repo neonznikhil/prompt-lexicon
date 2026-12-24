@@ -1,0 +1,1472 @@
+[
+  {
+    "slug": "topology",
+    "term": "Topology",
+    "aliases": [
+      "mesh topology"
+    ],
+    "domain": "3d",
+    "type": "principle",
+    "tags": [
+      "design",
+      "build",
+      "review"
+    ],
+    "summary": "The arrangement of vertices, edges, and faces that defines a 3D mesh and how it deforms, subdivides, and renders.",
+    "body": "Topology is the structure of a mesh rather than its shape. Clean topology uses mostly quads, flows edge loops along deformation and detail, and avoids poles with six or more edges. It determines whether subdivision, rigging, and animation behave predictably.",
+    "why": "Naming topology in a prompt makes the model reason about edge flow and deformation instead of only silhouette, reducing broken shading, pinching, and unriggable meshes.",
+    "useWhen": [
+      "Asking for a model that must deform or be animated.",
+      "Reviewing a mesh for subdivision or rigging readiness.",
+      "Specifying quality bars for asset delivery."
+    ],
+    "example": {
+      "weak": "Model a character head.",
+      "strong": "Model a character head with clean quad topology: edge loops around eyes and mouth, no n-gons on deformation zones, and poles kept to 3 or 5 edges."
+    },
+    "sources": [
+      {
+        "title": "Mesh Structure - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html"
+      }
+    ],
+    "related": [
+      "quad-topology",
+      "edge-loop",
+      "retopology",
+      "subdivision-surface"
+    ]
+  },
+  {
+    "slug": "quad-topology",
+    "term": "Quad topology",
+    "aliases": [
+      "quad-dominant topology",
+      "all-quad mesh"
+    ],
+    "domain": "3d",
+    "type": "principle",
+    "tags": [
+      "design",
+      "build",
+      "optimize"
+    ],
+    "summary": "A mesh made primarily of four-sided faces, preferred for deformation, subdivision, and predictable tool behavior.",
+    "body": "Quads subdivide cleanly and deform well because they split into predictable triangles. Triangles are acceptable on flat or non-deforming surfaces, while n-gons are risky on curved or animated areas. Many pipelines target quad-dominant rather than strictly all-quad meshes.",
+    "why": "Stating quad-dominant topology prevents the model from delivering triangulated or n-gon-heavy meshes that break loop cuts, subdivision, and skinning.",
+    "useWhen": [
+      "Defining mesh standards for characters or props.",
+      "Requesting topology suitable for subdivision surfaces.",
+      "Auditing a mesh before rigging."
+    ],
+    "example": {
+      "weak": "Make a clean mesh.",
+      "strong": "Produce a quad topology mesh with quads on all deforming regions; tris only on flat, non-animated surfaces."
+    },
+    "sources": [
+      {
+        "title": "Mesh Structure - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html"
+      }
+    ],
+    "related": [
+      "topology",
+      "edge-loop",
+      "n-gon",
+      "subdivision-surface"
+    ]
+  },
+  {
+    "slug": "edge-loop",
+    "term": "Edge loop",
+    "aliases": [
+      "edge flow",
+      "support loop"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "design",
+      "build",
+      "review"
+    ],
+    "summary": "A continuous chain of edges that defines form, controls deformation, and guides where detail and sharpness occur.",
+    "body": "Edge loops run along the direction of detail and deformation. Holding or support loops placed near an edge keep it sharp under subdivision. Loops stop at poles, so pole placement determines loop direction.",
+    "why": "Naming edge loops in prompts forces attention to flow and deformation, not just outline, preventing mushy shapes and subdivision artifacts.",
+    "useWhen": [
+      "Designing characters or organic props.",
+      "Adding support geometry for sharp edges.",
+      "Reviewing mesh flow before animation."
+    ],
+    "example": {
+      "weak": "Make the eyes look good.",
+      "strong": "Add edge loops that flow around the eye sockets and mouth so the face deforms correctly under a facial rig."
+    },
+    "sources": [
+      {
+        "title": "Mesh Structure - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html"
+      }
+    ],
+    "related": [
+      "topology",
+      "quad-topology",
+      "pole",
+      "subdivision-surface"
+    ]
+  },
+  {
+    "slug": "pole",
+    "term": "Pole",
+    "aliases": [
+      "n-pole",
+      "e-pole"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "design",
+      "build",
+      "review"
+    ],
+    "summary": "A vertex where three, five, or more edges meet; it directs edge-loop flow and can cause subdivision or deformation artifacts.",
+    "body": "Poles are unavoidable on most shapes, but poles with six or more edges subdivide poorly and collapse under deformation. Three- and five-edge poles are common and acceptable when placed deliberately.",
+    "why": "Calling out pole count prevents uncontrolled high-valence vertices that create pinching, shading breaks, and unstable subdivision.",
+    "useWhen": [
+      "Planning edge flow on organic models.",
+      "Auditing topology before subdivision.",
+      "Explaining why a surface pinches."
+    ],
+    "example": {
+      "weak": "Fix the pinching on the shoulder.",
+      "strong": "Check for poles with six or more edges near the shoulder and relocate them so loops flow along the deltoid."
+    },
+    "sources": [
+      {
+        "title": "Mesh Structure - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html"
+      }
+    ],
+    "related": [
+      "topology",
+      "edge-loop",
+      "quad-topology",
+      "subdivision-surface"
+    ]
+  },
+  {
+    "slug": "n-gon",
+    "term": "N-gon",
+    "aliases": [
+      "ngon",
+      "n-sided polygon"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "design",
+      "build",
+      "review"
+    ],
+    "summary": "A polygon with five or more sides; useful for flat or transitional surfaces but risky on curved, animated, or subdivided areas.",
+    "body": "N-gons are convenient for blocking forms and flat surfaces, and edge loops cannot pass through them. They break when non-planar and can create shading artifacts and unstable subdivision.",
+    "why": "Distinguishing n-gons from quads in prompts prevents the model from leaving unstable polygons in deformation zones.",
+    "useWhen": [
+      "Blocking out a model quickly.",
+      "Defining acceptable topology exceptions.",
+      "Preparing a mesh for subdivision."
+    ],
+    "example": {
+      "weak": "Block out the panel.",
+      "strong": "Block out the panel with n-gons only on flat surfaces; convert any n-gon on a curved or animated region to quads."
+    },
+    "sources": [
+      {
+        "title": "Mesh Structure - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html"
+      }
+    ],
+    "related": [
+      "topology",
+      "quad-topology",
+      "edge-loop",
+      "subdivision-surface"
+    ]
+  },
+  {
+    "slug": "retopology",
+    "term": "Retopology",
+    "aliases": [
+      "retopo",
+      "retopologize"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "optimize",
+      "refactor"
+    ],
+    "summary": "Rebuilding a mesh's topology over an existing shape to create clean, animation-ready, or game-ready geometry.",
+    "body": "Retopology replaces dense or scanned geometry with a cleaner mesh that follows the form. It is commonly done manually or with remeshing and projection tools, preserving silhouette while reducing vertex count and improving deformation.",
+    "why": "Requesting retopology separates shape capture from final asset quality, yielding meshes that animate and export reliably.",
+    "useWhen": [
+      "Converting sculpted or scanned meshes to production assets.",
+      "Preparing characters for rigging.",
+      "Reducing polycount while preserving form."
+    ],
+    "example": {
+      "weak": "Clean up the sculpt.",
+      "strong": "Retopologize the sculpt into a quad-dominant, animation-ready mesh under 30k triangles with edge loops around facial features."
+    },
+    "sources": [
+      {
+        "title": "Remeshing - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html"
+      }
+    ],
+    "related": [
+      "topology",
+      "remesh",
+      "decimation",
+      "sculpting"
+    ]
+  },
+  {
+    "slug": "subdivision-surface",
+    "term": "Subdivision surface",
+    "aliases": [
+      "subsurf",
+      "Catmull-Clark subdivision"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "optimize",
+      "generate"
+    ],
+    "summary": "A smoothing algorithm that splits faces into smaller faces, turning low-poly cage meshes into smooth organic surfaces.",
+    "body": "Subdivision surface approximates a smooth limit surface from a coarse control cage. It rounds edges unless support loops or creases hold them sharp. Higher levels increase memory and render cost.",
+    "why": "Specifying subdivision levels and holding edges prevents over-smoothed, heavy meshes and keeps corners intentional.",
+    "useWhen": [
+      "Modeling organic characters or props.",
+      "Defining viewport versus render subdivision levels.",
+      "Explaining why edges go soft."
+    ],
+    "example": {
+      "weak": "Make it smooth.",
+      "strong": "Apply subdivision surface at viewport 2, render 3, with support loops on all hard edges to keep corners sharp."
+    },
+    "sources": [
+      {
+        "title": "Subdivision Surface Modifier - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/subdivision_surface.html"
+      }
+    ],
+    "related": [
+      "topology",
+      "edge-loop",
+      "hard-surface-modeling",
+      "modifier-stack"
+    ]
+  },
+  {
+    "slug": "hard-surface-modeling",
+    "term": "Hard-surface modeling",
+    "aliases": [
+      "hardsurface modeling",
+      "mechanical modeling"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "design",
+      "build",
+      "review"
+    ],
+    "summary": "Modeling rigid manufactured objects with crisp edges, panels, and mechanical detail using booleans, bevels, and holding loops.",
+    "body": "Hard-surface workflows combine primitive blocking, boolean cuts, bevels, and subdivision. The order of booleans and bevels determines whether cuts stay sharp or receive chamfers, and clean topology matters even with modifiers.",
+    "why": "Naming hard-surface modeling sets expectations for crisp edges, panel detail, and non-organic form language.",
+    "useWhen": [
+      "Designing weapons, vehicles, robots, or props.",
+      "Choosing between bevel-first or boolean-first workflows.",
+      "Reviewing mechanical asset quality."
+    ],
+    "example": {
+      "weak": "Model a sci-fi rifle.",
+      "strong": "Hard-surface modeling for a sci-fi rifle: block out primitives, cut vents with booleans, then bevel edges 0.01 with 3 segments."
+    },
+    "sources": [
+      {
+        "title": "Hard Surface Modeling in Blender: Bevels and Booleans - QuickPoly",
+        "url": "https://quickpoly.com/blog/hard-surface-modeling-in-blender-bevels-and-booleans-that-stay-crisp"
+      }
+    ],
+    "related": [
+      "boolean",
+      "bevel",
+      "subdivision-surface",
+      "modifier-stack"
+    ]
+  },
+  {
+    "slug": "boolean",
+    "term": "Boolean",
+    "aliases": [
+      "boolean operation",
+      "boolean modifier"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "optimize",
+      "review"
+    ],
+    "summary": "Combining or cutting meshes using union, difference, or intersection operations.",
+    "body": "Boolean operations add, subtract, or intersect volumes to create complex shapes quickly. Reliable results require manifold operands; non-manifold input can glitch. Solvers trade speed for robustness.",
+    "why": "Specifying boolean intent and solver avoids ambiguous cut results and unstable topology.",
+    "useWhen": [
+      "Cutting holes, slots, or vents.",
+      "Merging overlapping parts.",
+      "Blocking forms before cleanup."
+    ],
+    "example": {
+      "weak": "Cut a hole in the wall.",
+      "strong": "Use a boolean difference with an exact solver to cut the vent hole, then inspect the resulting topology."
+    },
+    "sources": [
+      {
+        "title": "Boolean Modifier - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html"
+      }
+    ],
+    "related": [
+      "hard-surface-modeling",
+      "manifold",
+      "modifier-stack",
+      "retopology"
+    ]
+  },
+  {
+    "slug": "bevel",
+    "term": "Bevel",
+    "aliases": [
+      "chamfer",
+      "fillet"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "review",
+      "optimize"
+    ],
+    "summary": "Rounding or chamfering edges and vertices to avoid infinitely sharp corners and control subdivision behavior.",
+    "body": "Bevel replaces sharp edges with segmented chamfers. Width, segment count, and profile control the result. It also creates support geometry that keeps edges firm under subdivision.",
+    "why": "Naming bevel parameters prevents over-chamfered parts and inconsistent corner treatment.",
+    "useWhen": [
+      "Softening hard edges for realism.",
+      "Creating support loops for subdivision.",
+      "Specifying chamfer dimensions."
+    ],
+    "example": {
+      "weak": "Round the edges.",
+      "strong": "Bevel all outer edges at 0.01 width with 3 segments and a 0.5 profile to keep corners firm."
+    },
+    "sources": [
+      {
+        "title": "Bevel - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/vertex/bevel_vertices.html"
+      }
+    ],
+    "related": [
+      "hard-surface-modeling",
+      "subdivision-surface",
+      "extrusion",
+      "inset"
+    ]
+  },
+  {
+    "slug": "extrusion",
+    "term": "Extrusion",
+    "aliases": [
+      "extrude",
+      "extrude region"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "generate"
+    ],
+    "summary": "Pulling or pushing selected geometry to create new volume, walls, or protrusions.",
+    "body": "Extrusion duplicates and connects selected vertices, edges, or faces along a direction, extending the mesh. It is the primary way to add volume and is often combined with inset and bevel.",
+    "why": "Specifying extrusion direction and distance avoids ambiguous depth and unintended scaling.",
+    "useWhen": [
+      "Adding thickness or protrusions.",
+      "Creating walls from faces.",
+      "Building forms from profiles."
+    ],
+    "example": {
+      "weak": "Pull out the face.",
+      "strong": "Extrude the selected face 0.5 along its normal to create the wall thickness."
+    },
+    "sources": [
+      {
+        "title": "Extrude - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/dev/modeling/meshes/editing/mesh/extrude.html"
+      }
+    ],
+    "related": [
+      "inset",
+      "bevel",
+      "hard-surface-modeling",
+      "modifier-stack"
+    ]
+  },
+  {
+    "slug": "inset",
+    "term": "Inset",
+    "aliases": [
+      "inset faces",
+      "inset region"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "generate"
+    ],
+    "summary": "Creating a smaller face nested inside a selected face, producing a border ring of geometry.",
+    "body": "Inset prepares faces for extrusion or adds panel-line detail by offsetting a face inward. Thickness and depth can be adjusted, and individual or boundary options control how multiple faces inset.",
+    "why": "Naming inset prevents vague panel detail and ensures consistent border widths.",
+    "useWhen": [
+      "Creating panel lines or window frames.",
+      "Preparing faces for extrusion.",
+      "Adding layered detail."
+    ],
+    "example": {
+      "weak": "Add panel detail.",
+      "strong": "Inset the selected face by 0.05 with even offset to create a uniform panel border, then extrude inward."
+    },
+    "sources": [
+      {
+        "title": "Inset Faces - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/5.3/modeling/meshes/editing/face/inset_faces.html"
+      }
+    ],
+    "related": [
+      "extrusion",
+      "bevel",
+      "hard-surface-modeling",
+      "modifier-stack"
+    ]
+  },
+  {
+    "slug": "manifold",
+    "term": "Manifold",
+    "aliases": [
+      "watertight mesh",
+      "manifold geometry"
+    ],
+    "domain": "3d",
+    "type": "principle",
+    "tags": [
+      "build",
+      "optimize",
+      "review"
+    ],
+    "summary": "A mesh where every edge is shared by exactly two faces with no holes, gaps, or non-manifold elements.",
+    "body": "Manifold meshes are watertight and required for reliable booleans, 3D printing, and many solvers. Non-manifold edges, loose vertices, or holes can cause boolean glitches and invalid output.",
+    "why": "Requesting manifold geometry avoids boolean failures and ensures printable or sim-ready assets.",
+    "useWhen": [
+      "Preparing meshes for booleans or printing.",
+      "Validating asset delivery requirements.",
+      "Explaining boolean glitches."
+    ],
+    "example": {
+      "weak": "Make it printable.",
+      "strong": "Ensure the model is manifold and watertight with no non-manifold edges before boolean operations."
+    },
+    "sources": [
+      {
+        "title": "Boolean Modifier - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html"
+      }
+    ],
+    "related": [
+      "boolean",
+      "retopology",
+      "decimation",
+      "sculpting"
+    ]
+  },
+  {
+    "slug": "normals",
+    "term": "Normals",
+    "aliases": [
+      "vertex normals",
+      "face normals",
+      "surface normals"
+    ],
+    "domain": "3d",
+    "type": "principle",
+    "tags": [
+      "build",
+      "review",
+      "debug"
+    ],
+    "summary": "Vectors perpendicular to a surface that control shading direction, lighting response, and displacement orientation.",
+    "body": "Normals can be vertex, face, or custom split normals. Incorrect or inconsistent normals cause faceted shading, inverted surfaces, or wrong displacement. Some formats support custom normals for crisp edges without extra geometry.",
+    "why": "Specifying normal handling prevents shading artifacts and ensures displacement and lighting read correctly.",
+    "useWhen": [
+      "Fixing faceted or inverted shading.",
+      "Setting up displacement or normal maps.",
+      "Exporting with custom normals."
+    ],
+    "example": {
+      "weak": "Fix the shading.",
+      "strong": "Recalculate normals outward and use weighted normals to keep hard edges crisp without splitting geometry."
+    },
+    "sources": [
+      {
+        "title": "Mesh Structure - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html"
+      }
+    ],
+    "related": [
+      "normal-map",
+      "displacement-map",
+      "hard-surface-modeling",
+      "bevel"
+    ]
+  },
+  {
+    "slug": "sculpting",
+    "term": "Sculpting",
+    "aliases": [
+      "digital sculpting",
+      "sculpt mode"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "generate",
+      "design"
+    ],
+    "summary": "Shaping a mesh with brush-like tools that push, pull, smooth, and detail geometry interactively.",
+    "body": "Sculpting works best on dense meshes and often uses remeshing to maintain even topology. It captures form quickly but requires retopology and cleanup for production use.",
+    "why": "Requesting sculpting separates form exploration from final asset quality, avoiding dense unusable meshes.",
+    "useWhen": [
+      "Exploring organic forms.",
+      "Adding surface detail.",
+      "Blocking characters or creatures."
+    ],
+    "example": {
+      "weak": "Sculpt a creature.",
+      "strong": "Sculpting the creature at voxel size 0.005, then retopologize and bake details to normal maps."
+    },
+    "sources": [
+      {
+        "title": "Basic Sculpting - Blender Fundamentals",
+        "url": "https://studio.blender.org/training/blender-fundamentals-45-lts/basic-sculpting"
+      }
+    ],
+    "related": [
+      "remesh",
+      "retopology",
+      "normal-map",
+      "displacement-map"
+    ]
+  },
+  {
+    "slug": "remesh",
+    "term": "Remesh",
+    "aliases": [
+      "remeshing",
+      "voxel remesh"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "optimize",
+      "refactor"
+    ],
+    "summary": "Rebuilding a mesh with uniform topology, either to increase density for sculpting or simplify messy geometry.",
+    "body": "Remeshing creates even topology from existing shapes. Voxel remeshing can remove holes and create manifold volumes, while quad remeshing improves edge flow. It ignores modifiers and shape keys.",
+    "why": "Specifying remesh method and resolution prevents uncontrolled density and lost detail.",
+    "useWhen": [
+      "Preparing a sculpt for detailing.",
+      "Cleaning up scanned geometry.",
+      "Converting messy meshes to uniform topology."
+    ],
+    "example": {
+      "weak": "Remesh it.",
+      "strong": "Voxel remesh at 0.01 with preserve volume to create an even base for sculpting."
+    },
+    "sources": [
+      {
+        "title": "Remesh - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tool_settings/remesh.html"
+      }
+    ],
+    "related": [
+      "sculpting",
+      "retopology",
+      "decimation",
+      "manifold"
+    ]
+  },
+  {
+    "slug": "decimation",
+    "term": "Decimation",
+    "aliases": [
+      "decimate",
+      "polycount reduction"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "optimize",
+      "build",
+      "review"
+    ],
+    "summary": "Reducing vertex and face count of a mesh while preserving its overall shape.",
+    "body": "Decimation collapses edges or simplifies geometry based on angle and planarity. It is useful for LODs and cleanup but can destroy edge flow, so it is best followed by retopology for animated assets.",
+    "why": "Specifying decimation ratios and follow-up cleanup prevents unusable, collapsed topology.",
+    "useWhen": [
+      "Creating lower LODs.",
+      "Cleaning dense scans.",
+      "Reducing polycount for performance."
+    ],
+    "example": {
+      "weak": "Reduce polygons.",
+      "strong": "Decimate to 0.5 ratio for a background LOD, then retopologize if it will be animated."
+    },
+    "sources": [
+      {
+        "title": "Decimate Modifier - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html"
+      }
+    ],
+    "related": [
+      "level-of-detail",
+      "retopology",
+      "high-poly-low-poly",
+      "remesh"
+    ]
+  },
+  {
+    "slug": "high-poly-low-poly",
+    "term": "High-poly vs low-poly",
+    "aliases": [
+      "high poly low poly",
+      "hp lp"
+    ],
+    "domain": "3d",
+    "type": "principle",
+    "tags": [
+      "design",
+      "optimize",
+      "build"
+    ],
+    "summary": "The distinction between a detailed source mesh and a simplified runtime mesh used for baking and performance.",
+    "body": "High-poly meshes capture detail for baking normal and displacement maps, while low-poly meshes are used in engines. The workflow pairs both: sculpt detail, retopologize low-poly, then bake.",
+    "why": "Clarifying high-poly versus low-poly prevents confusion about which mesh is final and where detail lives.",
+    "useWhen": [
+      "Planning bake workflows.",
+      "Defining asset deliverables.",
+      "Optimizing for real-time engines."
+    ],
+    "example": {
+      "weak": "Make a detailed prop.",
+      "strong": "High-poly vs low-poly workflow: sculpt a high-poly prop, retopologize a low-poly version under 5k tris, and bake normal and AO maps."
+    },
+    "sources": [
+      {
+        "title": "Render Baking - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/render/cycles/baking.html"
+      }
+    ],
+    "related": [
+      "level-of-detail",
+      "texture-baking",
+      "normal-map",
+      "retopology"
+    ]
+  },
+  {
+    "slug": "level-of-detail",
+    "term": "Level of detail",
+    "aliases": [
+      "LOD",
+      "LOD levels"
+    ],
+    "domain": "3d",
+    "type": "parameter",
+    "tags": [
+      "optimize",
+      "build",
+      "review"
+    ],
+    "summary": "Multiple versions of an asset with decreasing detail, swapped by distance to save rendering cost.",
+    "body": "LOD systems switch meshes based on screen size or distance. Each level should maintain silhouette and material consistency while reducing triangles and draw cost.",
+    "why": "Specifying LOD counts and triangle targets keeps performance budgets explicit.",
+    "useWhen": [
+      "Optimizing scenes for real-time engines.",
+      "Defining asset delivery standards.",
+      "Planning bake and export pipelines."
+    ],
+    "example": {
+      "weak": "Optimize the prop.",
+      "strong": "Provide LOD0 at 5k tris, LOD1 at 2k, and LOD2 at 500, with consistent materials across levels."
+    },
+    "sources": [
+      {
+        "title": "Level of Detail (LOD) for meshes - Unity Manual",
+        "url": "https://docs.unity3d.com/es/current/Manual/LevelOfDetail.html"
+      }
+    ],
+    "related": [
+      "decimation",
+      "high-poly-low-poly",
+      "texture-baking"
+    ]
+  },
+  {
+    "slug": "modifier-stack",
+    "term": "Modifier stack",
+    "aliases": [
+      "modifier order",
+      "non-destructive stack"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "refactor",
+      "design"
+    ],
+    "summary": "An ordered list of non-destructive operations applied to an object's geometry.",
+    "body": "Modifiers such as mirror, array, bevel, and subdivision are evaluated in stack order, and order affects the result. Stacks allow reversible edits and faster iteration.",
+    "why": "Specifying modifier order prevents unexpected results and keeps edits reversible.",
+    "useWhen": [
+      "Designing procedural or parametric models.",
+      "Explaining why a modifier behaves differently.",
+      "Reviewing asset editability."
+    ],
+    "example": {
+      "weak": "Add modifiers.",
+      "strong": "Modifier stack order: mirror, then bevel, then subdivision surface; keep all modifiers unapplied for iteration."
+    },
+    "sources": [
+      {
+        "title": "Modifiers - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/introduction.html"
+      }
+    ],
+    "related": [
+      "subdivision-surface",
+      "bevel",
+      "hard-surface-modeling",
+      "non-destructive-workflow"
+    ]
+  },
+  {
+    "slug": "apply-transforms",
+    "term": "Apply transforms",
+    "aliases": [
+      "apply scale",
+      "apply rotation",
+      "freeze transforms"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "optimize",
+      "review"
+    ],
+    "summary": "Resetting location, rotation, or scale values to defaults while keeping the object visually unchanged.",
+    "body": "Applying transforms bakes current transforms into mesh data and resets values to zero or one. It prevents scale and rotation errors in modifiers, physics, and exports.",
+    "why": "Requesting applied transforms avoids broken modifiers, incorrect physics, and export scale issues.",
+    "useWhen": [
+      "Before exporting assets.",
+      "Before adding modifiers or physics.",
+      "Fixing scale-dependent bevels."
+    ],
+    "example": {
+      "weak": "Fix the scale.",
+      "strong": "Apply rotation and scale (Ctrl+A) so bevel width and physics use correct units."
+    },
+    "sources": [
+      {
+        "title": "Apply - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/scene_layout/object/editing/apply.html"
+      }
+    ],
+    "related": [
+      "non-destructive-workflow",
+      "modifier-stack",
+      "pivot-point"
+    ]
+  },
+  {
+    "slug": "non-destructive-workflow",
+    "term": "Non-destructive workflow",
+    "aliases": [
+      "non-destructive modeling",
+      "parametric workflow"
+    ],
+    "domain": "3d",
+    "type": "principle",
+    "tags": [
+      "design",
+      "build",
+      "refactor"
+    ],
+    "summary": "Keeping edits reversible by using modifiers, instancing, and unapplied operations instead of permanent geometry changes.",
+    "body": "Non-destructive workflows preserve source geometry and allow changes late in production. They rely on modifier stacks, linked assets, and procedural nodes.",
+    "why": "Specifying non-destructive intent prevents irreversible edits and supports iteration.",
+    "useWhen": [
+      "Planning editable asset pipelines.",
+      "Reviewing modifier usage.",
+      "Collaborating on shared assets."
+    ],
+    "example": {
+      "weak": "Make it editable later.",
+      "strong": "Non-destructive workflow: keep all edits reversible with modifiers, unapplied transforms, and linked instances."
+    },
+    "sources": [
+      {
+        "title": "Non-Destructive 3D Modeling with Modifier Stacks",
+        "url": "https://3dlabtools.com/blog/non-destructive-modeling-modifier-stacks"
+      }
+    ],
+    "related": [
+      "modifier-stack",
+      "apply-transforms"
+    ]
+  },
+  {
+    "slug": "pivot-point",
+    "term": "Pivot point",
+    "aliases": [
+      "origin",
+      "object origin"
+    ],
+    "domain": "3d",
+    "type": "parameter",
+    "tags": [
+      "build",
+      "debug",
+      "review"
+    ],
+    "summary": "The reference point around which an object rotates, scales, and transforms.",
+    "body": "The pivot or origin affects rotation, scaling, mirroring, and modifier behavior. Placing it at a meaningful location such as a hinge or center of mass simplifies animation and assembly.",
+    "why": "Specifying pivot placement prevents misaligned rotations and awkward scaling.",
+    "useWhen": [
+      "Rigging or animating parts.",
+      "Setting up modifiers and arrays.",
+      "Exporting assets with correct origins."
+    ],
+    "example": {
+      "weak": "Fix the rotation.",
+      "strong": "Set the pivot point to the hinge before rotating the door 90 degrees."
+    },
+    "sources": [
+      {
+        "title": "Transform Pivot Point - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/editors/3dview/controls/pivot_point/index.html"
+      }
+    ],
+    "related": [
+      "apply-transforms",
+      "modifier-stack",
+      "non-destructive-workflow"
+    ]
+  },
+  {
+    "slug": "uv-unwrap",
+    "term": "UV unwrap",
+    "aliases": [
+      "UV mapping",
+      "unwrap mesh"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "generate",
+      "review"
+    ],
+    "summary": "Flattening a 3D mesh surface into 2D coordinates so textures can be painted and sampled.",
+    "body": "Unwrapping cuts the mesh along seams and lays out UV islands. Methods range from angle-based unwrap to smart projection. Good unwraps minimize stretching and overlap.",
+    "why": "Requesting UV unwrap ensures textures exist and are usable, not just assigned.",
+    "useWhen": [
+      "Preparing assets for texturing.",
+      "Exporting to engines.",
+      "Fixing texture distortion."
+    ],
+    "example": {
+      "weak": "Add a texture.",
+      "strong": "UV unwrap the model with seams on hidden edges, then pack islands with a 0.02 margin."
+    },
+    "sources": [
+      {
+        "title": "Introduction - Blender UV Unwrapping",
+        "url": "https://docs.blender.org/manual/en/5.4/modeling/meshes/uv/unwrapping/introduction.html"
+      }
+    ],
+    "related": [
+      "uv-seam",
+      "uv-island",
+      "texel-density",
+      "texture-baking"
+    ]
+  },
+  {
+    "slug": "uv-seam",
+    "term": "UV seam",
+    "aliases": [
+      "texture seam",
+      "UV cut"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "review",
+      "design"
+    ],
+    "summary": "A marked edge where the UV map is allowed to split, controlling where texture distortion and cuts occur.",
+    "body": "Seams guide unwrapping and should be placed where they are hidden or follow natural breaks. Fewer seams reduce visible texture breaks, but enough seams reduce stretching.",
+    "why": "Specifying seam placement hides texture breaks and reduces visible artifacts.",
+    "useWhen": [
+      "Planning UV layouts.",
+      "Hiding texture discontinuities.",
+      "Reviewing unwrap quality."
+    ],
+    "example": {
+      "weak": "Unwrap it cleanly.",
+      "strong": "Mark UV seams along the back and under the chin so visible seams are minimized."
+    },
+    "sources": [
+      {
+        "title": "Seams - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/unwrapping/seams.html"
+      }
+    ],
+    "related": [
+      "uv-unwrap",
+      "uv-island",
+      "texel-density",
+      "texture-baking"
+    ]
+  },
+  {
+    "slug": "uv-island",
+    "term": "UV island",
+    "aliases": [
+      "UV shell",
+      "UV patch"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "review",
+      "optimize"
+    ],
+    "summary": "A connected group of faces in UV space representing one contiguous piece of the mesh.",
+    "body": "Islands are packed into the UV square with margins to avoid bleeding. Consistent scale across islands maintains uniform texel density.",
+    "why": "Naming islands clarifies packing, padding, and resolution planning.",
+    "useWhen": [
+      "Packing UVs.",
+      "Checking resolution consistency.",
+      "Avoiding texture bleeding."
+    ],
+    "example": {
+      "weak": "Pack the UVs.",
+      "strong": "Pack all UV islands with a 4-pixel margin and consistent texel density."
+    },
+    "sources": [
+      {
+        "title": "Layout Workflow - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/workflows/layout.html"
+      }
+    ],
+    "related": [
+      "uv-unwrap",
+      "uv-seam",
+      "texel-density",
+      "texture-baking"
+    ]
+  },
+  {
+    "slug": "texel-density",
+    "term": "Texel density",
+    "aliases": [
+      "texel size",
+      "UV resolution"
+    ],
+    "domain": "3d",
+    "type": "parameter",
+    "tags": [
+      "optimize",
+      "review",
+      "build"
+    ],
+    "summary": "The ratio of texture pixels to surface area, ensuring consistent texture resolution across assets.",
+    "body": "Consistent texel density prevents some objects from looking sharper or blurrier than others. It is measured in pixels per unit and used to scale UV islands.",
+    "why": "Specifying texel density keeps texture quality consistent across props and environments.",
+    "useWhen": [
+      "Setting texture standards.",
+      "Scaling UV islands.",
+      "Reviewing asset consistency."
+    ],
+    "example": {
+      "weak": "Make textures consistent.",
+      "strong": "Set texel density to 10.24 px/cm across all props before packing UVs."
+    },
+    "sources": [
+      {
+        "title": "Layout Workflow - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/workflows/layout.html"
+      }
+    ],
+    "related": [
+      "uv-unwrap",
+      "uv-island",
+      "texture-baking",
+      "normal-map"
+    ]
+  },
+  {
+    "slug": "texture-baking",
+    "term": "Texture baking",
+    "aliases": [
+      "bake textures",
+      "texture bake"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "generate",
+      "optimize"
+    ],
+    "summary": "Rendering material, lighting, or detail information into 2D texture maps.",
+    "body": "Baking converts procedural materials, lighting, or high-poly detail into image textures for export and performance. Common bakes include normal, AO, and light maps.",
+    "why": "Requesting baking turns non-exportable procedural detail into engine-ready textures.",
+    "useWhen": [
+      "Exporting to game engines.",
+      "Capturing high-poly detail.",
+      "Creating light maps."
+    ],
+    "example": {
+      "weak": "Export the material.",
+      "strong": "Texture baking: bake normal and ambient occlusion maps from the high-poly to the low-poly UVs."
+    },
+    "sources": [
+      {
+        "title": "Render Baking - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/render/cycles/baking.html"
+      }
+    ],
+    "related": [
+      "high-poly-low-poly",
+      "normal-map",
+      "ambient-occlusion",
+      "texel-density"
+    ]
+  },
+  {
+    "slug": "normal-map",
+    "term": "Normal map",
+    "aliases": [
+      "normal mapping",
+      "tangent space normal map"
+    ],
+    "domain": "3d",
+    "type": "format",
+    "tags": [
+      "build",
+      "generate",
+      "optimize"
+    ],
+    "summary": "A texture that stores surface direction data to fake fine detail without adding geometry.",
+    "body": "Normal maps alter shading by encoding normals in RGB channels. They are commonly baked from high-poly meshes or authored as procedural detail.",
+    "why": "Specifying normal maps clarifies where detail is faked versus modeled.",
+    "useWhen": [
+      "Adding surface detail cheaply.",
+      "Baking high-poly detail.",
+      "Optimizing geometry."
+    ],
+    "example": {
+      "weak": "Add detail.",
+      "strong": "Bake a tangent-space normal map from the high-poly sculpt to the low-poly mesh."
+    },
+    "sources": [
+      {
+        "title": "PBR Textures in Blender - A23D",
+        "url": "https://www.a23d.co/blog/how-to-use-pbr-textures-in-blender"
+      }
+    ],
+    "related": [
+      "displacement-map",
+      "texture-baking",
+      "high-poly-low-poly",
+      "ambient-occlusion"
+    ]
+  },
+  {
+    "slug": "displacement-map",
+    "term": "Displacement map",
+    "aliases": [
+      "height map",
+      "displacement texture"
+    ],
+    "domain": "3d",
+    "type": "format",
+    "tags": [
+      "build",
+      "generate",
+      "optimize"
+    ],
+    "summary": "A texture storing height data that physically deforms geometry at render time.",
+    "body": "Displacement maps push vertices along normals, unlike normal maps which only fake detail. They require sufficient subdivision to show detail and are more expensive.",
+    "why": "Distinguishing displacement from normal maps prevents mismatched detail expectations.",
+    "useWhen": [
+      "Creating real geometric detail.",
+      "Setting up material displacement.",
+      "Comparing normal versus displacement."
+    ],
+    "example": {
+      "weak": "Add real detail.",
+      "strong": "Use a displacement map with true displacement and subdivision to create physical bumps."
+    },
+    "sources": [
+      {
+        "title": "Displacement - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/render/materials/components/displacement.html"
+      }
+    ],
+    "related": [
+      "normal-map",
+      "subdivision-surface",
+      "texture-baking",
+      "pbr"
+    ]
+  },
+  {
+    "slug": "roughness-map",
+    "term": "Roughness map",
+    "aliases": [
+      "roughness texture",
+      "gloss map"
+    ],
+    "domain": "3d",
+    "type": "format",
+    "tags": [
+      "build",
+      "generate",
+      "optimize"
+    ],
+    "summary": "A grayscale texture controlling how rough or smooth a surface appears.",
+    "body": "Roughness maps drive microfacet roughness in PBR shaders. Darker values are smoother and more reflective, lighter values are rougher and more diffuse.",
+    "why": "Specifying roughness maps adds material variation and avoids flat uniform surfaces.",
+    "useWhen": [
+      "Authoring PBR materials.",
+      "Adding wear and variation.",
+      "Reviewing material realism."
+    ],
+    "example": {
+      "weak": "Make it realistic.",
+      "strong": "Plug a roughness map into the Principled BSDF roughness input with non-color data."
+    },
+    "sources": [
+      {
+        "title": "Principled BSDF - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html"
+      }
+    ],
+    "related": [
+      "pbr",
+      "albedo",
+      "normal-map",
+      "ambient-occlusion"
+    ]
+  },
+  {
+    "slug": "albedo",
+    "term": "Albedo",
+    "aliases": [
+      "base color",
+      "diffuse color"
+    ],
+    "domain": "3d",
+    "type": "format",
+    "tags": [
+      "build",
+      "generate",
+      "review"
+    ],
+    "summary": "The base color of a surface without lighting, shadows, or reflections.",
+    "body": "Albedo maps define intrinsic surface color in PBR workflows. They should exclude lighting and ambient occlusion, which are handled separately.",
+    "why": "Clarifying albedo prevents baking lighting into color and breaking PBR consistency.",
+    "useWhen": [
+      "Authoring PBR textures.",
+      "Reviewing texture sets.",
+      "Correcting overly dark color maps."
+    ],
+    "example": {
+      "weak": "Color the object.",
+      "strong": "Use a flat albedo map with no shadows or AO baked into the base color."
+    },
+    "sources": [
+      {
+        "title": "PBR Textures in Blender - A23D",
+        "url": "https://www.a23d.co/blog/how-to-use-pbr-textures-in-blender"
+      }
+    ],
+    "related": [
+      "pbr",
+      "ambient-occlusion",
+      "roughness-map",
+      "normal-map"
+    ]
+  },
+  {
+    "slug": "pbr",
+    "term": "PBR",
+    "aliases": [
+      "physically based rendering",
+      "PBR material"
+    ],
+    "domain": "3d",
+    "type": "principle",
+    "tags": [
+      "build",
+      "generate",
+      "review"
+    ],
+    "summary": "A shading model based on physical light behavior, using parameters like base color, roughness, and metalness.",
+    "body": "PBR materials aim for consistent appearance under different lighting by separating surface properties into measurable maps. Principled BSDF shaders implement this model.",
+    "why": "Naming PBR sets expectations for physically consistent, reusable materials.",
+    "useWhen": [
+      "Authoring materials for engines.",
+      "Reviewing material realism.",
+      "Standardizing texture sets."
+    ],
+    "example": {
+      "weak": "Make a realistic material.",
+      "strong": "Build a PBR material with albedo, roughness, normal, and metallic maps in a Principled BSDF."
+    },
+    "sources": [
+      {
+        "title": "Principled BSDF - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html"
+      }
+    ],
+    "related": [
+      "albedo",
+      "roughness-map",
+      "normal-map",
+      "ambient-occlusion"
+    ]
+  },
+  {
+    "slug": "ambient-occlusion",
+    "term": "Ambient occlusion",
+    "aliases": [
+      "AO",
+      "ambient occlusion map"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "generate",
+      "optimize"
+    ],
+    "summary": "Darkening in crevices and contact areas to approximate soft shadowing from ambient light.",
+    "body": "Ambient occlusion can be computed procedurally, baked to textures, or rendered as a pass. It adds depth and is often multiplied with albedo.",
+    "why": "Specifying AO usage prevents flat materials and clarifies whether it is baked or procedural.",
+    "useWhen": [
+      "Adding depth to materials.",
+      "Baking texture sets.",
+      "Reviewing lighting realism."
+    ],
+    "example": {
+      "weak": "Add depth.",
+      "strong": "Multiply an ambient occlusion map with the albedo to darken crevices."
+    },
+    "sources": [
+      {
+        "title": "Ambient Occlusion Node - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/input/ao.html"
+      }
+    ],
+    "related": [
+      "albedo",
+      "texture-baking",
+      "pbr",
+      "normal-map"
+    ]
+  },
+  {
+    "slug": "shader",
+    "term": "Shader",
+    "aliases": [
+      "shading network",
+      "material shader"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "generate",
+      "review"
+    ],
+    "summary": "A program or node network defining how a surface or volume interacts with light.",
+    "body": "Shaders encode light interaction such as diffuse, specular, and emission. Node-based shaders combine textures and parameters into a material.",
+    "why": "Specifying shader behavior clarifies whether a material is procedural, image-based, or engine-specific.",
+    "useWhen": [
+      "Authoring materials.",
+      "Explaining render differences.",
+      "Reviewing material complexity."
+    ],
+    "example": {
+      "weak": "Make a material.",
+      "strong": "Build a shader in the Shader Editor using a Principled BSDF and texture nodes."
+    },
+    "sources": [
+      {
+        "title": "Shader Editor - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/latest/editors/shader_editor.html"
+      }
+    ],
+    "related": [
+      "pbr",
+      "procedural-texture",
+      "normal-map"
+    ]
+  },
+  {
+    "slug": "procedural-texture",
+    "term": "Procedural texture",
+    "aliases": [
+      "procedural material",
+      "node texture"
+    ],
+    "domain": "3d",
+    "type": "technique",
+    "tags": [
+      "build",
+      "generate",
+      "optimize"
+    ],
+    "summary": "A texture generated mathematically by nodes rather than from image files.",
+    "body": "Procedural textures are resolution-independent and tile seamlessly. They are useful for patterns like noise, wood, and stone, but must be baked for engine export.",
+    "why": "Requesting procedural textures enables infinite resolution and easy variation, with baking noted for export.",
+    "useWhen": [
+      "Creating tileable patterns.",
+      "Avoiding texture resolution limits.",
+      "Planning bake workflows."
+    ],
+    "example": {
+      "weak": "Add a wood texture.",
+      "strong": "Use a procedural texture for wood with noise and color ramp, then bake to images for export."
+    },
+    "sources": [
+      {
+        "title": "Introduction - Blender Legacy Textures",
+        "url": "https://docs.blender.org/manual/en/latest/render/materials/legacy_textures/introduction.html"
+      }
+    ],
+    "related": [
+      "shader",
+      "texture-baking",
+      "pbr"
+    ]
+  },
+  {
+    "slug": "hdri",
+    "term": "HDRI",
+    "aliases": [
+      "HDR image",
+      "environment texture"
+    ],
+    "domain": "3d",
+    "type": "format",
+    "tags": [
+      "build",
+      "generate",
+      "review"
+    ],
+    "summary": "A high dynamic range image used for environment lighting and reflections.",
+    "body": "HDRIs provide realistic ambient light and reflections. In Blender they are loaded as environment textures in the world shader.",
+    "why": "Specifying an HDRI sets lighting direction and mood without manual light placement.",
+    "useWhen": [
+      "Lighting a scene quickly.",
+      "Creating realistic reflections.",
+      "Matching a reference environment."
+    ],
+    "example": {
+      "weak": "Light the scene.",
+      "strong": "Use an HDRI environment texture with rotation Z set to aim the sun."
+    },
+    "sources": [
+      {
+        "title": "World Environment - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/5.3/render/lights/world.html"
+      }
+    ],
+    "related": [
+      "global-illumination",
+      "pbr"
+    ]
+  },
+  {
+    "slug": "global-illumination",
+    "term": "Global illumination",
+    "aliases": [
+      "GI",
+      "indirect lighting"
+    ],
+    "domain": "3d",
+    "type": "principle",
+    "tags": [
+      "build",
+      "generate",
+      "optimize"
+    ],
+    "summary": "Light bouncing between surfaces, creating realistic color bleeding and soft indirect light.",
+    "body": "Global illumination accounts for light reflected from surfaces, not just direct lights. It improves realism but increases render cost.",
+    "why": "Naming GI clarifies lighting expectations and render performance tradeoffs.",
+    "useWhen": [
+      "Setting render quality.",
+      "Explaining lighting realism.",
+      "Balancing speed and fidelity."
+    ],
+    "example": {
+      "weak": "Make lighting realistic.",
+      "strong": "Enable global illumination with 4 light bounces for realistic color bleeding."
+    },
+    "sources": [
+      {
+        "title": "Raytracing - Blender Manual",
+        "url": "https://docs.blender.org/manual/en/5.3/render/eevee/render_settings/raytracing.html"
+      }
+    ],
+    "related": [
+      "hdri",
+      "ambient-occlusion"
+    ]
+  }
+]

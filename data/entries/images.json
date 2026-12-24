@@ -1,0 +1,2166 @@
+[
+  {
+    "slug": "extreme-close-up",
+    "term": "Extreme close-up",
+    "aliases": [
+      "ECU",
+      "extreme closeup"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A shot framed so tightly that only a small detail of the subject fills the frame.",
+    "body": "An extreme close-up isolates a detail such as an eye, a hand, or a texture and removes almost all context. It is useful when the detail itself is the subject or when you want tension and intimacy. Specify it when the model should not show the whole object.",
+    "why": "Naming the shot size prevents the model from defaulting to a wider, more generic framing and keeps attention on the chosen detail.",
+    "useWhen": [
+      "You want a texture, feature, or small object to dominate the image.",
+      "You need intensity or intimacy in a portrait or product shot."
+    ],
+    "example": {
+      "weak": "A photo of an eye.",
+      "strong": "Extreme close-up of a human eye, iris detail sharp, skin texture visible, shallow depth of field, macro lens."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (camera proximity)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "close-up",
+      "macro-lens",
+      "shallow-depth-of-field"
+    ]
+  },
+  {
+    "slug": "close-up",
+    "term": "Close-up",
+    "aliases": [
+      "CU"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A framing that fills most of the frame with the subject's face or a single object.",
+    "body": "A close-up keeps the subject large and readable while retaining a little context. It is the default for portraits and product hero shots. Pair it with lens and lighting choices to control mood.",
+    "why": "Stating close-up sets subject scale so the model does not pull back to a medium or wide view.",
+    "useWhen": [
+      "Portraits where expression matters.",
+      "Product shots that need detail without losing shape."
+    ],
+    "example": {
+      "weak": "A photo of a person.",
+      "strong": "Close-up portrait, 85mm lens, soft window light, shallow depth of field, natural skin texture."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (camera proximity)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "extreme-close-up",
+      "medium-shot",
+      "shallow-depth-of-field"
+    ]
+  },
+  {
+    "slug": "medium-shot",
+    "term": "Medium shot",
+    "aliases": [
+      "MS",
+      "waist shot"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A framing that shows the subject from roughly the waist up.",
+    "body": "A medium shot balances subject detail with environment. It is common for dialogue scenes, lifestyle images, and product-in-context shots. It avoids the intensity of a close-up and the distance of a wide shot.",
+    "why": "Medium shot tells the model to keep both subject and surroundings readable.",
+    "useWhen": [
+      "Lifestyle or narrative images.",
+      "Product shown in use with context."
+    ],
+    "example": {
+      "weak": "A person using a laptop.",
+      "strong": "Medium shot of a person using a laptop at a cafe table, 35mm lens, natural light, environment visible."
+    },
+    "sources": [
+      {
+        "title": "OpenAI image prompting guide",
+        "url": "https://developers.openai.com/api/docs/guides/image-prompting"
+      }
+    ],
+    "related": [
+      "close-up",
+      "wide-shot",
+      "establishing-shot"
+    ]
+  },
+  {
+    "slug": "wide-shot",
+    "term": "Wide shot",
+    "aliases": [
+      "WS",
+      "long shot"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A framing that shows the full subject with significant surrounding space.",
+    "body": "A wide shot places the subject in its environment and conveys scale, location, or isolation. Use it when setting matters as much as the subject. Pair with lens choice to control perspective distortion.",
+    "why": "Wide shot forces the model to include environment rather than cropping to the subject.",
+    "useWhen": [
+      "Landscapes, architecture, or crowd scenes.",
+      "Showing a subject's scale against its setting."
+    ],
+    "example": {
+      "weak": "A person in a city.",
+      "strong": "Wide shot of a lone figure on a foggy coastal road, cliffs and sea visible, 24mm lens, dawn light."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (camera proximity)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "establishing-shot",
+      "medium-shot",
+      "wide-angle-lens"
+    ]
+  },
+  {
+    "slug": "establishing-shot",
+    "term": "Establishing shot",
+    "aliases": [
+      "master shot"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A wide image that introduces the location and spatial layout of a scene.",
+    "body": "An establishing shot sets where the action happens before closer shots. In still image generation it works as a scene-setting frame: show the whole space, key landmarks, and lighting. It is often the first image in a sequence.",
+    "why": "Naming it asks the model to prioritise space and layout over subject detail.",
+    "useWhen": [
+      "Starting a set of images for a story or campaign.",
+      "You need the viewer to understand the setting."
+    ],
+    "example": {
+      "weak": "A street scene.",
+      "strong": "Establishing shot of a rain-soaked Tokyo alley at night, neon signs, puddles, wide 24mm lens, cinematic framing."
+    },
+    "sources": [
+      {
+        "title": "OpenAI image prompting guide",
+        "url": "https://developers.openai.com/api/docs/guides/image-prompting"
+      }
+    ],
+    "related": [
+      "wide-shot",
+      "cinematic-still"
+    ]
+  },
+  {
+    "slug": "low-angle",
+    "term": "Low angle",
+    "aliases": [
+      "low-angle shot",
+      "from below"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A camera position placed below the subject, looking upward.",
+    "body": "A low angle makes subjects look larger, more powerful, or more imposing. It can exaggerate height and drama. Specify it when you want authority or scale rather than a neutral eye-level view.",
+    "why": "Low angle changes perceived power and scale, which neutral prompts rarely produce.",
+    "useWhen": [
+      "Hero or villain portraits.",
+      "Architecture and monument shots."
+    ],
+    "example": {
+      "weak": "A photo of a building.",
+      "strong": "Low angle shot of a skyscraper, camera near ground, dramatic sky, wide-angle lens, vertical lines converging."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (camera position)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "high-angle",
+      "wide-angle-lens",
+      "framing"
+    ]
+  },
+  {
+    "slug": "high-angle",
+    "term": "High angle",
+    "aliases": [
+      "high-angle shot",
+      "from above"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A camera position placed above the subject, looking downward.",
+    "body": "A high angle makes subjects look smaller, vulnerable, or contained within their environment. It is useful for showing layout, isolation, or a subject's place in a scene. It differs from a true bird's-eye view by retaining some perspective.",
+    "why": "High angle sets a downward viewpoint that changes mood and readability of space.",
+    "useWhen": [
+      "Showing a subject within a larger environment.",
+      "Creating vulnerability or distance."
+    ],
+    "example": {
+      "weak": "A person walking.",
+      "strong": "High angle shot of a person walking across a zebra crossing, urban context visible, soft daylight."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (camera position)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "low-angle",
+      "wide-shot",
+      "framing"
+    ]
+  },
+  {
+    "slug": "wide-angle-lens",
+    "term": "Wide-angle lens",
+    "aliases": [
+      "wide angle",
+      "24mm",
+      "16mm"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A short focal length that captures a broad field of view with expanded perspective.",
+    "body": "Wide-angle lenses take in more scene and exaggerate distance between near and far objects. They are good for interiors, architecture, and immersive environments. They can distort faces if used too close.",
+    "why": "Naming the lens sets field of view and perspective instead of leaving it to the model's default.",
+    "useWhen": [
+      "Interiors, architecture, or expansive landscapes.",
+      "Immersive, close-to-subject viewpoints."
+    ],
+    "example": {
+      "weak": "A room photo.",
+      "strong": "Wide-angle lens, 24mm, interior of a small cafe, deep perspective, straight verticals, natural light."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (lens types)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "telephoto-lens",
+      "fisheye-lens",
+      "depth-of-field"
+    ]
+  },
+  {
+    "slug": "telephoto-lens",
+    "term": "Telephoto lens",
+    "aliases": [
+      "telephoto",
+      "200mm",
+      "long lens"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A long focal length that narrows field of view and compresses distance.",
+    "body": "Telephoto lenses bring distant subjects close and flatten the scene, making background elements appear larger and closer. They suit portraits, wildlife, and sports. They also reduce apparent depth, which can pair well with shallow depth of field.",
+    "why": "Telephoto sets both subject scale and perspective compression.",
+    "useWhen": [
+      "Portraits with compressed background.",
+      "Wildlife, sports, or distant subjects."
+    ],
+    "example": {
+      "weak": "A bird photo.",
+      "strong": "Telephoto lens, 400mm, bird in flight against blurred forest, compressed background, fast shutter."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (lens types)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "wide-angle-lens",
+      "macro-lens",
+      "bokeh"
+    ]
+  },
+  {
+    "slug": "macro-lens",
+    "term": "Macro lens",
+    "aliases": [
+      "macro",
+      "100mm macro"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A lens designed for extreme close focusing to render small subjects life-size or larger.",
+    "body": "Macro lenses reveal fine detail on insects, flowers, jewellery, or textures. They usually give very shallow depth of field at close distances, so focus plane matters. Specify macro when the subject is small and detail is the point.",
+    "why": "Macro tells the model to render small subjects with fine detail rather than a generic close-up.",
+    "useWhen": [
+      "Insects, flowers, jewellery, or surface texture.",
+      "Detail shots where scale is small."
+    ],
+    "example": {
+      "weak": "A flower photo.",
+      "strong": "Macro lens, 100mm, dew-covered flower petal, extreme detail, shallow depth of field, soft light."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (lens types)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "extreme-close-up",
+      "telephoto-lens",
+      "aperture"
+    ]
+  },
+  {
+    "slug": "fisheye-lens",
+    "term": "Fisheye lens",
+    "aliases": [
+      "fisheye"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "An ultra-wide lens that produces strong barrel distortion and a curved horizon.",
+    "body": "Fisheye lenses capture an extremely wide field, often near 180 degrees, with pronounced distortion. They create a distinctive, immersive, sometimes surreal look. Use them deliberately; they are not a substitute for a normal wide-angle lens.",
+    "why": "Fisheye signals a specific distorted aesthetic rather than a standard wide shot.",
+    "useWhen": [
+      "Skate, action, or immersive interior shots.",
+      "Stylised, distorted perspectives."
+    ],
+    "example": {
+      "weak": "A skate photo.",
+      "strong": "Fisheye lens, skateboarder mid-trick, curved ramp edges, dynamic composition, bright daylight."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (lens types)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "wide-angle-lens",
+      "tilt-shift"
+    ]
+  },
+  {
+    "slug": "tilt-shift",
+    "term": "Tilt-shift",
+    "aliases": [
+      "tilt shift",
+      "miniature effect"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A lens effect that selectively focuses a narrow band and can make scenes look miniature.",
+    "body": "Tilt-shift uses selective focus to keep one slice sharp and blur the rest, often making real scenes look like toy models. It is also used for perspective correction in architecture. Specify it when you want that distinctive slice of focus.",
+    "why": "Tilt-shift sets a selective-focus look that standard depth of field does not imply.",
+    "useWhen": [
+      "Miniature or toy-like city scenes.",
+      "Architectural perspective control."
+    ],
+    "example": {
+      "weak": "A city photo.",
+      "strong": "Tilt-shift photo of a city street, narrow horizontal plane of sharp focus, rest blurred, miniature effect."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (camera settings)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "shallow-depth-of-field",
+      "bokeh",
+      "aperture"
+    ]
+  },
+  {
+    "slug": "shallow-depth-of-field",
+    "term": "Shallow depth of field",
+    "aliases": [
+      "shallow DOF",
+      "shallow focus"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A narrow plane of sharp focus with foreground and background blurred.",
+    "body": "Shallow depth of field isolates the subject by blurring everything else. It is controlled by aperture, focal length, and subject distance. Specify it for portraits, products, and detail shots where separation matters.",
+    "why": "Shallow depth of field tells the model to blur surroundings rather than keep everything sharp.",
+    "useWhen": [
+      "Portraits and product hero shots.",
+      "Isolating a subject from a busy background."
+    ],
+    "example": {
+      "weak": "A product photo.",
+      "strong": "Shallow depth of field, product sharp, background softly blurred, 85mm lens, f/1.8, studio light."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (camera settings)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "depth-of-field",
+      "bokeh",
+      "aperture"
+    ]
+  },
+  {
+    "slug": "depth-of-field",
+    "term": "Depth of field",
+    "aliases": [
+      "DOF",
+      "focus depth"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "The range of distance in a scene that appears acceptably sharp.",
+    "body": "Depth of field describes how much of the image is in focus. Deep depth of field keeps everything sharp; shallow keeps only a slice sharp. Name the desired amount rather than relying on the model to infer it.",
+    "why": "Specifying depth of field controls how much context stays sharp.",
+    "useWhen": [
+      "Landscapes needing front-to-back sharpness.",
+      "Any shot where focus range matters."
+    ],
+    "example": {
+      "weak": "A landscape photo.",
+      "strong": "Deep depth of field, sharp from foreground rocks to distant mountains, f/11, 24mm lens."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (camera settings)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "shallow-depth-of-field",
+      "aperture",
+      "bokeh"
+    ]
+  },
+  {
+    "slug": "bokeh",
+    "term": "Bokeh",
+    "aliases": [
+      "background blur",
+      "bokeh balls"
+    ],
+    "domain": "images",
+    "type": "word",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "The quality of out-of-focus blur, often seen as soft light discs in backgrounds.",
+    "body": "Bokeh refers to how blurred areas render, not just that they are blurred. Good bokeh is smooth and non-distracting. Mention it when you want pleasing background blur, especially with point light sources.",
+    "why": "Bokeh sets the character of background blur rather than merely requesting blur.",
+    "useWhen": [
+      "Portraits with city lights behind the subject.",
+      "Product shots on a blurred background."
+    ],
+    "example": {
+      "weak": "A portrait with blur.",
+      "strong": "Portrait with creamy bokeh, city lights as soft discs behind subject, 85mm lens, f/1.4."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (camera settings)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "shallow-depth-of-field",
+      "aperture",
+      "telephoto-lens"
+    ]
+  },
+  {
+    "slug": "aperture",
+    "term": "Aperture",
+    "aliases": [
+      "f-stop",
+      "f/1.8",
+      "f/11"
+    ],
+    "domain": "images",
+    "type": "word",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "The lens opening that controls how much light enters and how deep the focus is.",
+    "body": "Aperture is expressed as an f-number. Low f-numbers like f/1.4 give shallow depth of field and more light; high f-numbers like f/11 give deep focus. Mention it to steer both exposure and focus behaviour.",
+    "why": "Aperture gives the model a concrete optical cue for focus depth.",
+    "useWhen": [
+      "You need a specific focus depth.",
+      "Low-light scenes where light gathering matters."
+    ],
+    "example": {
+      "weak": "A night photo.",
+      "strong": "Night street photo, f/1.8, shallow depth of field, point light sources as bokeh, 50mm lens."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (camera settings)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "depth-of-field",
+      "shallow-depth-of-field",
+      "bokeh"
+    ]
+  },
+  {
+    "slug": "long-exposure",
+    "term": "Long exposure",
+    "aliases": [
+      "slow shutter",
+      "motion blur"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A technique using a slow shutter speed to blur motion and gather more light.",
+    "body": "Long exposure renders moving water, clouds, or light trails as smooth streaks while static elements stay sharp. It creates a distinctive, often ethereal look. Specify it when motion should be recorded as blur rather than frozen.",
+    "why": "Long exposure tells the model to render motion as streaks rather than crisp action.",
+    "useWhen": [
+      "Waterfalls, seascapes, or night traffic.",
+      "Astrophotography or light trails."
+    ],
+    "example": {
+      "weak": "A waterfall photo.",
+      "strong": "Long exposure waterfall, silky smooth water, sharp rocks, 10 second shutter, tripod, polarising filter."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (camera settings)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "aperture",
+      "depth-of-field"
+    ]
+  },
+  {
+    "slug": "film-grain",
+    "term": "Film grain",
+    "aliases": [
+      "grain",
+      "film texture"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A textured, speckled look reminiscent of photographic film.",
+    "body": "Film grain adds organic texture and a tactile, analogue feel. It can reduce the overly smooth look of digital renders. Mention it for vintage, documentary, or cinematic stills. Modern models respond well to it as a quality cue.",
+    "why": "Film grain sets texture and mood without vague quality words.",
+    "useWhen": [
+      "Vintage, documentary, or cinematic aesthetics.",
+      "Avoiding an overly smooth digital look."
+    ],
+    "example": {
+      "weak": "A photo of a street.",
+      "strong": "Street photo, 35mm film, visible film grain, high contrast, black and white."
+    },
+    "sources": [
+      {
+        "title": "OpenAI image prompting guide (quality cues)",
+        "url": "https://developers.openai.com/api/docs/guides/image-prompting"
+      }
+    ],
+    "related": [
+      "film-stock",
+      "monochrome",
+      "cinematic-still"
+    ]
+  },
+  {
+    "slug": "lens-flare",
+    "term": "Lens flare",
+    "aliases": [
+      "flare",
+      "sun flare"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "Light artifacts caused by a bright source hitting the lens, often as streaks or orbs.",
+    "body": "Lens flare can add drama, warmth, or a cinematic feel, especially in backlit scenes. It is an optical artifact rather than a subject. Use it deliberately; overuse looks cliched. It pairs well with golden hour and backlighting.",
+    "why": "Lens flare signals a specific optical effect and mood.",
+    "useWhen": [
+      "Cinematic or dramatic backlit scenes.",
+      "Golden hour portraits and landscapes."
+    ],
+    "example": {
+      "weak": "A sunset photo.",
+      "strong": "Backlit portrait at sunset, anamorphic lens flare, warm rim light, cinematic still."
+    },
+    "sources": [
+      {
+        "title": "Adobe golden hour photography guide",
+        "url": "https://www.adobe.com/creativecloud/photography/technique/golden-hour.html"
+      }
+    ],
+    "related": [
+      "golden-hour",
+      "backlighting",
+      "cinematic-still"
+    ]
+  },
+  {
+    "slug": "golden-hour",
+    "term": "Golden hour",
+    "aliases": [
+      "magic hour",
+      "warm hour"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "The warm, soft light shortly after sunrise or before sunset.",
+    "body": "Golden hour light is low, warm, and directional, producing long shadows and flattering tones. It is one of the most reliable natural-light cues for photography and image generation. Specify it for warmth and atmosphere rather than generic sunset.",
+    "why": "Golden hour sets colour temperature, direction, and mood in one phrase.",
+    "useWhen": [
+      "Outdoor portraits and landscapes.",
+      "Warm, flattering, cinematic light."
+    ],
+    "example": {
+      "weak": "A sunset photo.",
+      "strong": "Golden hour portrait, warm orange sunlight, long soft shadows, backlit with warm glow."
+    },
+    "sources": [
+      {
+        "title": "Adobe golden hour photography guide",
+        "url": "https://www.adobe.com/creativecloud/photography/technique/golden-hour.html"
+      }
+    ],
+    "related": [
+      "blue-hour",
+      "backlighting",
+      "lens-flare"
+    ]
+  },
+  {
+    "slug": "blue-hour",
+    "term": "Blue hour",
+    "aliases": [
+      "twilight",
+      "civil twilight"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "The cool, diffused twilight light just before sunrise or after sunset.",
+    "body": "Blue hour light is predominantly blue, soft, and nearly shadowless because the sun is below the horizon. It suits cityscapes, architecture, and moody outdoor scenes. It contrasts with the warmth of golden hour.",
+    "why": "Blue hour sets a cool, atmospheric light that generic evening prompts rarely produce.",
+    "useWhen": [
+      "Cityscapes and architecture at dusk.",
+      "Cool, moody outdoor scenes."
+    ],
+    "example": {
+      "weak": "An evening city photo.",
+      "strong": "Blue hour cityscape, cool blue ambient light, wet streets reflecting neon, long exposure."
+    },
+    "sources": [
+      {
+        "title": "Adobe golden hour photography guide",
+        "url": "https://www.adobe.com/creativecloud/photography/technique/golden-hour.html"
+      }
+    ],
+    "related": [
+      "golden-hour",
+      "long-exposure",
+      "color-grading"
+    ]
+  },
+  {
+    "slug": "film-stock",
+    "term": "Film stock",
+    "aliases": [
+      "Kodak Portra",
+      "Fuji Velvia",
+      "film emulation"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A named photographic film whose colour and contrast characteristics are emulated.",
+    "body": "Different film stocks produce different palettes: Portra for skin tones, Velvia for saturated landscapes, Tri-X for high-contrast black and white. Naming a stock gives the model a concrete colour reference instead of vague mood words.",
+    "why": "Film stock provides a precise, named colour and contrast target.",
+    "useWhen": [
+      "You want a specific analogue palette.",
+      "Portraits, landscapes, or vintage looks."
+    ],
+    "example": {
+      "weak": "A vintage photo.",
+      "strong": "Portrait on Kodak Portra 400, soft warm skin tones, fine grain, natural colour."
+    },
+    "sources": [
+      {
+        "title": "Flux prompting guide (camera and style references)",
+        "url": "https://docs.bfl.ai/guides/prompting_unified_basics"
+      }
+    ],
+    "related": [
+      "film-grain",
+      "color-grading",
+      "monochrome"
+    ]
+  },
+  {
+    "slug": "rim-light",
+    "term": "Rim light",
+    "aliases": [
+      "back rim",
+      "edge light"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "Light placed behind the subject that outlines its edges with a bright rim.",
+    "body": "Rim light separates the subject from a dark background by tracing hair, shoulders, or contours. It adds depth and a cinematic feel. It is often combined with a darker key light or low-key setups.",
+    "why": "Rim light explicitly requests edge separation that models often omit.",
+    "useWhen": [
+      "Portraits against dark backgrounds.",
+      "Cinematic or dramatic scenes."
+    ],
+    "example": {
+      "weak": "A portrait.",
+      "strong": "Portrait with strong rim light outlining hair and shoulders, dark background, low-key."
+    },
+    "sources": [
+      {
+        "title": "cv.cm portrait lighting setups",
+        "url": "https://cv.cm/en/reference/lighting-setups"
+      }
+    ],
+    "related": [
+      "backlighting",
+      "low-key-lighting",
+      "chiaroscuro"
+    ]
+  },
+  {
+    "slug": "rembrandt-lighting",
+    "term": "Rembrandt lighting",
+    "aliases": [
+      "Rembrandt light"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A portrait lighting pattern with a small triangle of light on the shadowed cheek.",
+    "body": "Rembrandt lighting uses a key light about 45 degrees to the side and above, producing a triangle of light on the far cheek. It is dramatic yet flattering and works with a single light. Name it for a classical, sculpted portrait look.",
+    "why": "The named pattern gives the model a precise light position and resulting shadow.",
+    "useWhen": [
+      "Classical or dramatic portraits.",
+      "Single-light studio setups."
+    ],
+    "example": {
+      "weak": "A dramatic portrait.",
+      "strong": "Rembrandt lighting, triangle of light on shadowed cheek, single key light, dark background."
+    },
+    "sources": [
+      {
+        "title": "MasterClass Rembrandt lighting guide",
+        "url": "https://www.masterclass.com/articles/rembrandt-lighting"
+      }
+    ],
+    "related": [
+      "chiaroscuro",
+      "split-lighting",
+      "butterfly-lighting"
+    ]
+  },
+  {
+    "slug": "butterfly-lighting",
+    "term": "Butterfly lighting",
+    "aliases": [
+      "paramount lighting",
+      "glamour lighting"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A front-facing overhead light that creates a butterfly-shaped shadow under the nose.",
+    "body": "Butterfly lighting places the key light directly in front and above the subject, producing a small shadow under the nose. It is a classic glamour and beauty setup. It flatters many face shapes and suits beauty and fashion portraits.",
+    "why": "Butterfly lighting sets a specific, named beauty-light position.",
+    "useWhen": [
+      "Beauty, fashion, or glamour portraits.",
+      "Even, flattering facial lighting."
+    ],
+    "example": {
+      "weak": "A beauty portrait.",
+      "strong": "Butterfly lighting, overhead front light, glamour portrait, soft shadow under nose, white background."
+    },
+    "sources": [
+      {
+        "title": "Digital Photography School butterfly lighting",
+        "url": "https://digital-photography-school.com/how-to-achieve-perfect-butterfly-lighting"
+      }
+    ],
+    "related": [
+      "rembrandt-lighting",
+      "split-lighting",
+      "high-key-lighting"
+    ]
+  },
+  {
+    "slug": "split-lighting",
+    "term": "Split lighting",
+    "aliases": [
+      "split light"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "Lighting that illuminates exactly half the face while the other half falls in shadow.",
+    "body": "Split lighting places the key light at 90 degrees to the subject, creating a hard division between light and dark. It is the most dramatic of the common portrait patterns and suits intense, mysterious, or character-driven portraits.",
+    "why": "Split lighting requests a precise, high-contrast division of the face.",
+    "useWhen": [
+      "Dramatic or mysterious portraits.",
+      "Character and villain imagery."
+    ],
+    "example": {
+      "weak": "A moody portrait.",
+      "strong": "Split lighting, half face illuminated, half in shadow, hard side light, dark background."
+    },
+    "sources": [
+      {
+        "title": "Shutterstock portrait lighting setups",
+        "url": "https://www.shutterstock.com/blog/portrait-lighting-setups"
+      }
+    ],
+    "related": [
+      "rembrandt-lighting",
+      "chiaroscuro",
+      "low-key-lighting"
+    ]
+  },
+  {
+    "slug": "three-point-lighting",
+    "term": "Three-point lighting",
+    "aliases": [
+      "3-point lighting"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A standard setup with key, fill, and back light for balanced, dimensional subjects.",
+    "body": "Three-point lighting uses a key light for main illumination, a fill light to soften shadows, and a back or rim light for separation. It is the default for studio portraits, interviews, and product shots. Name it for clean, controlled, professional lighting.",
+    "why": "Three-point lighting requests a balanced, professional studio look.",
+    "useWhen": [
+      "Studio portraits and product shots.",
+      "Clean, controlled, commercial lighting."
+    ],
+    "example": {
+      "weak": "A studio photo.",
+      "strong": "Three-point lighting, key light camera left, soft fill, rim light, neutral background."
+    },
+    "sources": [
+      {
+        "title": "cv.cm portrait lighting setups",
+        "url": "https://cv.cm/en/reference/lighting-setups"
+      }
+    ],
+    "related": [
+      "softbox",
+      "rim-light",
+      "high-key-lighting"
+    ]
+  },
+  {
+    "slug": "softbox",
+    "term": "Softbox",
+    "aliases": [
+      "soft box",
+      "diffused light"
+    ],
+    "domain": "images",
+    "type": "word",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A light modifier that diffuses light into a soft, even source.",
+    "body": "A softbox makes light larger and softer, reducing harsh shadows and specular highlights. It is the workhorse of portrait and product photography. Mention it when you want gentle, flattering, controlled light rather than hard shadows.",
+    "why": "Softbox signals soft, diffused light quality.",
+    "useWhen": [
+      "Flattering portraits and product shots.",
+      "Reducing harsh shadows and glare."
+    ],
+    "example": {
+      "weak": "A product photo.",
+      "strong": "Product photo, softbox lighting, soft even light, minimal shadows, white background."
+    },
+    "sources": [
+      {
+        "title": "cv.cm portrait lighting setups",
+        "url": "https://cv.cm/en/reference/lighting-setups"
+      }
+    ],
+    "related": [
+      "three-point-lighting",
+      "high-key-lighting",
+      "rim-light"
+    ]
+  },
+  {
+    "slug": "backlighting",
+    "term": "Backlighting",
+    "aliases": [
+      "back light",
+      "backlit"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "Light coming from behind the subject, often creating silhouettes or halos.",
+    "body": "Backlighting places the light source behind the subject, producing glow, silhouettes, or rim highlights. It is common in golden hour portraits and cinematic scenes. Specify it to get glow and separation rather than front-lit clarity.",
+    "why": "Backlighting sets light direction and its characteristic glow.",
+    "useWhen": [
+      "Golden hour portraits and silhouettes.",
+      "Cinematic glow and atmosphere."
+    ],
+    "example": {
+      "weak": "A sunset portrait.",
+      "strong": "Backlit portrait at golden hour, warm rim glow, soft silhouette, lens flare."
+    },
+    "sources": [
+      {
+        "title": "Adobe golden hour photography guide",
+        "url": "https://www.adobe.com/creativecloud/photography/technique/golden-hour.html"
+      }
+    ],
+    "related": [
+      "rim-light",
+      "golden-hour",
+      "lens-flare"
+    ]
+  },
+  {
+    "slug": "high-key-lighting",
+    "term": "High-key lighting",
+    "aliases": [
+      "high key"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "Bright, low-contrast lighting with light shadows and an airy feel.",
+    "body": "High-key lighting uses large, bright sources and a light background, minimising shadows. It suits beauty, fashion, product, and cheerful lifestyle imagery. Name it when you want brightness and openness rather than drama.",
+    "why": "High-key sets an overall bright, low-contrast mood.",
+    "useWhen": [
+      "Beauty, fashion, and product photography.",
+      "Bright, cheerful, or clean aesthetics."
+    ],
+    "example": {
+      "weak": "A bright photo.",
+      "strong": "High-key lighting, bright even light, white background, minimal shadows, beauty portrait."
+    },
+    "sources": [
+      {
+        "title": "cv.cm portrait lighting setups",
+        "url": "https://cv.cm/en/reference/lighting-setups"
+      }
+    ],
+    "related": [
+      "low-key-lighting",
+      "softbox",
+      "butterfly-lighting"
+    ]
+  },
+  {
+    "slug": "low-key-lighting",
+    "term": "Low-key lighting",
+    "aliases": [
+      "low key"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "Dark, high-contrast lighting where most of the frame is in shadow.",
+    "body": "Low-key lighting keeps most of the image dark, revealing the subject with a single controlled source. It creates mood, mystery, and drama. It is common in noir, fine art, and character portraits.",
+    "why": "Low-key sets a dark, dramatic tonal range.",
+    "useWhen": [
+      "Moody, dramatic, or noir imagery.",
+      "Fine art and character portraits."
+    ],
+    "example": {
+      "weak": "A dark photo.",
+      "strong": "Low-key lighting, single side light, deep shadows, dark background, noir portrait."
+    },
+    "sources": [
+      {
+        "title": "cv.cm portrait lighting setups",
+        "url": "https://cv.cm/en/reference/lighting-setups"
+      }
+    ],
+    "related": [
+      "high-key-lighting",
+      "chiaroscuro",
+      "split-lighting"
+    ]
+  },
+  {
+    "slug": "chiaroscuro",
+    "term": "Chiaroscuro",
+    "aliases": [
+      "light-dark",
+      "chiaroscuro lighting"
+    ],
+    "domain": "images",
+    "type": "word",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "Strong contrast between light and shadow to model form with a painterly feel.",
+    "body": "Chiaroscuro uses a single dominant light against deep shadow to reveal shape and volume, as in classical painting. It overlaps with low-key but emphasises the sculpting of form. Specify it for dramatic, painterly images.",
+    "why": "Chiaroscuro requests a specific sculpted light-shadow relationship.",
+    "useWhen": [
+      "Dramatic, painterly portraits.",
+      "Fine art and still life imagery."
+    ],
+    "example": {
+      "weak": "A dramatic portrait.",
+      "strong": "Chiaroscuro portrait, single side light, deep shadow, sculpted face, dark background."
+    },
+    "sources": [
+      {
+        "title": "ExpertPhotography chiaroscuro guide",
+        "url": "https://expertphotography.com/chiaroscuro-lighting"
+      }
+    ],
+    "related": [
+      "rembrandt-lighting",
+      "low-key-lighting",
+      "volumetric-lighting"
+    ]
+  },
+  {
+    "slug": "volumetric-lighting",
+    "term": "Volumetric lighting",
+    "aliases": [
+      "god rays",
+      "light rays",
+      "crepuscular rays"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "Visible beams of light made apparent by dust, fog, or haze in the air.",
+    "body": "Volumetric lighting renders light as physical rays, such as sunbeams through a forest canopy or cathedral windows. It adds atmosphere and depth. Mention it when light itself should be a visible element.",
+    "why": "Volumetric lighting makes light beams visible, not just illumination.",
+    "useWhen": [
+      "Atmospheric forest, cathedral, or fog scenes.",
+      "Cinematic and fantasy environments."
+    ],
+    "example": {
+      "weak": "A forest photo.",
+      "strong": "Volumetric lighting, sunbeams through foggy forest canopy, visible light rays, atmospheric."
+    },
+    "sources": [
+      {
+        "title": "Google Imagen prompt guide (lighting modifiers)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "chiaroscuro",
+      "cinematic-still",
+      "color-grading"
+    ]
+  },
+  {
+    "slug": "color-grading",
+    "term": "Color grading",
+    "aliases": [
+      "colour grading",
+      "grade"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "The deliberate adjustment of colour and tone to set a mood or style.",
+    "body": "Color grading is the final colour treatment that gives an image its look, from teal-and-orange cinema to muted documentary. Naming a grade or describing hues gives the model a concrete palette target rather than vague mood words.",
+    "why": "Color grading sets a coherent colour treatment and mood.",
+    "useWhen": [
+      "Cinematic, advertising, or branded imagery.",
+      "When colour mood matters."
+    ],
+    "example": {
+      "weak": "A nice photo.",
+      "strong": "Cinematic color grading, teal shadows and orange highlights, muted contrast."
+    },
+    "sources": [
+      {
+        "title": "Flux prompting guide (colours and lighting)",
+        "url": "https://docs.bfl.ai/guides/prompting_unified_building"
+      }
+    ],
+    "related": [
+      "teal-and-orange",
+      "color-palette",
+      "monochrome"
+    ]
+  },
+  {
+    "slug": "teal-and-orange",
+    "term": "Teal and orange",
+    "aliases": [
+      "teal-orange",
+      "orange and teal"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A cinematic colour palette pairing cool teal shadows with warm orange highlights.",
+    "body": "Teal and orange is a widely used cinematic colour grade that separates subjects (warm skin tones) from backgrounds (cool environments). It is a concrete, named palette that models recognise. Use it for a polished film look.",
+    "why": "Teal and orange is a precise, named palette cue.",
+    "useWhen": [
+      "Cinematic portraits and film stills.",
+      "Polished, commercial colour looks."
+    ],
+    "example": {
+      "weak": "A movie still.",
+      "strong": "Cinematic still, teal and orange colour grade, warm skin tones against cool background."
+    },
+    "sources": [
+      {
+        "title": "Flux prompting guide (colours and style)",
+        "url": "https://docs.bfl.ai/guides/prompting_unified_building"
+      }
+    ],
+    "related": [
+      "color-grading",
+      "color-palette",
+      "cinematic-still"
+    ]
+  },
+  {
+    "slug": "color-palette",
+    "term": "Color palette",
+    "aliases": [
+      "palette",
+      "colour palette"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "The set of colours that define an image's look.",
+    "body": "A colour palette can be described by named colours, hex values, or mood words. Being explicit prevents the model from choosing arbitrary colours. Flux and other modern models accept hex codes for precise matching.",
+    "why": "Specifying a palette constrains colour choices to a coherent set.",
+    "useWhen": [
+      "Brand, illustration, or design work.",
+      "When colour consistency matters."
+    ],
+    "example": {
+      "weak": "A colourful image.",
+      "strong": "Muted earth-tone colour palette: terracotta, sage, cream, and charcoal."
+    },
+    "sources": [
+      {
+        "title": "Flux prompting guide (hex colours)",
+        "url": "https://docs.bfl.ai/guides/prompting_guide_flux2"
+      }
+    ],
+    "related": [
+      "color-grading",
+      "monochrome",
+      "teal-and-orange"
+    ]
+  },
+  {
+    "slug": "monochrome",
+    "term": "Monochrome",
+    "aliases": [
+      "black and white",
+      "B&W",
+      "grayscale"
+    ],
+    "domain": "images",
+    "type": "word",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "An image using a single colour or tonal range, usually black and white.",
+    "body": "Monochrome removes colour and emphasises form, texture, and contrast. It can be pure grayscale or a single tinted colour. Specify it to avoid unwanted colour and to set a classic or editorial mood.",
+    "why": "Monochrome explicitly removes colour and sets a tonal focus.",
+    "useWhen": [
+      "Classic, editorial, or fine art looks.",
+      "Emphasising form and texture."
+    ],
+    "example": {
+      "weak": "A photo of a person.",
+      "strong": "Monochrome black and white portrait, high contrast, film grain, 50mm lens."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (film types)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "film-grain",
+      "film-stock",
+      "color-grading"
+    ]
+  },
+  {
+    "slug": "photorealistic",
+    "term": "Photorealistic",
+    "aliases": [
+      "photoreal",
+      "real photograph"
+    ],
+    "domain": "images",
+    "type": "word",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A request for the image to look like a real photograph.",
+    "body": "Modern models need the word photorealistic explicitly to engage photographic rendering. Pair it with camera, lens, and lighting cues. Without it, models may default to an illustrated or stylised look.",
+    "why": "Photorealistic explicitly switches the model into photographic rendering.",
+    "useWhen": [
+      "Any image that must read as a real photo.",
+      "Product, portrait, or documentary imagery."
+    ],
+    "example": {
+      "weak": "A photo of a person.",
+      "strong": "Photorealistic portrait, 50mm lens, natural skin texture, soft window light, shallow depth of field."
+    },
+    "sources": [
+      {
+        "title": "OpenAI image prompting guide (specificity)",
+        "url": "https://developers.openai.com/api/docs/guides/image-prompting"
+      }
+    ],
+    "related": [
+      "film-grain",
+      "color-grading"
+    ]
+  },
+  {
+    "slug": "cinematic-still",
+    "term": "Cinematic still",
+    "aliases": [
+      "cinematic",
+      "movie still",
+      "film still"
+    ],
+    "domain": "images",
+    "type": "phrase",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A single frame with the look of a film: widescreen, graded colour, and depth.",
+    "body": "A cinematic still implies widescreen aspect ratio, colour grading, depth of field, and often film grain. It is a bundle of cues rather than one technique. Specify it for film-like imagery and combine with shot size and lighting.",
+    "why": "Cinematic still bundles multiple film cues into one readable phrase.",
+    "useWhen": [
+      "Film-like or narrative imagery.",
+      "Advertising and editorial hero images."
+    ],
+    "example": {
+      "weak": "A movie scene.",
+      "strong": "Cinematic still, 2.39:1 aspect, anamorphic lens flare, teal and orange grade, shallow depth of field."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (aspect ratios)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "color-grading",
+      "teal-and-orange",
+      "lens-flare"
+    ]
+  },
+  {
+    "slug": "rule-of-thirds",
+    "term": "Rule of thirds",
+    "aliases": [
+      "thirds grid"
+    ],
+    "domain": "images",
+    "type": "principle",
+    "tags": [
+      "design",
+      "generate"
+    ],
+    "summary": "A composition principle placing key elements on a 3x3 grid's lines and intersections.",
+    "body": "The rule of thirds divides the frame into thirds horizontally and vertically, placing subjects or horizons on those lines. It creates balance and visual interest. Mention it when composition should feel intentional rather than centred.",
+    "why": "Rule of thirds sets a specific compositional structure.",
+    "useWhen": [
+      "Balanced, intentional compositions.",
+      "When centred framing feels static."
+    ],
+    "example": {
+      "weak": "A landscape photo.",
+      "strong": "Landscape photo, horizon on lower third, subject on right intersection, rule of thirds, wide-angle lens."
+    },
+    "sources": [
+      {
+        "title": "OpenAI image prompting guide (composition)",
+        "url": "https://developers.openai.com/api/docs/guides/image-prompting"
+      }
+    ],
+    "related": [
+      "negative-space",
+      "framing",
+      "color-palette"
+    ]
+  },
+  {
+    "slug": "negative-space",
+    "term": "Negative space",
+    "aliases": [
+      "empty space",
+      "white space"
+    ],
+    "domain": "images",
+    "type": "principle",
+    "tags": [
+      "design",
+      "generate"
+    ],
+    "summary": "Empty area around the subject that gives it room and emphasis.",
+    "body": "Negative space is the unoccupied part of the frame. It can create minimalism, focus, and room for text or UI. Specify it when the composition should breathe rather than fill every corner.",
+    "why": "Negative space requests breathing room that models often fill.",
+    "useWhen": [
+      "Minimalist or editorial compositions.",
+      "Images needing space for copy or UI."
+    ],
+    "example": {
+      "weak": "A product photo.",
+      "strong": "Product photo, subject centred, large negative space on left for text, clean background."
+    },
+    "sources": [
+      {
+        "title": "OpenAI image prompting guide (composition)",
+        "url": "https://developers.openai.com/api/docs/guides/image-prompting"
+      }
+    ],
+    "related": [
+      "rule-of-thirds",
+      "framing",
+      "color-palette"
+    ]
+  },
+  {
+    "slug": "framing",
+    "term": "Framing",
+    "aliases": [
+      "compositional framing",
+      "frame within frame"
+    ],
+    "domain": "images",
+    "type": "principle",
+    "tags": [
+      "design",
+      "generate"
+    ],
+    "summary": "Using elements within the scene to surround and draw attention to the subject.",
+    "body": "Framing uses doorways, windows, branches, or arches to create a natural border around the subject. It adds depth and focus. Specify it when you want the subject contained and emphasised by its surroundings.",
+    "why": "Framing requests a specific compositional device for focus and depth.",
+    "useWhen": [
+      "Portraits or scenes with natural borders.",
+      "Adding depth and focus."
+    ],
+    "example": {
+      "weak": "A portrait.",
+      "strong": "Portrait using framing by a doorway, subject in centre, foreground arch blurred, depth."
+    },
+    "sources": [
+      {
+        "title": "OpenAI image prompting guide (composition)",
+        "url": "https://developers.openai.com/api/docs/guides/image-prompting"
+      }
+    ],
+    "related": [
+      "negative-space",
+      "rule-of-thirds",
+      "color-palette"
+    ]
+  },
+  {
+    "slug": "negative-prompt",
+    "term": "Negative prompt",
+    "aliases": [
+      "negative prompts",
+      "--no"
+    ],
+    "domain": "images",
+    "type": "parameter",
+    "tags": [
+      "generate",
+      "optimize"
+    ],
+    "summary": "A list of elements to exclude from the generated image.",
+    "body": "Negative prompts tell the model what to avoid. They are supported in Stable Diffusion and Imagen, but not in Flux 2/3 or OpenAI's GPT Image models. On models that lack them, describe the desired scene positively instead.",
+    "why": "Negative prompts remove unwanted elements where supported; knowing support avoids wasted tokens.",
+    "useWhen": [
+      "Stable Diffusion or Imagen workflows.",
+      "Removing artefacts like watermarks or extra limbs."
+    ],
+    "example": {
+      "weak": "A clean photo, no watermark.",
+      "strong": "A clean product photo. Negative prompt: watermark, text, logo, extra fingers."
+    },
+    "sources": [
+      {
+        "title": "Imagen prompt guide (negative prompts)",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide"
+      }
+    ],
+    "related": [
+      "prompt-weighting",
+      "cfg-scale",
+      "aspect-ratio"
+    ]
+  },
+  {
+    "slug": "prompt-weighting",
+    "term": "Prompt weighting",
+    "aliases": [
+      "weights",
+      "(word:1.3)",
+      "emphasis"
+    ],
+    "domain": "images",
+    "type": "parameter",
+    "tags": [
+      "generate",
+      "optimize"
+    ],
+    "summary": "Adjusting how strongly the model attends to parts of a prompt.",
+    "body": "Weighting increases or decreases the influence of words, using syntax like (word:1.3) in Stable Diffusion or repeated emphasis in natural language. It helps when a desired element is being ignored. Support varies by model.",
+    "why": "Weighting lets you prioritise elements without rewriting the whole prompt.",
+    "useWhen": [
+      "A key detail is being ignored.",
+      "Fine-tuning element prominence."
+    ],
+    "example": {
+      "weak": "A red car and a blue sky.",
+      "strong": "Prompt weighting: (red car:1.4) parked under a (blue sky:0.8)."
+    },
+    "sources": [
+      {
+        "title": "Stable Diffusion img2img pipeline (negative_prompt)",
+        "url": "https://huggingface.co/docs/diffusers/main/en/api/pipelines/stable_diffusion/img2img"
+      }
+    ],
+    "related": [
+      "negative-prompt",
+      "cfg-scale",
+      "sampler"
+    ]
+  },
+  {
+    "slug": "aspect-ratio",
+    "term": "Aspect ratio",
+    "aliases": [
+      "--ar",
+      "--aspect",
+      "AR"
+    ],
+    "domain": "images",
+    "type": "parameter",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "The proportional width and height of the output image.",
+    "body": "Aspect ratio is expressed as width:height, such as 16:9 or 1:1. In Midjourney use --ar 16:9; in APIs use size or aspect_ratio fields. Choose it for the intended platform and composition rather than accepting the default square.",
+    "why": "Aspect ratio sets canvas shape for the target use.",
+    "useWhen": [
+      "Social, print, or screen-specific outputs.",
+      "Controlling composition orientation."
+    ],
+    "example": {
+      "weak": "A landscape image.",
+      "strong": "A mountain landscape, --ar 16:9, wide cinematic framing."
+    },
+    "sources": [
+      {
+        "title": "Midjourney aspect ratio docs",
+        "url": "https://docs.midjourney.com/hc/en-us/articles/31894244298125-Aspect-Ratio"
+      }
+    ],
+    "related": [
+      "negative-prompt",
+      "image-seed",
+      "stylize"
+    ]
+  },
+  {
+    "slug": "image-seed",
+    "term": "Image seed",
+    "aliases": [
+      "seed",
+      "random seed",
+      "noise seed"
+    ],
+    "domain": "images",
+    "type": "parameter",
+    "tags": [
+      "generate",
+      "optimize"
+    ],
+    "summary": "The starting noise value that makes a generation reproducible.",
+    "body": "A seed fixes the initial random noise so the same prompt and settings produce a similar image. It is useful for iteration and comparison. Flux 3 and OpenAI GPT Image do not expose a seed field, so reproducibility is not guaranteed there.",
+    "why": "Seed enables reproducible iteration where supported.",
+    "useWhen": [
+      "Iterating on a promising result.",
+      "Comparing parameter changes fairly."
+    ],
+    "example": {
+      "weak": "A castle image.",
+      "strong": "A castle on a hill, seed: 42, same prompt reused to test lighting changes."
+    },
+    "sources": [
+      {
+        "title": "Midjourney aspect ratio docs (seed range)",
+        "url": "https://docs.midjourney.com/hc/en-us/articles/31894244298125-Aspect-Ratio"
+      }
+    ],
+    "related": [
+      "aspect-ratio",
+      "sampler",
+      "cfg-scale"
+    ]
+  },
+  {
+    "slug": "stylize",
+    "term": "Stylize",
+    "aliases": [
+      "--s",
+      "--stylize"
+    ],
+    "domain": "images",
+    "type": "parameter",
+    "tags": [
+      "generate",
+      "optimize"
+    ],
+    "summary": "Midjourney parameter controlling how much artistic flair is applied, 0-1000.",
+    "body": "Low stylize keeps the image close to the prompt; high stylize gives Midjourney more creative freedom. Default is 100. Use low values for literal product or documentary shots and higher values for artistic interpretation.",
+    "why": "Stylize tunes literalness versus artistry in Midjourney.",
+    "useWhen": [
+      "Midjourney generations.",
+      "Balancing prompt fidelity and aesthetics."
+    ],
+    "example": {
+      "weak": "A product shot.",
+      "strong": "Minimal product shot of a ceramic mug, studio lighting, --s 50, --raw."
+    },
+    "sources": [
+      {
+        "title": "Midjourney stylize docs",
+        "url": "https://docs.midjourney.com/hc/en-us/articles/32196176868109-Stylize"
+      }
+    ],
+    "related": [
+      "chaos",
+      "image-seed",
+      "aspect-ratio"
+    ]
+  },
+  {
+    "slug": "chaos",
+    "term": "Chaos",
+    "aliases": [
+      "--c",
+      "--chaos",
+      "variety"
+    ],
+    "domain": "images",
+    "type": "parameter",
+    "tags": [
+      "generate",
+      "optimize"
+    ],
+    "summary": "Midjourney parameter controlling variety across the four results, 0-100.",
+    "body": "Chaos increases how different the four generated images are. Default 0 keeps them close to the prompt; higher values explore more but may stray. Use it for ideation, low values for predictable results.",
+    "why": "Chaos controls exploration versus predictability.",
+    "useWhen": [
+      "Brainstorming concepts.",
+      "When the first grid is too similar."
+    ],
+    "example": {
+      "weak": "A poster concept.",
+      "strong": "Poster concept for a jazz festival, --c 40, --ar 2:3."
+    },
+    "sources": [
+      {
+        "title": "Midjourney chaos docs",
+        "url": "https://docs.midjourney.com/docs/chaos"
+      }
+    ],
+    "related": [
+      "stylize",
+      "image-seed",
+      "aspect-ratio"
+    ]
+  },
+  {
+    "slug": "style-reference",
+    "term": "Style reference",
+    "aliases": [
+      "--sref",
+      "style ref"
+    ],
+    "domain": "images",
+    "type": "parameter",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "A Midjourney parameter that copies the style of a reference image or code.",
+    "body": "Style reference applies the look of an uploaded image or a style code to a new prompt. Weight is controlled with --sw from 0 to 1000. It is useful for keeping a consistent aesthetic across a set of images.",
+    "why": "Style reference enforces visual consistency across generations.",
+    "useWhen": [
+      "Matching a brand or mood across images.",
+      "Reusing a look from a reference."
+    ],
+    "example": {
+      "weak": "A matching image.",
+      "strong": "A mountain cabin, --sref https://example.com/style.jpg --sw 100."
+    },
+    "sources": [
+      {
+        "title": "Midjourney style reference docs",
+        "url": "https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference"
+      }
+    ],
+    "related": [
+      "character-reference",
+      "stylize",
+      "aspect-ratio"
+    ]
+  },
+  {
+    "slug": "character-reference",
+    "term": "Character reference",
+    "aliases": [
+      "--cref",
+      "--cw",
+      "character ref"
+    ],
+    "domain": "images",
+    "type": "parameter",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "Legacy Midjourney parameter for keeping a character consistent across images.",
+    "body": "Character reference (--cref) was supported in Midjourney V6 and Niji 6 to maintain a character's identity. In V8.x it is replaced by the Edit model with reference images. Use it only on legacy versions; prefer reference images on current models.",
+    "why": "Character reference enables consistency where supported, with version caveats.",
+    "useWhen": [
+      "Legacy Midjourney character consistency.",
+      "Porting old workflows."
+    ],
+    "example": {
+      "weak": "The same character.",
+      "strong": "A knight in a forest, --cref https://example.com/char.png --cw 100 (V6 only)."
+    },
+    "sources": [
+      {
+        "title": "Midjourney style reference docs (legacy notes)",
+        "url": "https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference"
+      }
+    ],
+    "related": [
+      "style-reference",
+      "image-seed",
+      "aspect-ratio"
+    ]
+  },
+  {
+    "slug": "cfg-scale",
+    "term": "CFG scale",
+    "aliases": [
+      "guidance scale",
+      "classifier-free guidance"
+    ],
+    "domain": "images",
+    "type": "parameter",
+    "tags": [
+      "generate",
+      "optimize"
+    ],
+    "summary": "Controls how strongly the prompt steers a diffusion model, typically 5-12.",
+    "body": "CFG scale multiplies the difference between conditional and unconditional predictions. Higher values follow the prompt more literally but can oversaturate and reduce variety. Flux uses a lower guidance range (about 1.5-10) than Stable Diffusion.",
+    "why": "CFG scale trades prompt adherence against naturalness and variety.",
+    "useWhen": [
+      "Stable Diffusion or Flux workflows.",
+      "Fixing ignored prompt details."
+    ],
+    "example": {
+      "weak": "A detailed scene.",
+      "strong": "A detailed scene, CFG scale 7.5, 50 steps, Euler a sampler."
+    },
+    "sources": [
+      {
+        "title": "Hugging Face diffusers img2img pipeline",
+        "url": "https://huggingface.co/docs/diffusers/main/en/api/pipelines/stable_diffusion/img2img"
+      }
+    ],
+    "related": [
+      "sampler",
+      "negative-prompt",
+      "prompt-weighting"
+    ]
+  },
+  {
+    "slug": "sampler",
+    "term": "Sampler",
+    "aliases": [
+      "sampling method",
+      "Euler a",
+      "DPM++"
+    ],
+    "domain": "images",
+    "type": "parameter",
+    "tags": [
+      "generate",
+      "optimize"
+    ],
+    "summary": "The algorithm that turns noise into an image over a set number of steps.",
+    "body": "Samplers such as Euler a, DPM++ 2M Karras, and DDIM determine speed, quality, and style. Karras schedulers often improve detail. Choice interacts with step count and model. It is a Stable Diffusion and open-source concept, not exposed in Midjourney or OpenAI APIs.",
+    "why": "Sampler choice affects quality, speed, and aesthetic.",
+    "useWhen": [
+      "Local or open-source diffusion workflows.",
+      "Tuning quality versus speed."
+    ],
+    "example": {
+      "weak": "A high-quality image.",
+      "strong": "A high-quality image, DPM++ 2M Karras, 30 steps, CFG 7."
+    },
+    "sources": [
+      {
+        "title": "Stable Diffusion practical map (sampling)",
+        "url": "https://ta-paperlens.web.app/en/a/image-gen-in-practice"
+      }
+    ],
+    "related": [
+      "cfg-scale",
+      "image-seed",
+      "denoise-strength"
+    ]
+  },
+  {
+    "slug": "denoise-strength",
+    "term": "Denoise strength",
+    "aliases": [
+      "strength",
+      "denoising strength",
+      "denoise"
+    ],
+    "domain": "images",
+    "type": "parameter",
+    "tags": [
+      "generate",
+      "optimize"
+    ],
+    "summary": "How much noise is added in img2img, from 0 (faithful) to 1 (ignore source).",
+    "body": "Denoise strength controls how far img2img departs from the source image. Low values preserve structure; high values allow large changes. It is distinct from ControlNet weight. Use 0.3-0.5 for light restyling and 0.7-0.9 for major changes.",
+    "why": "Denoise strength separates light edits from full regeneration.",
+    "useWhen": [
+      "img2img restyling or variations.",
+      "Inpainting adjustments."
+    ],
+    "example": {
+      "weak": "Restyle this image.",
+      "strong": "Restyle this image, denoising strength 0.5, keep composition, change style to watercolour."
+    },
+    "sources": [
+      {
+        "title": "Hugging Face diffusers img2img pipeline",
+        "url": "https://huggingface.co/docs/diffusers/main/en/api/pipelines/stable_diffusion/img2img"
+      }
+    ],
+    "related": [
+      "img2img",
+      "inpainting",
+      "cfg-scale"
+    ]
+  },
+  {
+    "slug": "img2img",
+    "term": "img2img",
+    "aliases": [
+      "image to image",
+      "image-to-image"
+    ],
+    "domain": "images",
+    "type": "technique",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "Generating a new image from a source image plus a prompt.",
+    "body": "img2img encodes a source image into latent space, adds noise, and denoises with the prompt guiding the result. It is used for restyling, variations, and sketch-to-image. Denoise strength controls fidelity to the source.",
+    "why": "img2img enables controlled variation from an existing image.",
+    "useWhen": [
+      "Restyling or varying an existing image.",
+      "Sketch-to-image workflows."
+    ],
+    "example": {
+      "weak": "Make a variation.",
+      "strong": "img2img variation of the sketch, denoising strength 0.6, oil painting style."
+    },
+    "sources": [
+      {
+        "title": "Hugging Face diffusers img2img pipeline",
+        "url": "https://huggingface.co/docs/diffusers/main/en/api/pipelines/stable_diffusion/img2img"
+      }
+    ],
+    "related": [
+      "denoise-strength",
+      "inpainting",
+      "controlnet"
+    ]
+  },
+  {
+    "slug": "inpainting",
+    "term": "Inpainting",
+    "aliases": [
+      "inpaint",
+      "mask inpaint"
+    ],
+    "domain": "images",
+    "type": "technique",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "Regenerating only a masked region of an image while preserving the rest.",
+    "body": "Inpainting uses a mask to define the area to change and a prompt for the new content. It is used to fix details, replace objects, or remove elements. Mask quality and surrounding context affect the blend.",
+    "why": "Inpainting enables targeted edits without full regeneration.",
+    "useWhen": [
+      "Fixing hands, faces, or small defects.",
+      "Replacing or removing objects."
+    ],
+    "example": {
+      "weak": "Fix the hand.",
+      "strong": "Inpaint the masked hand region, prompt: realistic human hand gripping a cup, match lighting."
+    },
+    "sources": [
+      {
+        "title": "Hugging Face diffusers inpaint pipeline",
+        "url": "https://huggingface.co/docs/diffusers/main/en/api/pipelines/stable_diffusion/inpaint"
+      }
+    ],
+    "related": [
+      "outpainting",
+      "img2img",
+      "denoise-strength"
+    ]
+  },
+  {
+    "slug": "outpainting",
+    "term": "Outpainting",
+    "aliases": [
+      "outpaint",
+      "extend canvas"
+    ],
+    "domain": "images",
+    "type": "technique",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "Extending an image beyond its original borders with generated content.",
+    "body": "Outpainting expands the canvas and fills new areas with coherent content matching the original. It is used to change aspect ratios or add surroundings. Results depend on prompt and mask handling.",
+    "why": "Outpainting extends composition without cropping.",
+    "useWhen": [
+      "Changing aspect ratio of an existing image.",
+      "Adding environment around a subject."
+    ],
+    "example": {
+      "weak": "Extend the image.",
+      "strong": "Outpaint the image to 16:9, extend the beach and sky, keep subject unchanged."
+    },
+    "sources": [
+      {
+        "title": "Hugging Face diffusers inpaint pipeline",
+        "url": "https://huggingface.co/docs/diffusers/main/en/api/pipelines/stable_diffusion/inpaint"
+      }
+    ],
+    "related": [
+      "inpainting",
+      "img2img",
+      "aspect-ratio"
+    ]
+  },
+  {
+    "slug": "controlnet",
+    "term": "ControlNet",
+    "aliases": [
+      "control net",
+      "canny",
+      "openpose",
+      "depth control"
+    ],
+    "domain": "images",
+    "type": "technique",
+    "tags": [
+      "generate",
+      "design"
+    ],
+    "summary": "Steering generation with a structural control image such as edges, depth, or pose.",
+    "body": "ControlNet freezes the base model and adds a parallel network guided by a control image like a Canny edge map or depth map. It gives layout control without fine-tuning. Weight is set with controlnet_conditioning_scale.",
+    "why": "ControlNet adds structural control beyond text prompts.",
+    "useWhen": [
+      "Preserving pose, layout, or structure.",
+      "Architecture or product alignment."
+    ],
+    "example": {
+      "weak": "Match this pose.",
+      "strong": "Generate a portrait matching the OpenPose control image, controlnet_conditioning_scale 0.8."
+    },
+    "sources": [
+      {
+        "title": "Hugging Face ControlNet docs",
+        "url": "https://huggingface.co/docs/diffusers/en/using-diffusers/controlnet"
+      }
+    ],
+    "related": [
+      "img2img",
+      "inpainting",
+      "lora"
+    ]
+  },
+  {
+    "slug": "lora",
+    "term": "LoRA",
+    "aliases": [
+      "low-rank adaptation",
+      "LoRA weights"
+    ],
+    "domain": "images",
+    "type": "parameter",
+    "tags": [
+      "generate",
+      "optimize"
+    ],
+    "summary": "A small adapter that fine-tunes a model's style or subject without full retraining.",
+    "body": "LoRA injects low-rank matrices into a diffusion model to teach it a style, character, or concept. It is loaded at inference with a scale factor. Multiple LoRAs can be combined. It is an open-source ecosystem concept.",
+    "why": "LoRA enables custom styles and subjects efficiently.",
+    "useWhen": [
+      "Applying a custom style or character.",
+      "Combining multiple looks."
+    ],
+    "example": {
+      "weak": "Use my style.",
+      "strong": "Generate with LoRA 'watercolour-style' at scale 0.8, prompt: a mountain cabin."
+    },
+    "sources": [
+      {
+        "title": "Stable Diffusion practical map (LoRA)",
+        "url": "https://ta-paperlens.web.app/en/a/image-gen-in-practice"
+      }
+    ],
+    "related": [
+      "controlnet",
+      "img2img",
+      "style-reference"
+    ]
+  },
+  {
+    "slug": "natural-language-prompting",
+    "term": "Natural-language prompting",
+    "aliases": [
+      "plain English prompting",
+      "prose prompting"
+    ],
+    "domain": "images",
+    "type": "technique",
+    "tags": [
+      "generate",
+      "explain"
+    ],
+    "summary": "Describing the desired image in full sentences rather than keyword tags.",
+    "body": "Modern models like Flux, Imagen, and GPT Image respond better to natural language than keyword soup. Describe subject, setting, lighting, and framing in prose. Flux and Imagen explicitly recommend this approach and discourage quality tags.",
+    "why": "Natural language matches how current models are trained to respond.",
+    "useWhen": [
+      "Flux, Imagen, or GPT Image workflows.",
+      "When keyword tags underperform."
+    ],
+    "example": {
+      "weak": "masterpiece, 8k, ultra detailed, beautiful woman.",
+      "strong": "Natural-language prompting: A photorealistic portrait of a woman in her 30s, soft window light, 50mm lens, shallow depth of field."
+    },
+    "sources": [
+      {
+        "title": "Flux prompting guide (natural language)",
+        "url": "https://docs.bfl.ai/guides/prompting_unified_basics"
+      }
+    ],
+    "related": [
+      "photorealistic",
+      "quality-tags",
+      "negative-prompt"
+    ]
+  },
+  {
+    "slug": "quality-tags",
+    "term": "Quality tags",
+    "aliases": [
+      "masterpiece",
+      "8k",
+      "ultra detailed"
+    ],
+    "domain": "images",
+    "type": "constraint",
+    "tags": [
+      "generate",
+      "optimize"
+    ],
+    "summary": "Legacy keyword tags like masterpiece and 8k once used to boost output quality.",
+    "body": "Quality tags were common in early Stable Diffusion prompting but are now considered outdated. Flux, Imagen, and OpenAI models ignore or are not helped by them and recommend descriptive language instead. They may still matter in older SD workflows.",
+    "why": "Knowing quality tags are outdated prevents wasted tokens on modern models.",
+    "useWhen": [
+      "Legacy Stable Diffusion workflows.",
+      "Understanding older prompt examples."
+    ],
+    "example": {
+      "weak": "masterpiece, best quality, 8k, ultra detailed cat.",
+      "strong": "Quality tags avoided: A photorealistic cat, sharp focus, natural fur texture, soft light."
+    },
+    "sources": [
+      {
+        "title": "Flux prompting guide (omit quality tags)",
+        "url": "https://docs.bfl.ai/guides/prompting_unified_building"
+      }
+    ],
+    "related": [
+      "natural-language-prompting",
+      "photorealistic",
+      "negative-prompt"
+    ]
+  }
+]

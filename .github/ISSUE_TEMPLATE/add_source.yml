@@ -1,0 +1,22 @@
+name: Add a source
+description: Add or fix a source for an existing word
+title: "Source: "
+labels: ["sources"]
+body:
+  - type: input
+    id: slug
+    attributes:
+      label: Word slug
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source to add or fix
+      description: Title and URL.
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Note

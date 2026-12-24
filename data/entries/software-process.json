@@ -1,0 +1,1613 @@
+[
+  {
+    "slug": "plan-first",
+    "term": "Plan-First",
+    "aliases": [
+      "Plan Mode"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "plan",
+      "reason"
+    ],
+    "summary": "Ask for a plan before code: state approach, files, risks, and steps, then implement only after approval.",
+    "body": "Planning first turns a vague request into an explicit sequence. It exposes assumptions, surfaces missing requirements, and lets the reviewer correct direction before code exists. Best as a short plan with numbered steps, affected files, and open questions.",
+    "why": "Models that jump to code often guess intent; a plan creates a checkpoint where humans and agents align before cost is sunk.",
+    "useWhen": [
+      "The task touches multiple files or systems",
+      "Requirements are incomplete or ambiguous",
+      "You want a reviewable approach before edits"
+    ],
+    "example": {
+      "weak": "Implement the feature.",
+      "strong": "Use plan-first: propose a 5-step plan (files, risks, tests) and wait for my approval before writing code."
+    },
+    "sources": [
+      {
+        "title": "Design Docs at Google",
+        "url": "https://www.industrialempathy.com/posts/design-docs-at-google/"
+      },
+      {
+        "title": "Software Engineering at Google (Design Docs)",
+        "url": "https://abseil.io/resources/swe-book/html/ch10.html"
+      }
+    ],
+    "related": [
+      "execution-plan",
+      "work-breakdown-structure",
+      "spike"
+    ]
+  },
+  {
+    "slug": "specification",
+    "term": "Specification",
+    "aliases": [
+      "Spec"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "plan",
+      "design"
+    ],
+    "summary": "A written contract of expected behavior, inputs, outputs, and constraints that implementation must satisfy.",
+    "body": "A specification removes ambiguity by stating what the system does and does not do, with examples and edge behavior. It becomes the reference for tests, review, and acceptance. Keep it concise and testable rather than aspirational.",
+    "why": "Prompts that name a spec get implementations measured against stated behavior instead of inferred intent.",
+    "useWhen": [
+      "Defining a new feature or API",
+      "Handing work to another engineer or agent",
+      "Resolving disputes about expected behavior"
+    ],
+    "example": {
+      "weak": "Make search fast and correct.",
+      "strong": "Write a specification for search: inputs, ranking rules, empty-query behavior, and latency target; implement to it."
+    },
+    "sources": [
+      {
+        "title": "Design Docs at Google",
+        "url": "https://www.industrialempathy.com/posts/design-docs-at-google/"
+      }
+    ],
+    "related": [
+      "acceptance-criteria",
+      "requirements",
+      "user-story"
+    ]
+  },
+  {
+    "slug": "design-doc",
+    "term": "Design Doc",
+    "aliases": [
+      "Design Document"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "plan",
+      "design"
+    ],
+    "summary": "A pre-implementation document describing context, goals, non-goals, design, alternatives, and trade-offs.",
+    "body": "Design docs force trade-offs to be explicit before code is written, when changes are cheap. They include system context, goals and non-goals, the proposed design, alternatives considered, and cross-cutting concerns. Review early with experts.",
+    "why": "Asking for a design doc surfaces ambiguity and consensus gaps while they are still cheap to fix.",
+    "useWhen": [
+      "Starting a non-trivial system or feature",
+      "Multiple viable approaches exist",
+      "Cross-team or senior review is needed"
+    ],
+    "example": {
+      "weak": "Build the notification service.",
+      "strong": "Write a design doc (context, goals, non-goals, alternatives, trade-offs) for the notification service before coding."
+    },
+    "sources": [
+      {
+        "title": "Design Docs at Google",
+        "url": "https://www.industrialempathy.com/posts/design-docs-at-google/"
+      },
+      {
+        "title": "Software Engineering at Google (Design Docs)",
+        "url": "https://abseil.io/resources/swe-book/html/ch10.html"
+      }
+    ],
+    "related": [
+      "architecture-decision-record",
+      "request-for-comments",
+      "trade-off-analysis"
+    ]
+  },
+  {
+    "slug": "architecture-decision-record",
+    "term": "Architecture Decision Record",
+    "aliases": [
+      "ADR"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "design",
+      "explain",
+      "reason"
+    ],
+    "summary": "A short, immutable record of one architectural decision with its context, options, choice, and consequences.",
+    "body": "ADRs capture why a system is shaped the way it is. Each record is numbered, has a status (proposed/accepted/superseded), and is never edited after acceptance; reversals create a new ADR. Store them in the repo as markdown.",
+    "why": "A prompt that asks for an ADR forces explicit options and consequences instead of an undocumented choice.",
+    "useWhen": [
+      "Making a significant architecture choice",
+      "Onboarding to an existing system",
+      "Explaining why a design was chosen"
+    ],
+    "example": {
+      "weak": "Use Postgres.",
+      "strong": "Write an ADR for choosing Postgres: context, alternatives, consequences, and status."
+    },
+    "sources": [
+      {
+        "title": "Architecture Decision Record (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/ArchitectureDecisionRecord.html"
+      }
+    ],
+    "related": [
+      "design-doc",
+      "request-for-comments",
+      "trade-off-analysis"
+    ]
+  },
+  {
+    "slug": "request-for-comments",
+    "term": "Request for Comments",
+    "aliases": [
+      "RFC"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "plan",
+      "design",
+      "review"
+    ],
+    "summary": "A written proposal circulated for feedback before a decision or implementation is committed.",
+    "body": "An RFC frames a problem, proposes a solution, lists alternatives and drawbacks, and invites comments. It is a lightweight, asynchronous conversation that surfaces cross-cutting concerns and builds consensus. Status labels track lifecycle.",
+    "why": "Naming RFC in a prompt asks for a reviewable proposal with explicit open questions instead of a unilateral answer.",
+    "useWhen": [
+      "Proposing a cross-team change",
+      "Gathering feedback asynchronously",
+      "Making a decision that needs buy-in"
+    ],
+    "example": {
+      "weak": "Let's switch to microservices.",
+      "strong": "Draft an RFC (problem, proposed solution, drawbacks, definition of done) for splitting the monolith, and request comments."
+    },
+    "sources": [
+      {
+        "title": "Planning for Change with RFCs (Increment)",
+        "url": "https://increment.com/planning/planning-with-requests-for-comments/"
+      }
+    ],
+    "related": [
+      "design-doc",
+      "architecture-decision-record",
+      "definition-of-done"
+    ]
+  },
+  {
+    "slug": "user-story",
+    "term": "User Story",
+    "aliases": [],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "plan",
+      "explain",
+      "generate"
+    ],
+    "summary": "A short, user-centered description of a needed capability, often in 'As a... I want... so that...' form.",
+    "body": "A user story states who needs what and why, keeping implementation out. It is the smallest unit of work in many Agile flows and anchors discussion during backlog refinement. Acceptance criteria define when it is complete.",
+    "why": "Framing work as a user story keeps prompts focused on user value rather than implementation steps.",
+    "useWhen": [
+      "Breaking product work into deliverables",
+      "Aligning a team on customer value",
+      "Writing backlog items"
+    ],
+    "example": {
+      "weak": "Add export button.",
+      "strong": "Write a user story: 'As an analyst, I want to export results as CSV so that I can share them offline.'"
+    },
+    "sources": [
+      {
+        "title": "User Stories (Atlassian)",
+        "url": "https://www.atlassian.com/agile/project-management/user-stories"
+      }
+    ],
+    "related": [
+      "acceptance-criteria",
+      "definition-of-done",
+      "vertical-slice"
+    ]
+  },
+  {
+    "slug": "acceptance-criteria",
+    "term": "Acceptance Criteria",
+    "aliases": [
+      "AC"
+    ],
+    "domain": "software",
+    "type": "constraint",
+    "tags": [
+      "plan",
+      "test",
+      "review"
+    ],
+    "summary": "The testable conditions a piece of work must meet to be accepted as complete.",
+    "body": "Acceptance criteria translate intent into verifiable outcomes: clear, concise, testable, and outcome-focused. They define what success looks like for one item, distinct from the team's broader Definition of Done.",
+    "why": "Including acceptance criteria in a prompt gives a model concrete pass/fail targets instead of vague 'done'.",
+    "useWhen": [
+      "Scoping a feature or bug fix",
+      "Writing tests from requirements",
+      "Handing work to QA or agents"
+    ],
+    "example": {
+      "weak": "Make login better.",
+      "strong": "Add acceptance criteria: invalid password shows an error, 5 failures lock the account, success redirects to dashboard."
+    },
+    "sources": [
+      {
+        "title": "Acceptance Criteria (Atlassian)",
+        "url": "https://www.atlassian.com/work-management/project-management/acceptance-criteria"
+      }
+    ],
+    "related": [
+      "user-story",
+      "definition-of-done",
+      "specification"
+    ]
+  },
+  {
+    "slug": "definition-of-done",
+    "term": "Definition of Done",
+    "aliases": [
+      "DoD"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "plan",
+      "review",
+      "build"
+    ],
+    "summary": "The shared quality checklist a team applies to every work item before calling it complete.",
+    "body": "The Definition of Done states the non-functional and process standards (tests pass, docs updated, reviewed, deployable) that apply to all items. It is broader than per-story acceptance criteria and prevents 'done' from meaning 'coded'.",
+    "why": "A prompt that includes a Definition of Done prevents partial implementations being reported as finished.",
+    "useWhen": [
+      "Setting team working agreements",
+      "Defining completion for an agent task",
+      "Reviewing whether work is truly finished"
+    ],
+    "example": {
+      "weak": "Finish the ticket.",
+      "strong": "Apply our Definition of Done: tests pass, code reviewed, docs updated, and deployable before marking complete."
+    },
+    "sources": [
+      {
+        "title": "Definition of Done (Atlassian)",
+        "url": "https://www.atlassian.com/agile/project-management/definition-of-done"
+      }
+    ],
+    "related": [
+      "acceptance-criteria",
+      "code-review"
+    ]
+  },
+  {
+    "slug": "scope",
+    "term": "Scope",
+    "aliases": [],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "plan",
+      "design"
+    ],
+    "summary": "The agreed boundary of what work will and will not be included in a change or project.",
+    "body": "Scope defines the deliverables and work in scope, and implicitly excludes the rest. Stating scope in a prompt constrains solution size and prevents gold-plating. Pair with non-goals for clarity.",
+    "why": "Explicit scope keeps both humans and agents from expanding a task beyond what was asked.",
+    "useWhen": [
+      "Sizing a feature or refactor",
+      "Preventing scope creep",
+      "Clarifying deliverables in a prompt"
+    ],
+    "example": {
+      "weak": "Improve the dashboard.",
+      "strong": "Scope: only the filters panel; no data model or API changes. Implement within that scope."
+    },
+    "sources": [
+      {
+        "title": "Design Docs at Google",
+        "url": "https://www.industrialempathy.com/posts/design-docs-at-google/"
+      }
+    ],
+    "related": [
+      "non-goals",
+      "vertical-slice"
+    ]
+  },
+  {
+    "slug": "non-goals",
+    "term": "Non-Goals",
+    "aliases": [
+      "Non Goals"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "plan",
+      "design",
+      "reason"
+    ],
+    "summary": "Things a design explicitly chooses not to do, even though they could reasonably be goals.",
+    "body": "Non-goals are not negated goals ('must not crash') but deliberate exclusions that prevent scope creep and clarify trade-offs. Listing them in a design doc is often more useful than listing goals.",
+    "why": "A prompt with non-goals stops a model from adding 'helpful' features that were never requested.",
+    "useWhen": [
+      "Writing a design doc or spec",
+      "Limiting an implementation",
+      "Preventing feature creep"
+    ],
+    "example": {
+      "weak": "Build the export feature.",
+      "strong": "Non-goals: no new data sources, no format beyond CSV, no scheduling. Build only the CSV export."
+    },
+    "sources": [
+      {
+        "title": "Design Docs at Google",
+        "url": "https://www.industrialempathy.com/posts/design-docs-at-google/"
+      }
+    ],
+    "related": [
+      "scope",
+      "trade-off-analysis",
+      "design-doc"
+    ]
+  },
+  {
+    "slug": "trade-off-analysis",
+    "term": "Trade-off Analysis",
+    "aliases": [
+      "Tradeoff Analysis"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "design",
+      "reason",
+      "plan"
+    ],
+    "summary": "Comparing alternatives by their benefits and costs against stated goals to justify a choice.",
+    "body": "A trade-off analysis lists candidate solutions and the trade-offs each makes against goals and non-goals. It focuses on why the selected option best satisfies the goals, not just how to implement it.",
+    "why": "Asking for trade-off analysis prevents a model from presenting one option as if it had no downsides.",
+    "useWhen": [
+      "Choosing between architectures",
+      "Writing a design doc or RFC",
+      "Explaining a decision"
+    ],
+    "example": {
+      "weak": "Use Redis.",
+      "strong": "Trade-off analysis: compare Redis vs in-memory cache vs DB for latency, ops cost, and consistency; recommend one with reasons."
+    },
+    "sources": [
+      {
+        "title": "Design Docs at Google",
+        "url": "https://www.industrialempathy.com/posts/design-docs-at-google/"
+      }
+    ],
+    "related": [
+      "design-doc",
+      "architecture-decision-record",
+      "non-goals"
+    ]
+  },
+  {
+    "slug": "requirements",
+    "term": "Requirements",
+    "aliases": [
+      "First Principles"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "plan",
+      "design",
+      "reason"
+    ],
+    "summary": "The conditions or capabilities a system must satisfy, stated as verifiable statements.",
+    "body": "Requirements capture what the system must do (functional) and how well (non-functional). They should be testable and traceable to goals. Deriving from first principles means questioning assumed requirements before accepting them.",
+    "why": "A prompt anchored in requirements gets implementations judged against stated needs rather than defaults.",
+    "useWhen": [
+      "Starting a new system",
+      "Clarifying ambiguous requests",
+      "Reviewing whether a solution fits"
+    ],
+    "example": {
+      "weak": "Make it fast.",
+      "strong": "List requirements: p95 latency under 200ms, supports 1k RPS, preserves existing API. Implement to meet them."
+    },
+    "sources": [
+      {
+        "title": "Software Engineering at Google",
+        "url": "https://abseil.io/resources/swe-book/html/ch10.html"
+      }
+    ],
+    "related": [
+      "specification",
+      "acceptance-criteria"
+    ]
+  },
+  {
+    "slug": "root-cause-analysis",
+    "term": "Root Cause Analysis",
+    "aliases": [
+      "RCA"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "debug",
+      "reason"
+    ],
+    "summary": "A method for identifying the underlying cause of a fault so it cannot recur, rather than treating symptoms.",
+    "body": "Root cause analysis moves past the immediate failure to the factor whose removal prevents recurrence. It uses timelines, causal graphs, and techniques like 5 Whys or fault trees. In software, pair it with reproduction and evidence.",
+    "why": "Asking for RCA stops a model from patching symptoms and reporting the bug fixed.",
+    "useWhen": [
+      "Investigating a production incident",
+      "Explaining a recurring bug",
+      "Writing a post-incident report"
+    ],
+    "example": {
+      "weak": "Fix the crash.",
+      "strong": "Perform root cause analysis: timeline, reproduction, and the underlying cause before proposing a fix."
+    },
+    "sources": [
+      {
+        "title": "Root-cause analysis (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Root-cause_analysis"
+      }
+    ],
+    "related": [
+      "five-whys",
+      "reproduction-steps"
+    ]
+  },
+  {
+    "slug": "five-whys",
+    "term": "5 Whys",
+    "aliases": [
+      "Five Whys"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "debug",
+      "reason"
+    ],
+    "summary": "Repeatedly asking 'why' to move from a symptom to a deeper causal factor.",
+    "body": "The 5 Whys technique chains causal questions until reaching a root factor that, if addressed, prevents recurrence. It is simple and fast but can bias toward single-cause explanations; combine with evidence.",
+    "why": "A prompt that asks for 5 Whys forces a model to justify a fix with a causal chain.",
+    "useWhen": [
+      "Quick incident triage",
+      "Explaining why a bug happened",
+      "Teaching debugging reasoning"
+    ],
+    "example": {
+      "weak": "Why did the deploy fail?",
+      "strong": "Apply 5 Whys to the deploy failure and state the root cause before suggesting a fix."
+    },
+    "sources": [
+      {
+        "title": "Root-cause analysis (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Root-cause_analysis"
+      }
+    ],
+    "related": [
+      "root-cause-analysis"
+    ]
+  },
+  {
+    "slug": "minimal-reproducible-example",
+    "term": "Minimal Reproducible Example",
+    "aliases": [
+      "MRE",
+      "MCVE"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "debug",
+      "explain",
+      "test"
+    ],
+    "summary": "The smallest complete code sample that reproduces a problem, with setup and expected vs actual behavior.",
+    "body": "A minimal reproducible example is minimal (least code), complete (all needed parts), and reproducible (tested to show the issue). It isolates the problem and makes help and debugging tractable.",
+    "why": "Asking for an MRE forces a model to reduce noise and verify the actual failure.",
+    "useWhen": [
+      "Reporting a bug",
+      "Debugging an issue",
+      "Asking for help"
+    ],
+    "example": {
+      "weak": "It crashes sometimes.",
+      "strong": "Produce a minimal reproducible example: smallest code, setup steps, and expected vs actual output."
+    },
+    "sources": [
+      {
+        "title": "How to create a Minimal, Reproducible Example (Stack Overflow)",
+        "url": "https://stackoverflow.com/help/minimal-reproducible-example"
+      }
+    ],
+    "related": [
+      "reproduction-steps",
+      "stack-trace"
+    ]
+  },
+  {
+    "slug": "git-bisect",
+    "term": "Git Bisect",
+    "aliases": [],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "debug",
+      "build"
+    ],
+    "summary": "Using binary search over commit history to find the commit that introduced a regression.",
+    "body": "Git bisect narrows revisions by marking known good and bad commits, testing midpoints, and repeating until the culprit is found. It can be automated with a test script and supports custom good/bad terms.",
+    "why": "Naming git bisect in a prompt asks for a systematic search instead of guessing which commit broke things.",
+    "useWhen": [
+      "Finding a regression in history",
+      "Automating blame search",
+      "Narrowing a failure range"
+    ],
+    "example": {
+      "weak": "Find what broke the build.",
+      "strong": "Use git bisect between v1.2.0 (good) and HEAD (bad) with `npm test` to find the breaking commit."
+    },
+    "sources": [
+      {
+        "title": "Git - git-bisect Documentation",
+        "url": "https://git-scm.com/docs/git-bisect"
+      }
+    ],
+    "related": [
+      "stack-trace",
+      "reproduction-steps"
+    ]
+  },
+  {
+    "slug": "stack-trace",
+    "term": "Stack Trace",
+    "aliases": [
+      "Backtrace"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "debug",
+      "explain"
+    ],
+    "summary": "A report of active stack frames showing the call chain at the point of failure.",
+    "body": "A stack trace lists nested function calls from entry to the failure point, often with file and line numbers. It is a primary debugging artifact; include it (not a summary) when reporting or analyzing errors.",
+    "why": "Asking a model to use the stack trace anchors analysis in actual execution rather than speculation.",
+    "useWhen": [
+      "Debugging an exception",
+      "Reporting a bug",
+      "Explaining a failure"
+    ],
+    "example": {
+      "weak": "Why did it crash?",
+      "strong": "Use this stack trace to identify the failing function and the call chain that reached it."
+    },
+    "sources": [
+      {
+        "title": "Stack trace (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Stack_trace"
+      }
+    ],
+    "related": [
+      "minimal-reproducible-example",
+      "reproduction-steps",
+      "root-cause-analysis"
+    ]
+  },
+  {
+    "slug": "reproduction-steps",
+    "term": "Reproduction Steps",
+    "aliases": [
+      "Repro Steps"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "debug",
+      "explain",
+      "test"
+    ],
+    "summary": "The ordered actions needed to reliably trigger a bug, including environment and inputs.",
+    "body": "Good reproduction steps state prerequisites, exact actions, and observed vs expected results. They make a bug actionable and testable, and are the basis for an MRE.",
+    "why": "A prompt that demands reproduction steps prevents a model from proposing untestable fixes.",
+    "useWhen": [
+      "Filing a bug report",
+      "Verifying a fix",
+      "Handing off an issue"
+    ],
+    "example": {
+      "weak": "Login is broken.",
+      "strong": "Provide reproduction steps: environment, account type, actions, and the exact error seen."
+    },
+    "sources": [
+      {
+        "title": "How to create a Minimal, Reproducible Example (Stack Overflow)",
+        "url": "https://stackoverflow.com/help/minimal-reproducible-example"
+      }
+    ],
+    "related": [
+      "minimal-reproducible-example",
+      "stack-trace",
+      "acceptance-criteria"
+    ]
+  },
+  {
+    "slug": "rubber-duck-debugging",
+    "term": "Rubber Duck Debugging",
+    "aliases": [
+      "Rubberducking"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "debug",
+      "explain"
+    ],
+    "summary": "Explaining code step by step in natural language to an inanimate listener to reveal mistakes.",
+    "body": "Rubber duck debugging leverages the act of articulating intent and comparing it to actual behavior; inconsistencies surface without needing another person. It is a low-cost technique for solo debugging.",
+    "why": "Prompting an agent to 'rubber duck' forces it to articulate intent, exposing gaps in its reasoning.",
+    "useWhen": [
+      "Stuck on a bug alone",
+      "Reviewing your own code",
+      "Explaining a problem to an agent"
+    ],
+    "example": {
+      "weak": "It doesn't work.",
+      "strong": "Rubber duck debugging: explain the function line by line, then compare to actual behavior."
+    },
+    "sources": [
+      {
+        "title": "Rubber duck debugging (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Rubber_duck_debugging"
+      }
+    ],
+    "related": [
+      "pair-programming"
+    ]
+  },
+  {
+    "slug": "pair-programming",
+    "term": "Pair Programming",
+    "aliases": [],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "build",
+      "review"
+    ],
+    "summary": "Two developers working at one workstation, one driving code and one navigating and reviewing.",
+    "body": "Pair programming combines continuous review with tactical execution: the driver writes code while the navigator considers design and future issues, switching roles often. It improves design quality and catches defects early at higher effort.",
+    "why": "Asking an agent to 'pair program' sets an expectation of continuous review and role switching.",
+    "useWhen": [
+      "Complex or unfamiliar code",
+      "Onboarding or knowledge transfer",
+      "High-risk changes"
+    ],
+    "example": {
+      "weak": "Implement this together.",
+      "strong": "Pair programming: you drive the code while I navigate and review; switch roles after each function."
+    },
+    "sources": [
+      {
+        "title": "Pair programming (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Pair_programming"
+      }
+    ],
+    "related": [
+      "code-review",
+      "rubber-duck-debugging"
+    ]
+  },
+  {
+    "slug": "code-review",
+    "term": "Code Review",
+    "aliases": [
+      "Peer Review"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "review",
+      "build"
+    ],
+    "summary": "Examination of code by someone other than the author before it is merged.",
+    "body": "Code review checks design, functionality, complexity, tests, naming, comments, style, and documentation. It maintains quality and shared ownership. Keep reviews focused and timely.",
+    "why": "A prompt that asks for code review gets structured critique instead of a rubber stamp.",
+    "useWhen": [
+      "Before merging a change",
+      "Learning a codebase",
+      "Ensuring quality standards"
+    ],
+    "example": {
+      "weak": "LGTM, looks good to me.",
+      "strong": "Code review this diff for design, complexity, tests, and naming; list blocking vs non-blocking comments."
+    },
+    "sources": [
+      {
+        "title": "Google Engineering Practices: Code Review",
+        "url": "https://google.github.io/eng-practices/review/"
+      }
+    ],
+    "related": [
+      "self-review",
+      "diff",
+      "pull-request-description"
+    ]
+  },
+  {
+    "slug": "diff",
+    "term": "Diff",
+    "aliases": [
+      "Patch (diff)"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "review",
+      "build",
+      "refactor"
+    ],
+    "summary": "The line-by-line difference between two versions of a file or set of files.",
+    "body": "A diff shows added, removed, and changed lines, often with context. Reviewing diffs (not whole files) focuses attention on what actually changed and is the unit of code review and commits.",
+    "why": "Asking a model to produce or review a diff constrains output to changed lines.",
+    "useWhen": [
+      "Reviewing changes",
+      "Preparing a commit or PR",
+      "Comparing versions"
+    ],
+    "example": {
+      "weak": "Show the changes.",
+      "strong": "Show a unified diff of only the changed files with 3 lines of context."
+    },
+    "sources": [
+      {
+        "title": "Git - git-diff Documentation",
+        "url": "https://git-scm.com/docs/git-diff"
+      }
+    ],
+    "related": [
+      "patch",
+      "code-review",
+      "pull-request-description"
+    ]
+  },
+  {
+    "slug": "patch",
+    "term": "Patch",
+    "aliases": [],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "build",
+      "review",
+      "refactor"
+    ],
+    "summary": "A set of changes applied to source code, often as a diff file.",
+    "body": "A patch is a concrete, applicable change. It can be reviewed, applied, or reverted. In prompts, 'patch' signals a minimal, targeted edit rather than a rewrite.",
+    "why": "Using 'patch' nudges a model toward small, reviewable edits.",
+    "useWhen": [
+      "Applying a small fix",
+      "Sharing a change",
+      "Reviewing a proposed edit"
+    ],
+    "example": {
+      "weak": "Fix the bug.",
+      "strong": "Provide a patch (minimal diff) that fixes the null check without touching unrelated code."
+    },
+    "sources": [
+      {
+        "title": "Git - git-apply Documentation",
+        "url": "https://git-scm.com/docs/git-apply"
+      }
+    ],
+    "related": [
+      "diff",
+      "refactor",
+      "code-review"
+    ]
+  },
+  {
+    "slug": "refactor",
+    "term": "Refactor",
+    "aliases": [
+      "Refactoring"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "refactor",
+      "build"
+    ],
+    "summary": "Restructuring code's internal structure without changing its observable behavior.",
+    "body": "Refactoring applies small, behavior-preserving transformations to improve readability and modifiability. It is not rewriting, bug fixing, or feature work; behavior must stay observable-identical.",
+    "why": "The term 'refactor' sets a constraint: improve structure without changing behavior.",
+    "useWhen": [
+      "Cleaning up code safely",
+      "Reducing complexity",
+      "Preparing for a feature"
+    ],
+    "example": {
+      "weak": "Clean this up.",
+      "strong": "Refactor this module to extract a helper, preserving all existing behavior and tests."
+    },
+    "sources": [
+      {
+        "title": "Definition of Refactoring (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/DefinitionOfRefactoring.html"
+      }
+    ],
+    "related": [
+      "technical-debt",
+      "legacy-code",
+      "incremental-change"
+    ]
+  },
+  {
+    "slug": "technical-debt",
+    "term": "Technical Debt",
+    "aliases": [
+      "Tech Debt"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "refactor",
+      "reason",
+      "plan"
+    ],
+    "summary": "The future cost of choosing an expedient solution now, like interest on a loan.",
+    "body": "Technical debt is a metaphor for the cost of not-quite-right code: shortcuts speed delivery now but increase future maintenance cost. It can be deliberate or inadvertent and must be repaid via refactoring.",
+    "why": "Naming technical debt in a prompt makes hidden quality costs explicit and reviewable.",
+    "useWhen": [
+      "Justifying cleanup work",
+      "Evaluating a shortcut",
+      "Planning refactoring"
+    ],
+    "example": {
+      "weak": "Ship it fast.",
+      "strong": "We are taking on technical debt here; list the shortcuts and a repayment plan."
+    },
+    "sources": [
+      {
+        "title": "Technical debt (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Technical_debt"
+      },
+      {
+        "title": "Technical Debt (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/TechnicalDebt.html"
+      }
+    ],
+    "related": [
+      "refactor",
+      "legacy-code",
+      "strangler-fig"
+    ]
+  },
+  {
+    "slug": "legacy-code",
+    "term": "Legacy Code",
+    "aliases": [],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "refactor",
+      "build",
+      "debug"
+    ],
+    "summary": "Existing code that is hard to change, often lacking tests, and still in production.",
+    "body": "Legacy code is code that works but resists modification, frequently due to missing tests or obsolete design. Working with it calls for careful, incremental changes and characterization tests.",
+    "why": "Labeling code as legacy sets expectations for cautious, test-first changes.",
+    "useWhen": [
+      "Modifying old systems",
+      "Planning modernization",
+      "Assessing risk of a change"
+    ],
+    "example": {
+      "weak": "Update the old module.",
+      "strong": "Treat this as legacy code: add characterization tests before changing behavior."
+    },
+    "sources": [
+      {
+        "title": "Technical debt (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Technical_debt"
+      }
+    ],
+    "related": [
+      "technical-debt",
+      "strangler-fig",
+      "refactor"
+    ]
+  },
+  {
+    "slug": "strangler-fig",
+    "term": "Strangler Fig",
+    "aliases": [
+      "Strangler Fig Pattern"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "refactor",
+      "build",
+      "plan"
+    ],
+    "summary": "Gradually replacing a legacy system by building new functionality around its edges until the old one is retired.",
+    "body": "The strangler fig approach avoids a risky big-bang rewrite: new features are built separately, behavior migrates incrementally through a facade, and the legacy system is decommissioned last. Transitional architecture is expected.",
+    "why": "Asking for a strangler fig plan forces an incremental migration instead of a rewrite.",
+    "useWhen": [
+      "Modernizing a legacy system",
+      "Reducing migration risk",
+      "Planning incremental replacement"
+    ],
+    "example": {
+      "weak": "Rewrite the system.",
+      "strong": "Use a strangler fig: migrate one feature at a time behind a facade, then retire the legacy system."
+    },
+    "sources": [
+      {
+        "title": "Strangler Fig (Martin Fowler)",
+        "url": "https://www.martinfowler.com/bliki/StranglerFigApplication.html"
+      },
+      {
+        "title": "Strangler Fig pattern (Microsoft Learn)",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig"
+      }
+    ],
+    "related": [
+      "legacy-code",
+      "incremental-change",
+      "vertical-slice"
+    ]
+  },
+  {
+    "slug": "incremental-change",
+    "term": "Incremental Change",
+    "aliases": [
+      "Small Steps"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "build",
+      "refactor",
+      "debug"
+    ],
+    "summary": "Delivering work in small, verifiable steps rather than one large change.",
+    "body": "Incremental change keeps the system working after each step, reduces risk, and makes review and rollback easier. Each step should be independently testable and mergeable.",
+    "why": "A prompt that asks for incremental steps prevents a model from dumping a large unreviewable change.",
+    "useWhen": [
+      "Large refactors",
+      "Risky changes",
+      "Collaborative review"
+    ],
+    "example": {
+      "weak": "Refactor everything.",
+      "strong": "Make incremental changes: one small, tested, reviewable commit per step."
+    },
+    "sources": [
+      {
+        "title": "Strangler Fig (Martin Fowler)",
+        "url": "https://www.martinfowler.com/bliki/StranglerFigApplication.html"
+      }
+    ],
+    "related": [
+      "vertical-slice",
+      "strangler-fig",
+      "refactor"
+    ]
+  },
+  {
+    "slug": "minimum-viable-product",
+    "term": "Minimum Viable Product",
+    "aliases": [
+      "MVP"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "plan",
+      "build",
+      "design"
+    ],
+    "summary": "The smallest product version with just enough features to be usable and gather feedback.",
+    "body": "An MVP has the minimum core features to deploy and learn from early customers. It tests hypotheses cheaply before larger investment. It is not a prototype or a low-quality product.",
+    "why": "Naming MVP in a prompt caps scope to learnable, shippable increments.",
+    "useWhen": [
+      "Validating a product idea",
+      "Scoping an initial release",
+      "Avoiding overbuilding"
+    ],
+    "example": {
+      "weak": "Build the full app.",
+      "strong": "Build a minimum viable product with only the core flow needed to test the hypothesis."
+    },
+    "sources": [
+      {
+        "title": "Minimum viable product (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Minimum_viable_product"
+      }
+    ],
+    "related": [
+      "proof-of-concept",
+      "vertical-slice",
+      "spike"
+    ]
+  },
+  {
+    "slug": "spike",
+    "term": "Spike",
+    "aliases": [],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "plan",
+      "build",
+      "reason"
+    ],
+    "summary": "A time-boxed experiment to answer a question or reduce uncertainty, producing learning not product.",
+    "body": "A spike is a short, bounded investigation whose output is knowledge (a decision, estimate, or proof) rather than shippable code. Time-box it and discard or refactor the code afterward.",
+    "why": "Asking for a spike lets a model explore without committing to a final implementation.",
+    "useWhen": [
+      "Estimating unknown work",
+      "Evaluating a technology",
+      "Reducing technical risk"
+    ],
+    "example": {
+      "weak": "Try to integrate it.",
+      "strong": "Time-box a 2-day spike to evaluate the integration; report findings, not production code."
+    },
+    "sources": [
+      {
+        "title": "The Practice of Sizing Spikes with Story Points (Agile Alliance)",
+        "url": "https://agilealliance.org/the-practice-of-sizing-spikes-with-story-points/"
+      }
+    ],
+    "related": [
+      "proof-of-concept",
+      "minimum-viable-product"
+    ]
+  },
+  {
+    "slug": "proof-of-concept",
+    "term": "Proof of Concept",
+    "aliases": [
+      "PoC"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "plan",
+      "build",
+      "design"
+    ],
+    "summary": "A small, inchoate realization of an idea to demonstrate its feasibility.",
+    "body": "A proof of concept shows that a concept can work in principle, without being complete or production-ready. It reduces technical risk before full investment.",
+    "why": "Naming PoC in a prompt caps expectations to feasibility, not final quality.",
+    "useWhen": [
+      "Validating a technical idea",
+      "Choosing a technology stack",
+      "Demonstrating feasibility to stakeholders"
+    ],
+    "example": {
+      "weak": "Build the integration.",
+      "strong": "Build a proof of concept for the integration to verify feasibility before full implementation."
+    },
+    "sources": [
+      {
+        "title": "Proof of concept (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Proof_of_concept"
+      }
+    ],
+    "related": [
+      "spike",
+      "minimum-viable-product"
+    ]
+  },
+  {
+    "slug": "work-breakdown-structure",
+    "term": "Work Breakdown Structure",
+    "aliases": [
+      "Task List",
+      "WBS"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "plan",
+      "build"
+    ],
+    "summary": "A hierarchical decomposition of total project scope into manageable deliverables.",
+    "body": "A WBS breaks scope into nested deliverables and work packages, following the 100% rule: children sum to 100% of the parent. It anchors estimation, scheduling, and cost tracking.",
+    "why": "Asking for a WBS turns a big task into an enumerated, reviewable plan.",
+    "useWhen": [
+      "Planning a project",
+      "Estimating effort",
+      "Tracking deliverables"
+    ],
+    "example": {
+      "weak": "Do the project.",
+      "strong": "Produce a work breakdown structure: hierarchical list of deliverables and work packages."
+    },
+    "sources": [
+      {
+        "title": "Work breakdown structure (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Work_breakdown_structure"
+      }
+    ],
+    "related": [
+      "execution-plan",
+      "plan-first"
+    ]
+  },
+  {
+    "slug": "execution-plan",
+    "term": "Execution Plan",
+    "aliases": [],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "plan",
+      "build"
+    ],
+    "summary": "The ordered set of steps, owners, and dependencies to carry out a change.",
+    "body": "An execution plan translates scope into sequence: what happens first, what depends on what, and who does it. It makes a plan actionable and reviewable.",
+    "why": "A prompt asking for an execution plan gets a sequenced roadmap instead of a vague goal.",
+    "useWhen": [
+      "Coordinating a release",
+      "Planning a migration",
+      "Assigning work"
+    ],
+    "example": {
+      "weak": "Ship the feature.",
+      "strong": "Write an execution plan: ordered steps, dependencies, owners, and rollback points."
+    },
+    "sources": [
+      {
+        "title": "Work breakdown structure (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Work_breakdown_structure"
+      }
+    ],
+    "related": [
+      "work-breakdown-structure",
+      "plan-first"
+    ]
+  },
+  {
+    "slug": "self-review",
+    "term": "Self-Review",
+    "aliases": [
+      "Self Review"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "review",
+      "build"
+    ],
+    "summary": "The author reviewing their own change before requesting peer review.",
+    "body": "Self-review catches obvious issues, improves diff clarity, and reduces reviewer load. It includes checking the diff, running tests, and verifying the change matches intent.",
+    "why": "Asking for self-review before submission improves quality and saves reviewer time.",
+    "useWhen": [
+      "Before opening a PR",
+      "After generating code",
+      "Before requesting review"
+    ],
+    "example": {
+      "weak": "Submit the PR.",
+      "strong": "Self-review the diff for correctness, tests, and naming before opening the PR."
+    },
+    "sources": [
+      {
+        "title": "Google Engineering Practices: Code Review",
+        "url": "https://google.github.io/eng-practices/review/"
+      }
+    ],
+    "related": [
+      "code-review",
+      "diff",
+      "pull-request-description"
+    ]
+  },
+  {
+    "slug": "architecture-diagram",
+    "term": "Architecture Diagram",
+    "aliases": [],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "design",
+      "explain"
+    ],
+    "summary": "A visual representation of system components and their relationships.",
+    "body": "An architecture diagram shows components, boundaries, and interactions at a chosen abstraction level. It aids shared understanding; keep it at one level and label boundaries and data flow.",
+    "why": "Asking for a diagram forces explicit component boundaries and interactions.",
+    "useWhen": [
+      "Designing a system",
+      "Onboarding",
+      "Reviewing structure"
+    ],
+    "example": {
+      "weak": "Draw the system.",
+      "strong": "Draw an architecture diagram with components, boundaries, and data flow."
+    },
+    "sources": [
+      {
+        "title": "The C4 model for visualising software architecture",
+        "url": "https://c4model.com/"
+      }
+    ],
+    "related": [
+      "c4-model",
+      "sequence-diagram",
+      "system-design"
+    ]
+  },
+  {
+    "slug": "sequence-diagram",
+    "term": "Sequence Diagram",
+    "aliases": [],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "design",
+      "explain",
+      "debug"
+    ],
+    "summary": "A UML diagram showing interactions between components in time order.",
+    "body": "A sequence diagram depicts actors, objects, and the messages exchanged over time, including returns and loops. It clarifies control flow and integration points.",
+    "why": "Asking for a sequence diagram makes temporal interactions explicit.",
+    "useWhen": [
+      "Designing an interaction",
+      "Debugging a flow",
+      "Documenting an API flow"
+    ],
+    "example": {
+      "weak": "Explain the flow.",
+      "strong": "Draw a sequence diagram for the login flow including success and failure paths."
+    },
+    "sources": [
+      {
+        "title": "Sequence diagram (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sequence_diagram"
+      }
+    ],
+    "related": [
+      "architecture-diagram",
+      "c4-model",
+      "system-design"
+    ]
+  },
+  {
+    "slug": "c4-model",
+    "term": "C4 Model",
+    "aliases": [],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "design",
+      "explain"
+    ],
+    "summary": "A hierarchical set of software architecture diagrams: context, container, component, code.",
+    "body": "The C4 model provides four levels of abstraction for visualizing software architecture, from system context down to code. It keeps diagrams readable by fixing the abstraction level per diagram.",
+    "why": "Naming C4 constrains diagrams to a consistent abstraction hierarchy.",
+    "useWhen": [
+      "Documenting architecture",
+      "Onboarding",
+      "Design reviews"
+    ],
+    "example": {
+      "weak": "Diagram the system.",
+      "strong": "Use the C4 model: provide context and container diagrams for this system."
+    },
+    "sources": [
+      {
+        "title": "The C4 model for visualising software architecture",
+        "url": "https://c4model.com/"
+      }
+    ],
+    "related": [
+      "architecture-diagram",
+      "sequence-diagram",
+      "system-design"
+    ]
+  },
+  {
+    "slug": "system-design",
+    "term": "System Design",
+    "aliases": [],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "design",
+      "plan",
+      "reason"
+    ],
+    "summary": "The process of defining a system's architecture, components, interfaces, and data flow.",
+    "body": "System design translates requirements into structure: components, boundaries, interfaces, and trade-offs. It precedes implementation and is often captured in design docs and diagrams.",
+    "why": "Asking for system design shifts focus from code to structure and trade-offs.",
+    "useWhen": [
+      "Starting a new system",
+      "Scaling an existing one",
+      "Reviewing architecture"
+    ],
+    "example": {
+      "weak": "Build the service.",
+      "strong": "Produce a system design: components, interfaces, data flow, and trade-offs."
+    },
+    "sources": [
+      {
+        "title": "Design Docs at Google",
+        "url": "https://www.industrialempathy.com/posts/design-docs-at-google/"
+      }
+    ],
+    "related": [
+      "design-doc",
+      "architecture-diagram",
+      "trade-off-analysis"
+    ]
+  },
+  {
+    "slug": "separation-of-concerns",
+    "term": "Separation of Concerns",
+    "aliases": [
+      "SoC"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "design",
+      "refactor",
+      "build"
+    ],
+    "summary": "Dividing a complex problem into distinct aspects that can be addressed independently.",
+    "body": "Separation of concerns reduces cognitive load by isolating issues such as correctness, efficiency, and presentation. It can be achieved by module, view, quality, or time. Modularity is one application.",
+    "why": "Naming SoC in a prompt pushes a model to split responsibilities instead of tangling them.",
+    "useWhen": [
+      "Structuring code",
+      "Refactoring",
+      "Designing modules"
+    ],
+    "example": {
+      "weak": "Put it all in one class.",
+      "strong": "Apply separation of concerns: split rendering, logic, and data access into separate modules."
+    },
+    "sources": [
+      {
+        "title": "Separation of concerns (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Separation_of_concerns"
+      }
+    ],
+    "related": [
+      "system-design",
+      "refactor",
+      "architecture-diagram"
+    ]
+  },
+  {
+    "slug": "readme",
+    "term": "README",
+    "aliases": [],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "explain",
+      "build"
+    ],
+    "summary": "The primary documentation file introducing a project, its purpose, and how to use it.",
+    "body": "A README typically covers what the project does, how to install and run it, and how to contribute. It is the first file readers see and should be concise and current.",
+    "why": "Asking for a README forces a concise project summary and usage instructions.",
+    "useWhen": [
+      "Starting a project",
+      "Publishing a library",
+      "Onboarding users"
+    ],
+    "example": {
+      "weak": "Document it.",
+      "strong": "Write a README with purpose, install steps, usage example, and contribution guide."
+    },
+    "sources": [
+      {
+        "title": "GitHub Docs: About READMEs",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+      }
+    ],
+    "related": [
+      "changelog",
+      "docstring"
+    ]
+  },
+  {
+    "slug": "docstring",
+    "term": "Docstring",
+    "aliases": [],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "explain",
+      "build"
+    ],
+    "summary": "An inline string literal documenting a module, class, function, or method.",
+    "body": "A docstring is the first string in a definition and becomes the object's documentation. Good docstrings state purpose, arguments, returns, and side effects, following conventions like PEP 257.",
+    "why": "Asking for docstrings makes intent and contracts explicit at the code site.",
+    "useWhen": [
+      "Documenting functions",
+      "Generating API docs",
+      "Clarifying contracts"
+    ],
+    "example": {
+      "weak": "Add comments.",
+      "strong": "Add a docstring to each public function: purpose, args, returns, and side effects."
+    },
+    "sources": [
+      {
+        "title": "PEP 257 – Docstring Conventions",
+        "url": "https://peps.python.org/pep-0257/"
+      }
+    ],
+    "related": [
+      "readme",
+      "changelog"
+    ]
+  },
+  {
+    "slug": "changelog",
+    "term": "Changelog",
+    "aliases": [
+      "Change Log"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "explain",
+      "build"
+    ],
+    "summary": "A curated, chronologically ordered record of notable changes per version.",
+    "body": "A changelog lists added, changed, deprecated, removed, fixed, and security changes for humans. It complements commit history and should be updated per release.",
+    "why": "Asking for a changelog produces human-readable release notes instead of raw commits.",
+    "useWhen": [
+      "Preparing a release",
+      "Communicating changes",
+      "Tracking versions"
+    ],
+    "example": {
+      "weak": "List changes.",
+      "strong": "Update the changelog with Added/Changed/Fixed entries for this release."
+    },
+    "sources": [
+      {
+        "title": "Keep a Changelog",
+        "url": "https://keepachangelog.com/en/1.1.0/"
+      }
+    ],
+    "related": [
+      "conventional-commits",
+      "readme",
+      "pull-request-description"
+    ]
+  },
+  {
+    "slug": "conventional-commits",
+    "term": "Conventional Commits",
+    "aliases": [],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "build",
+      "review"
+    ],
+    "summary": "A commit-message convention using type and optional scope to convey intent.",
+    "body": "Conventional Commits prefixes messages with types like feat or fix, enabling automated changelogs and version bumps. It makes history machine-readable and human-scannable.",
+    "why": "Asking for conventional commits standardizes commit messages and changelog generation.",
+    "useWhen": [
+      "Writing commit messages",
+      "Automating releases",
+      "Standardizing history"
+    ],
+    "example": {
+      "weak": "Fixed stuff.",
+      "strong": "Use conventional commits: 'fix: handle null user in login' with a body explaining why."
+    },
+    "sources": [
+      {
+        "title": "Conventional Commits 1.0.0",
+        "url": "https://www.conventionalcommits.org/en/v1.0.0/"
+      }
+    ],
+    "related": [
+      "changelog",
+      "pull-request-description",
+      "code-review"
+    ]
+  },
+  {
+    "slug": "pull-request-description",
+    "term": "Pull Request Description",
+    "aliases": [
+      "PR Description"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "explain",
+      "review"
+    ],
+    "summary": "The written summary accompanying a code change, explaining what, why, and how to test.",
+    "body": "A good PR description states motivation, changes, testing, and risks, and links issues. It speeds review and preserves context. Keep it focused and scannable.",
+    "why": "Asking for a PR description ensures context travels with the change.",
+    "useWhen": [
+      "Opening a PR",
+      "Reviewing changes",
+      "Documenting intent"
+    ],
+    "example": {
+      "weak": "Update code.",
+      "strong": "Write a PR description: what changed, why, how to test, and risks."
+    },
+    "sources": [
+      {
+        "title": "GitHub Docs: About pull requests",
+        "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+      }
+    ],
+    "related": [
+      "code-review",
+      "diff",
+      "conventional-commits"
+    ]
+  },
+  {
+    "slug": "issue",
+    "term": "Issue",
+    "aliases": [],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "plan",
+      "explain"
+    ],
+    "summary": "A tracked unit of work or problem in a project tracker.",
+    "body": "An issue captures a bug, feature, or task with context, reproduction, and acceptance criteria. It is the coordination artifact for async teams.",
+    "why": "Asking to file an issue structures a problem into actionable, trackable form.",
+    "useWhen": [
+      "Reporting a bug",
+      "Requesting a feature",
+      "Tracking work"
+    ],
+    "example": {
+      "weak": "Something is wrong.",
+      "strong": "File an issue with reproduction steps, expected vs actual, and acceptance criteria."
+    },
+    "sources": [
+      {
+        "title": "GitHub Docs: About issues",
+        "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues"
+      }
+    ],
+    "related": [
+      "reproduction-steps",
+      "acceptance-criteria",
+      "pull-request-description"
+    ]
+  }
+]

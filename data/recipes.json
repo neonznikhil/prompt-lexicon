@@ -1,1 +1,424 @@
-[]
+[
+  {
+    "slug": "debug-a-stack-trace",
+    "title": "Debug a stack trace",
+    "domain": "software",
+    "intent": "debug",
+    "description": "Turn a raw traceback into a root-cause hypothesis and the smallest patch that fixes it, with the words that stop the model guessing.",
+    "template": "You are debugging a {{language}} service. Here is the stack trace:\n\n{{stack_trace}}\n\nIdentify the root cause before proposing a fix. State your confidence, list what you ruled out, and give the smallest patch that makes the failing case pass. Add a regression test. Do not refactor unrelated code.",
+    "words": [
+      "minimal-reproducible-example",
+      "root-cause-analysis",
+      "stack-trace",
+      "reproduction-steps",
+      "regression-test",
+      "edge-cases"
+    ],
+    "tips": [
+      "Paste the full trace, not the last line.",
+      "Include the failing test or reproduction steps if you have them."
+    ],
+    "sources": [
+      {
+        "title": "Debugging (Martin Fowler)",
+        "url": "https://martinfowler.com/bliki/Debugging.html"
+      }
+    ]
+  },
+  {
+    "slug": "review-a-pull-request",
+    "title": "Review a pull request",
+    "domain": "software",
+    "intent": "review",
+    "description": "A code review that ranks findings by severity and checks the things that actually break in review.",
+    "template": "Review this diff for correctness, security, and maintainability. Rank findings by severity (blocker / major / minor / nit). Check edge cases, error handling, input validation, and test coverage. State what you would merge as-is. Diff:\n\n{{diff}}",
+    "words": [
+      "code-review",
+      "diff",
+      "patch",
+      "edge-cases",
+      "input-validation",
+      "acceptance-criteria",
+      "regression-test"
+    ],
+    "tips": [
+      "Give the model the full diff plus the linked issue.",
+      "Ask it to separate 'must fix' from 'nice to have'."
+    ]
+  },
+  {
+    "slug": "write-tests-first",
+    "title": "Write tests first (TDD)",
+    "domain": "software",
+    "intent": "test",
+    "description": "Red-green-refactor: a failing test first, then the smallest implementation that makes it pass.",
+    "template": "Implement {{feature}} using test-driven development. First write a failing test that captures the acceptance criteria, then write the smallest implementation that makes it pass, then refactor. Acceptance criteria:\n\n{{acceptance_criteria}}",
+    "words": [
+      "test-driven-development",
+      "acceptance-criteria",
+      "edge-cases",
+      "happy-path",
+      "boundary-conditions",
+      "regression-test"
+    ],
+    "tips": [
+      "List the acceptance criteria as bullets before the prompt.",
+      "Ask for one test at a time if the feature is large."
+    ]
+  },
+  {
+    "slug": "refactor-legacy-code",
+    "title": "Refactor legacy code safely",
+    "domain": "software",
+    "intent": "refactor",
+    "description": "Characterize, then refactor in small steps without changing behavior.",
+    "template": "Refactor this legacy code without changing observable behavior. First write characterization tests for the current behavior, then make one small refactor at a time with a passing test suite between steps. Code:\n\n{{code}}",
+    "words": [
+      "refactor",
+      "technical-debt",
+      "legacy-code",
+      "strangler-fig",
+      "incremental-change",
+      "regression-test",
+      "pure-function"
+    ],
+    "tips": [
+      "Ask the model to name one refactor per step, not a rewrite.",
+      "Keep the test suite green between steps."
+    ]
+  },
+  {
+    "slug": "plan-an-architecture",
+    "title": "Plan an architecture",
+    "domain": "software",
+    "intent": "plan",
+    "description": "A design doc with requirements, non-goals, trade-offs and a decision record before any code.",
+    "template": "Write a technical design doc for {{system}}. Include: requirements, non-goals, constraints, a trade-off analysis of at least two options, the chosen approach with rationale, risks, and an ADR. Do not write implementation code.",
+    "words": [
+      "system-design",
+      "requirements",
+      "non-goals",
+      "trade-off-analysis",
+      "architecture-decision-record",
+      "separation-of-concerns",
+      "scope"
+    ],
+    "tips": [
+      "State the scale and constraints (latency, cost, team size) up front.",
+      "Ask for non-goals explicitly — models over-scope by default."
+    ]
+  },
+  {
+    "slug": "security-review",
+    "title": "Security review a change",
+    "domain": "software",
+    "intent": "secure",
+    "description": "Threat-model a change and check the OWASP-classic failure modes.",
+    "template": "Security review this change. Threat model it first (assets, actors, trust boundaries), then check least privilege, input validation, parameterized queries, secrets handling, authentication vs authorization, and OWASP Top 10 relevance. Change:\n\n{{change}}",
+    "words": [
+      "threat-model",
+      "least-privilege",
+      "input-validation",
+      "parameterized-query",
+      "secrets-management",
+      "owasp-top-ten",
+      "rbac",
+      "defense-in-depth"
+    ],
+    "tips": [
+      "Give the model the diff and the data flow, not just the code.",
+      "Ask it to distinguish theoretical from exploitable."
+    ]
+  },
+  {
+    "slug": "optimize-a-slow-query",
+    "title": "Optimize a slow database query",
+    "domain": "software",
+    "intent": "optimize",
+    "description": "Diagnose an N+1 or missing index and propose the smallest fix with a benchmark.",
+    "template": "This query is slow on a {{size}}-row table. Diagnose the cause (N+1, missing index, full scan, lock contention) using the query plan, propose the smallest fix, and state the expected complexity improvement. Query:\n\n{{query}}\n\nPlan:\n{{plan}}",
+    "words": [
+      "n-plus-one-query",
+      "database-index",
+      "profiling",
+      "latency-vs-throughput",
+      "caching",
+      "big-o-notation"
+    ],
+    "tips": [
+      "Paste EXPLAIN output, not just the SQL.",
+      "Ask for the expected improvement in Big-O terms."
+    ]
+  },
+  {
+    "slug": "document-an-api",
+    "title": "Document an API",
+    "domain": "software",
+    "intent": "explain",
+    "description": "OpenAPI-grade documentation with examples, errors and versioning notes.",
+    "template": "Document this API endpoint in OpenAPI style: summary, parameters, request/response schemas, error codes, and one realistic example request and response. Endpoint:\n\n{{endpoint}}",
+    "words": [
+      "openapi",
+      "rest",
+      "json-schema",
+      "api-versioning",
+      "webhook",
+      "acceptance-criteria"
+    ],
+    "tips": [
+      "Give the model the handler code and the actual response shape.",
+      "Ask it to list error cases, not just 200."
+    ]
+  },
+  {
+    "slug": "fix-a-flaky-test",
+    "title": "Fix a flaky test",
+    "domain": "software",
+    "intent": "debug",
+    "description": "Find the source of non-determinism and make the test deterministic.",
+    "template": "This test passes locally but fails in CI. Find the source of non-determinism (timing, ordering, shared state, randomness, test isolation). Make the test deterministic and add a regression test. Test:\n\n{{test}}",
+    "words": [
+      "deterministic",
+      "edge-cases",
+      "reproduction-steps",
+      "regression-test",
+      "pure-function",
+      "race-condition"
+    ],
+    "tips": [
+      "Paste the CI logs with timestamps.",
+      "Ask it to state the flakiness root cause before fixing."
+    ]
+  },
+  {
+    "slug": "build-a-landing-page",
+    "title": "Build a landing page",
+    "domain": "website",
+    "intent": "design",
+    "description": "A conversion-focused landing page brief with hierarchy, CTA and social proof.",
+    "template": "Design a landing page for {{product}}. Include a hero with a clear value proposition and one primary CTA, social proof, a feature section with visual hierarchy, and a mobile-first responsive layout. Target audience: {{audience}}.",
+    "words": [
+      "hero-section",
+      "value-proposition",
+      "call-to-action",
+      "social-proof",
+      "visual-hierarchy",
+      "mobile-first",
+      "responsive-design"
+    ],
+    "tips": [
+      "State the one action you want visitors to take.",
+      "Give the audience and the single biggest objection."
+    ]
+  },
+  {
+    "slug": "audit-accessibility",
+    "title": "Audit accessibility",
+    "domain": "website",
+    "intent": "review",
+    "description": "A WCAG-focused audit with keyboard, screen reader and contrast checks.",
+    "template": "Accessibility audit this page against WCAG 2.2 AA. Check semantic HTML, keyboard navigation, focus states, screen reader labels, contrast ratios, touch targets and reduced motion. Page:\n\n{{page}}",
+    "words": [
+      "accessibility",
+      "wcag",
+      "aria",
+      "semantic-html",
+      "keyboard-navigation",
+      "contrast-ratio",
+      "focus-state",
+      "screen-reader"
+    ],
+    "tips": [
+      "Ask for a prioritized list, not a dump of every minor issue.",
+      "Request code-level fixes, not just descriptions."
+    ]
+  },
+  {
+    "slug": "core-web-vitals-audit",
+    "title": "Audit Core Web Vitals",
+    "domain": "website",
+    "intent": "optimize",
+    "description": "Diagnose LCP, CLS and INP with concrete fixes and expected impact.",
+    "template": "Audit this page for Core Web Vitals. Diagnose LCP, CLS and INP causes from the trace, propose fixes ranked by impact, and state the expected metric improvement. URL or trace:\n\n{{trace}}",
+    "words": [
+      "core-web-vitals",
+      "lcp",
+      "cls",
+      "inp",
+      "responsive-design"
+    ],
+    "tips": [
+      "Paste a Lighthouse or CrUX report, not a guess.",
+      "Ask for fixes with estimated impact in milliseconds or CLS units."
+    ]
+  },
+  {
+    "slug": "design-a-game-loop",
+    "title": "Design a core game loop",
+    "domain": "game",
+    "intent": "design",
+    "description": "A game design doc for a core loop with feel, feedback and progression.",
+    "template": "Design the core loop for {{game}}. Define the player action, the feedback, the reward, and the progression. Specify game feel (input buffering, coyote time, hit stop) and the difficulty curve. Target platform: {{platform}}.",
+    "words": [
+      "core-loop",
+      "game-feel",
+      "feedback-loop",
+      "player-agency",
+      "progression-system",
+      "difficulty-curve",
+      "coyote-time",
+      "hit-stop"
+    ],
+    "tips": [
+      "Describe the fantasy and the session length first.",
+      "Ask for a vertical slice, not the whole game."
+    ]
+  },
+  {
+    "slug": "balance-difficulty",
+    "title": "Balance difficulty",
+    "domain": "game",
+    "intent": "optimize",
+    "description": "Tune a difficulty curve from playtest data with concrete levers.",
+    "template": "Balance the difficulty of {{encounter}}. Given these playtest results:\n\n{{results}}\n\nPropose concrete lever changes (health, damage, timing, spawn rate) and the expected win rate shift. Keep the game feel intact.",
+    "words": [
+      "difficulty-curve",
+      "game-balance",
+      "playtesting",
+      "risk-reward",
+      "progression-system",
+      "frame-data"
+    ],
+    "tips": [
+      "Give win rates and time-to-kill, not vibes.",
+      "Ask it to change one lever at a time."
+    ]
+  },
+  {
+    "slug": "brief-a-3d-scene",
+    "title": "Brief a 3D scene",
+    "domain": "3d",
+    "intent": "generate",
+    "description": "A precise 3D asset brief: topology, materials, lighting and export format.",
+    "template": "Build a 3D asset: {{asset}}. Requirements: clean quad topology, PBR materials with albedo/roughness/normal maps, HDRI lighting with global illumination, texel density {{texel}}, export as glTF. Target: {{target}}.",
+    "words": [
+      "topology",
+      "quad-topology",
+      "pbr",
+      "albedo",
+      "normal-map",
+      "hdri",
+      "global-illumination",
+      "texel-density"
+    ],
+    "tips": [
+      "State the target engine and poly budget.",
+      "Specify the lighting mood in photography terms too."
+    ]
+  },
+  {
+    "slug": "brief-a-motion",
+    "title": "Brief a motion design",
+    "domain": "animation",
+    "intent": "design",
+    "description": "A motion brief with timing, easing and the principles that make it feel right.",
+    "template": "Animate {{element}}. Duration {{duration}}ms. Use ease-out for entrances, anticipate before the main move, follow-through and overlapping action on the tail, and a seamless loop. Respect prefers-reduced-motion.",
+    "words": [
+      "easing",
+      "ease-out",
+      "anticipation",
+      "follow-through-and-overlapping-action",
+      "slow-in-and-slow-out",
+      "keyframe",
+      "timing-and-spacing",
+      "seamless-loop"
+    ],
+    "tips": [
+      "Give duration and easing in numbers, not adjectives.",
+      "Specify the reduced-motion fallback."
+    ]
+  },
+  {
+    "slug": "photoreal-portrait-prompt",
+    "title": "Photoreal portrait prompt",
+    "domain": "images",
+    "intent": "generate",
+    "description": "A photography-grounded portrait prompt with lighting, lens and composition.",
+    "template": "A photorealistic portrait of {{subject}}, 85mm lens, shallow depth of field, golden hour backlight with rim light, Rembrandt lighting on the face, rule of thirds, film grain, Kodak Portra 400 look. --ar 4:5 --style raw",
+    "words": [
+      "photorealistic",
+      "shallow-depth-of-field",
+      "golden-hour",
+      "rim-light",
+      "rembrandt-lighting",
+      "rule-of-thirds",
+      "film-grain",
+      "film-stock",
+      "aspect-ratio"
+    ],
+    "tips": [
+      "Name the lens and aperture, not just 'cinematic'.",
+      "Use --style raw on Midjourney for photographic fidelity."
+    ]
+  },
+  {
+    "slug": "product-shot-prompt",
+    "title": "Product shot prompt",
+    "domain": "images",
+    "intent": "generate",
+    "description": "A clean product photo prompt with controlled lighting and negative space.",
+    "template": "Studio product shot of {{product}} on a seamless backdrop, three-point lighting with softbox, high-key, centered composition with negative space, sharp focus, color-accurate, 8k. --ar 1:1",
+    "words": [
+      "three-point-lighting",
+      "softbox",
+      "high-key-lighting",
+      "negative-space",
+      "aspect-ratio"
+    ],
+    "tips": [
+      "Specify the background color and surface.",
+      "Add --no text, watermark for clean output."
+    ]
+  },
+  {
+    "slug": "concept-art-prompt",
+    "title": "Concept art prompt",
+    "domain": "images",
+    "intent": "generate",
+    "description": "A concept-art prompt with mood, lighting and composition language.",
+    "template": "Concept art of {{scene}}, cinematic still, volumetric lighting, god rays, rule of thirds, color grading teal and orange, matte painting style, ultra-detailed. --ar 16:9",
+    "words": [
+      "cinematic-still",
+      "volumetric-lighting",
+      "rule-of-thirds",
+      "color-grading",
+      "teal-and-orange",
+      "aspect-ratio",
+      "photorealistic"
+    ],
+    "tips": [
+      "Set the mood with lighting first, then style.",
+      "Use --ar 16:9 or 21:9 for environment pieces."
+    ]
+  },
+  {
+    "slug": "research-and-synthesize",
+    "title": "Research and synthesize",
+    "domain": "core",
+    "intent": "reason",
+    "description": "A research prompt that forces sourcing, synthesis and honest uncertainty.",
+    "template": "Research {{topic}} using primary sources. Cite every claim with a URL. Synthesize into a structured answer, note where evidence conflicts, and say 'I don't know' where sources are missing. Do not hallucinate citations.",
+    "words": [
+      "citations-grounding",
+      "quote-then-answer",
+      "abstention",
+      "hallucination-guard",
+      "context-engineering",
+      "step-by-step"
+    ],
+    "tips": [
+      "Ask it to separate 'verified' from 'inferred'.",
+      "Cap the number of sources to keep it focused."
+    ]
+  }
+]

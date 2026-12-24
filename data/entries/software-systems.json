@@ -1,0 +1,1638 @@
+[
+  {
+    "slug": "least-privilege",
+    "term": "Least privilege",
+    "aliases": [
+      "principle of least privilege"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "design",
+      "secure",
+      "review"
+    ],
+    "summary": "Grant each user, process, or service only the minimum access needed to do its job, nothing more.",
+    "body": "Least privilege limits blast radius: a compromised account or service can only touch what it was allowed to touch. It applies to IAM policies, database roles, file permissions, container capabilities, and API scopes. Review code and infra for wildcard permissions, admin-by-default roles, and shared credentials.",
+    "why": "Naming the principle gives the model a concrete target: replace '*' with named resources and actions, add scoped roles, and justify any elevated access. Vague 'secure it' prompts leave over-broad permissions untouched.",
+    "useWhen": [
+      "Designing IAM policies, database grants, or API scopes for a new service.",
+      "Reviewing a diff that adds permissions, roles, or shared credentials.",
+      "Hardening a container or workload that currently runs as root or admin."
+    ],
+    "example": {
+      "weak": "Make the Lambda role secure.",
+      "strong": "Apply least privilege to the Lambda execution role: allow only logs:CreateLogStream on the named log group and s3:GetObject on the uploads bucket prefix; remove s3:* and iam:*."
+    },
+    "sources": [
+      {
+        "title": "NIST Glossary — Least privilege",
+        "url": "https://csrc.nist.gov/glossary/term/least_privilege"
+      }
+    ],
+    "related": [
+      "defense-in-depth",
+      "zero-trust",
+      "rbac"
+    ]
+  },
+  {
+    "slug": "defense-in-depth",
+    "term": "Defense in depth",
+    "aliases": [
+      "layered security"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "design",
+      "secure",
+      "review"
+    ],
+    "summary": "Stack multiple independent security controls so one failure does not compromise the system.",
+    "body": "Defense in depth layers people, technology, and process controls across network, host, application, and data tiers. Examples: WAF plus input validation plus parameterized queries plus least-privilege DB accounts plus audit logging. No single layer is trusted to be perfect.",
+    "why": "Asking for defense in depth forces the model to name each layer and its failure mode instead of betting everything on one control such as a WAF or a single validation check.",
+    "useWhen": [
+      "Architecting a system that handles sensitive data or faces the public internet.",
+      "Reviewing whether a single control is the only thing standing between an attacker and data.",
+      "Writing a threat model mitigation plan."
+    ],
+    "example": {
+      "weak": "Protect the API from SQL injection.",
+      "strong": "Apply defense in depth against SQL injection: parameterized queries in the data layer, input validation at the edge, a least-privilege DB account, and audit logging of failed queries."
+    },
+    "sources": [
+      {
+        "title": "NIST Glossary — Defense in depth",
+        "url": "https://csrc.nist.gov/glossary/term/defense_in_depth"
+      }
+    ],
+    "related": [
+      "least-privilege",
+      "zero-trust",
+      "threat-model"
+    ]
+  },
+  {
+    "slug": "zero-trust",
+    "term": "Zero trust",
+    "aliases": [
+      "zero trust architecture"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "design",
+      "secure",
+      "review"
+    ],
+    "summary": "Never assume trust from network location; verify every request based on identity and context.",
+    "body": "Zero trust treats the network as hostile and requires authentication, authorization, and device posture checks for every access, even inside the perimeter. It pairs with least privilege, micro-segmentation, and continuous verification. NIST SP 800-207 defines the architecture.",
+    "why": "Naming zero trust stops the model from assuming 'internal = safe' and prompts explicit identity checks, short-lived credentials, and per-request authorization instead of VPN-style perimeter trust.",
+    "useWhen": [
+      "Designing access between services, users, or networks that cross trust boundaries.",
+      "Replacing VPN-based access with identity-aware proxies.",
+      "Reviewing whether an internal endpoint skips authentication."
+    ],
+    "example": {
+      "weak": "Only internal services can call this endpoint.",
+      "strong": "Treat the network as untrusted: require mTLS identity and a scoped JWT on every request to this endpoint, including calls from internal services (zero trust)."
+    },
+    "sources": [
+      {
+        "title": "NIST SP 800-207 — Zero Trust Architecture",
+        "url": "https://doi.org/10.6028/NIST.SP.800-207"
+      }
+    ],
+    "related": [
+      "least-privilege",
+      "defense-in-depth",
+      "rbac"
+    ]
+  },
+  {
+    "slug": "threat-model",
+    "term": "Threat model",
+    "aliases": [
+      "threat modeling"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "design",
+      "secure",
+      "reason"
+    ],
+    "summary": "A structured view of what you are building, what can go wrong, and what you will do about it.",
+    "body": "Threat modeling identifies assets, trust boundaries, data flows, and threats (often via STRIDE or attack trees), then prioritizes mitigations. It is most valuable early, before code is written, and is revisited as features or architecture change. OWASP documents the process and the four-question framework.",
+    "why": "Asking for a threat model forces explicit assets, boundaries, and mitigations instead of a generic security review, giving the model concrete inputs to reason about.",
+    "useWhen": [
+      "Designing a new feature, service, or data flow that touches sensitive data.",
+      "Reviewing architecture before implementation.",
+      "Prioritizing security work for a release."
+    ],
+    "example": {
+      "weak": "Review this design for security issues.",
+      "strong": "Produce a threat model for this design: list assets and trust boundaries, enumerate STRIDE threats per data flow, and propose mitigations with owner and priority."
+    },
+    "sources": [
+      {
+        "title": "OWASP — Threat Modeling",
+        "url": "https://owasp.org/www-community/Threat_Modeling"
+      }
+    ],
+    "related": [
+      "defense-in-depth",
+      "least-privilege",
+      "owasp-top-ten"
+    ]
+  },
+  {
+    "slug": "owasp-top-ten",
+    "term": "OWASP Top 10",
+    "aliases": [
+      "OWASP Top Ten"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "secure",
+      "review",
+      "explain"
+    ],
+    "summary": "The OWASP consensus list of the most critical web application security risks.",
+    "body": "The OWASP Top 10 is an awareness document covering risks such as injection, broken access control, and SSRF. It is a starting point for secure coding and code review, not an exhaustive standard. The current released version is 2025, with 2021 widely referenced.",
+    "why": "Naming the OWASP Top 10 gives the model a concrete checklist to map findings against, instead of vague 'security best practices', and helps prioritize by recognized risk categories.",
+    "useWhen": [
+      "Reviewing web application code for common vulnerability classes.",
+      "Writing secure coding guidelines or review checklists.",
+      "Scoping a security assessment of a web app."
+    ],
+    "example": {
+      "weak": "Check this code for security bugs.",
+      "strong": "Review this code against the OWASP Top 10 (2021): map each finding to a category (A01–A10) and severity, and note which are exploitable in this deployment."
+    },
+    "sources": [
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      }
+    ],
+    "related": [
+      "sql-injection",
+      "xss",
+      "csrf",
+      "ssrf"
+    ]
+  },
+  {
+    "slug": "sql-injection",
+    "term": "SQL injection",
+    "aliases": [
+      "SQLi"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "secure",
+      "debug",
+      "review"
+    ],
+    "summary": "Untrusted input is concatenated into a SQL query, letting an attacker change its meaning.",
+    "body": "SQL injection occurs when data enters a query's control plane because the application builds SQL by string concatenation instead of binding parameters. Impact ranges from data disclosure to authentication bypass and data destruction. Prevention: parameterized queries, least-privilege DB accounts, and input validation as defense in depth.",
+    "why": "Naming SQL injection focuses remediation on the actual mechanism (query construction) and on parameterized queries, rather than on escaping or deny-lists that are fragile.",
+    "useWhen": [
+      "Reviewing code that builds SQL from user input or string interpolation.",
+      "Investigating a suspected data breach or authentication bypass.",
+      "Writing secure data-access code."
+    ],
+    "example": {
+      "weak": "Fix the query so users can't inject SQL.",
+      "strong": "Eliminate SQL injection by replacing string concatenation with a parameterized query binding user_id and status as parameters, and run the query under a least-privilege DB role."
+    },
+    "sources": [
+      {
+        "title": "OWASP — SQL Injection",
+        "url": "https://owasp.org/www-community/attacks/SQL_Injection"
+      }
+    ],
+    "related": [
+      "parameterized-query",
+      "defense-in-depth",
+      "least-privilege"
+    ]
+  },
+  {
+    "slug": "xss",
+    "term": "Cross-site scripting (XSS)",
+    "aliases": [
+      "XSS"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "secure",
+      "review",
+      "debug"
+    ],
+    "summary": "Untrusted input is rendered into a page without validation or encoding, letting an attacker run script in a victim's browser.",
+    "body": "XSS occurs when user data enters a page's output without proper encoding or validation. Types include reflected, stored, and DOM-based. Impact: session theft, account takeover, content manipulation. Prevention: context-aware output encoding, CSP, and input validation as defense in depth.",
+    "why": "Naming XSS and its type forces the model to identify the injection point and the right output-encoding context, instead of generic 'sanitize input' advice.",
+    "useWhen": [
+      "Reviewing code that renders user input in HTML, attributes, or JavaScript.",
+      "Investigating a report of script execution in a web page.",
+      "Writing secure templating or rendering code."
+    ],
+    "example": {
+      "weak": "Sanitize the comment before showing it.",
+      "strong": "Prevent XSS in the comment renderer: HTML-encode user content for the body context, attribute-encode for attributes, and add a strict Content-Security-Policy."
+    },
+    "sources": [
+      {
+        "title": "OWASP — Cross Site Scripting (XSS)",
+        "url": "https://owasp.org/www-community/attacks/xss/"
+      }
+    ],
+    "related": [
+      "csrf",
+      "defense-in-depth",
+      "owasp-top-ten"
+    ]
+  },
+  {
+    "slug": "csrf",
+    "term": "Cross-site request forgery (CSRF)",
+    "aliases": [
+      "CSRF",
+      "XSRF"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "secure",
+      "review",
+      "debug"
+    ],
+    "summary": "An attacker tricks an authenticated user's browser into sending an unwanted state-changing request.",
+    "body": "CSRF exploits the browser's automatic inclusion of credentials (cookies, IP) with requests. It targets state-changing actions such as transfers or email changes. Prevention: anti-CSRF tokens (synchronizer token pattern), SameSite cookies, and checking Origin/Referer where appropriate. HTTPS alone does not prevent CSRF.",
+    "why": "Naming CSRF shifts focus to state-changing endpoints and token-based protection, rather than assuming authentication cookies alone are enough.",
+    "useWhen": [
+      "Reviewing state-changing endpoints in a cookie-authenticated web app.",
+      "Designing form or API submission flows.",
+      "Investigating unexpected account changes."
+    ],
+    "example": {
+      "weak": "Protect the transfer endpoint.",
+      "strong": "Add CSRF protection to the transfer endpoint: require a synchronizer token in the form body and set the session cookie SameSite=Lax; reject requests without a valid token."
+    },
+    "sources": [
+      {
+        "title": "OWASP — Cross Site Request Forgery (CSRF)",
+        "url": "https://owasp.org/www-community/attacks/csrf"
+      }
+    ],
+    "related": [
+      "xss",
+      "defense-in-depth",
+      "owasp-top-ten"
+    ]
+  },
+  {
+    "slug": "ssrf",
+    "term": "Server-side request forgery (SSRF)",
+    "aliases": [
+      "SSRF"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "secure",
+      "review",
+      "debug"
+    ],
+    "summary": "An attacker makes the server fetch a URL it controls, reaching internal services or cloud metadata.",
+    "body": "SSRF occurs when a server fetches a user-supplied URL without validation. Impact includes access to internal endpoints, cloud metadata (169.254.169.254), and pivoting. Prevention: allow-list destinations, block private/link-local ranges, disable unnecessary protocols, and use a dedicated egress proxy.",
+    "why": "Naming SSRF focuses validation on the outbound request and its destination, not just the inbound input, which is where the real risk lies.",
+    "useWhen": [
+      "Reviewing features that fetch, preview, or import from a user-supplied URL.",
+      "Designing webhook consumers or URL preview services.",
+      "Investigating unexpected outbound traffic from a service."
+    ],
+    "example": {
+      "weak": "Validate the image URL.",
+      "strong": "Prevent SSRF in the image fetcher: resolve the host, reject private/link-local/loopback IPs and non-http(s) schemes, and fetch through an egress proxy with an allow-list of domains."
+    },
+    "sources": [
+      {
+        "title": "OWASP Cheat Sheet — Server Side Request Forgery Prevention",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+      }
+    ],
+    "related": [
+      "defense-in-depth",
+      "owasp-top-ten",
+      "webhook"
+    ]
+  },
+  {
+    "slug": "parameterized-query",
+    "term": "Parameterized query",
+    "aliases": [
+      "prepared statement"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "build",
+      "secure",
+      "review"
+    ],
+    "summary": "A query where user values are bound as parameters, not concatenated into the SQL text.",
+    "body": "Parameterized queries separate code from data: the SQL template is fixed and values are bound at execution. This prevents SQL injection at the mechanism level and is preferred over escaping or deny-lists. Combine with least-privilege DB accounts and input validation for defense in depth.",
+    "why": "Asking for a parameterized query specifies the exact fix mechanism, so the model produces binding code rather than fragile string escaping.",
+    "useWhen": [
+      "Writing data-access code that includes user input.",
+      "Remediating a SQL injection finding.",
+      "Reviewing ORM or raw SQL usage."
+    ],
+    "example": {
+      "weak": "Escape the input before putting it in the query.",
+      "strong": "Use a parameterized query: SELECT * FROM orders WHERE customer_id = $1 AND status = $2, binding customerId and status as parameters."
+    },
+    "sources": [
+      {
+        "title": "OWASP Cheat Sheet — Query Parameterization",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html"
+      }
+    ],
+    "related": [
+      "sql-injection",
+      "defense-in-depth",
+      "least-privilege"
+    ]
+  },
+  {
+    "slug": "secrets-management",
+    "term": "Secrets management",
+    "aliases": [
+      "secret management"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "build",
+      "secure",
+      "review"
+    ],
+    "summary": "Centralized storage, access control, rotation, and auditing of credentials and keys.",
+    "body": "Secrets management covers API keys, DB credentials, SSH keys, and certificates: store them in a dedicated vault, scope access by least privilege, rotate automatically, audit access, and inject at runtime rather than baking into code or images. OWASP documents lifecycle and detection practices.",
+    "why": "Naming secrets management prompts vault usage, rotation, and audit instead of hardcoded or env-var secrets that leak in logs and images.",
+    "useWhen": [
+      "Designing how an application obtains credentials and keys.",
+      "Reviewing code or config that contains hardcoded secrets.",
+      "Setting up CI/CD or container secret delivery."
+    ],
+    "example": {
+      "weak": "Put the API key in an environment variable.",
+      "strong": "Use secrets management: store the API key in Vault, grant the service a scoped read policy, inject it at runtime via the sidecar, and enable audit logging."
+    },
+    "sources": [
+      {
+        "title": "OWASP Cheat Sheet — Secrets Management",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      }
+    ],
+    "related": [
+      "least-privilege",
+      "password-hashing",
+      "defense-in-depth"
+    ]
+  },
+  {
+    "slug": "password-hashing",
+    "term": "Password hashing",
+    "aliases": [
+      "password storage"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "build",
+      "secure",
+      "review"
+    ],
+    "summary": "One-way, slow, salted hashing of passwords using adaptive algorithms such as Argon2id or bcrypt.",
+    "body": "Passwords must be hashed, never encrypted or stored plaintext, using slow memory-hard algorithms (Argon2id, scrypt, bcrypt, PBKDF2) with unique salts and appropriate work factors. Fast hashes like SHA-256 are unsuitable. OWASP specifies minimum parameters and upgrade paths for legacy hashes.",
+    "why": "Asking for password hashing specifies the algorithm family and parameters, preventing the common mistake of using a fast general-purpose hash.",
+    "useWhen": [
+      "Implementing user authentication or password storage.",
+      "Reviewing authentication code for weak password storage.",
+      "Migrating legacy password hashes."
+    ],
+    "example": {
+      "weak": "Hash the password with SHA-256.",
+      "strong": "Hash passwords with Argon2id (m=19456, t=2, p=1) using the library automatic salt; this is proper password hashing, and re-hash with a higher work factor on next login."
+    },
+    "sources": [
+      {
+        "title": "OWASP Cheat Sheet — Password Storage",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      }
+    ],
+    "related": [
+      "secrets-management",
+      "defense-in-depth",
+      "rbac"
+    ]
+  },
+  {
+    "slug": "rbac",
+    "term": "Role-based access control (RBAC)",
+    "aliases": [
+      "RBAC"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "design",
+      "secure",
+      "review"
+    ],
+    "summary": "Permissions are granted to roles, and users acquire permissions by being assigned roles.",
+    "body": "RBAC separates users from permissions via roles, simplifying administration and supporting least privilege. NIST defines the model and reference implementations. RBAC works well when roles map to job functions; fine-grained or data-dependent authorization may need ABAC or policy engines.",
+    "why": "Naming RBAC prompts an explicit role/permission model instead of scattered ad-hoc checks, making authorization reviewable and auditable.",
+    "useWhen": [
+      "Designing authorization for an application with distinct user classes.",
+      "Reviewing scattered permission checks in code.",
+      "Planning access administration and audits."
+    ],
+    "example": {
+      "weak": "Check if the user is an admin.",
+      "strong": "Implement RBAC: define roles (viewer, editor, admin) with permission sets, assign roles to users, and enforce permission checks at the service boundary."
+    },
+    "sources": [
+      {
+        "title": "NIST — Role-Based Access Control",
+        "url": "https://csrc.nist.gov/projects/role-based-access-control"
+      }
+    ],
+    "related": [
+      "least-privilege",
+      "zero-trust"
+    ]
+  },
+  {
+    "slug": "rate-limiting",
+    "term": "Rate limiting",
+    "aliases": [
+      "throttling"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "build",
+      "secure",
+      "optimize"
+    ],
+    "summary": "Cap how many requests a client can make in a time window to protect availability.",
+    "body": "Rate limiting (token bucket, sliding window, fixed window) guards against abuse, brute force, and resource exhaustion. Apply per user, IP, API key, or endpoint; return 429 with Retry-After. Pair with authentication and monitoring to avoid blocking legitimate bursts.",
+    "why": "Asking for rate limiting specifies the mechanism and scope, so the model adds concrete quotas and headers rather than generic 'handle load' advice.",
+    "useWhen": [
+      "Protecting login, signup, or expensive endpoints from abuse.",
+      "Designing public APIs or webhooks.",
+      "Reviewing a service with no request quotas."
+    ],
+    "example": {
+      "weak": "Don't let users spam the API.",
+      "strong": "Add rate limiting to /login: 5 attempts per IP per 15 minutes and 20 per account per hour; return 429 with Retry-After and log breaches."
+    },
+    "sources": [
+      {
+        "title": "Cloudflare — What is rate limiting?",
+        "url": "https://www.cloudflare.com/learning/bots/what-is-rate-limiting/"
+      }
+    ],
+    "related": [
+      "circuit-breaker",
+      "audit-log"
+    ]
+  },
+  {
+    "slug": "audit-log",
+    "term": "Audit log",
+    "aliases": [
+      "audit trail"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "build",
+      "secure",
+      "review"
+    ],
+    "summary": "An append-only record of who did what, when, and to which resource, for accountability.",
+    "body": "Audit logs capture security-relevant events (auth, access, changes, admin actions) with actor, action, target, timestamp, and outcome. They support incident response, compliance, and forensics. Keep them tamper-evident, separate from app logs, and free of secrets.",
+    "why": "Asking for an audit log specifies the required fields and immutability, so the model produces structured, queryable events instead of ad-hoc print statements.",
+    "useWhen": [
+      "Designing features with compliance or accountability requirements.",
+      "Reviewing whether security-relevant actions are recorded.",
+      "Investigating an incident or access dispute."
+    ],
+    "example": {
+      "weak": "Log when users change settings.",
+      "strong": "Write an audit log entry for each settings change: actor_id, action, resource_id, before/after, timestamp, request_id; store append-only and exclude secrets."
+    },
+    "sources": [
+      {
+        "title": "OWASP Cheat Sheet — Logging",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+      }
+    ],
+    "related": [
+      "rate-limiting",
+      "rbac",
+      "secrets-management"
+    ]
+  },
+  {
+    "slug": "big-o-notation",
+    "term": "Big-O notation",
+    "aliases": [
+      "Big O"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "optimize",
+      "review",
+      "explain"
+    ],
+    "summary": "A notation for the upper bound of an algorithm's growth rate as input size grows.",
+    "body": "Big-O describes how runtime or memory scales with input size, ignoring constants and lower-order terms. Common classes: O(1), O(log n), O(n), O(n log n), O(n^2). Use it to compare algorithms and spot scalability risks; verify with profiling and benchmarks since constants matter in practice.",
+    "why": "Naming Big-O forces complexity analysis instead of 'it's fast' claims, and prompts the model to state and justify the complexity class.",
+    "useWhen": [
+      "Comparing algorithm or data-structure choices.",
+      "Reviewing code that may not scale with data size.",
+      "Explaining performance characteristics of a solution."
+    ],
+    "example": {
+      "weak": "Make this search faster.",
+      "strong": "Replace the O(n^2) nested loop with an O(n) single pass using a hash set; state the Big-O notation of both versions."
+    },
+    "sources": [
+      {
+        "title": "Wikipedia — Big O notation",
+        "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+      }
+    ],
+    "related": [
+      "profiling",
+      "database-index"
+    ]
+  },
+  {
+    "slug": "profiling",
+    "term": "Profiling",
+    "aliases": [
+      "performance profiling"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "debug",
+      "optimize",
+      "review"
+    ],
+    "summary": "Measuring where a program spends its time or memory during execution.",
+    "body": "Profiling collects runtime data (CPU samples, allocations, I/O) to find hot spots and bottlenecks. Tools include perf, pprof, py-spy, and language profilers. Profile before optimizing: optimize what the data shows, not what you assume. Pair with benchmarks and flame graphs.",
+    "why": "Asking for profiling demands evidence-based optimization, preventing the model from guessing bottlenecks or micro-optimizing cold code.",
+    "useWhen": [
+      "Investigating slow or memory-heavy behavior.",
+      "Deciding where to optimize.",
+      "Validating that an optimization helped."
+    ],
+    "example": {
+      "weak": "Speed up the report generation.",
+      "strong": "Profile report generation with py-spy at 100 Hz for 60 s under load; report the top 5 functions by self time (profiling) and propose fixes."
+    },
+    "sources": [
+      {
+        "title": "Brendan Gregg — Profiling (overview)",
+        "url": "https://www.brendangregg.com/profiling.html"
+      }
+    ],
+    "related": [
+      "flame-graph"
+    ]
+  },
+  {
+    "slug": "flame-graph",
+    "term": "Flame graph",
+    "aliases": [
+      "flamegraph"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "debug",
+      "optimize",
+      "explain"
+    ],
+    "summary": "A visualization of stack traces where width shows how often a code path was sampled.",
+    "body": "A flame graph stacks sampled call stacks vertically (depth) and sorts frames horizontally by name, with width proportional to frequency. Wide frames at the top are hot spots. Invented by Brendan Gregg; used for CPU, memory, off-CPU, and differential analysis. Interactive versions support search and zoom.",
+    "why": "Asking for a flame graph specifies a concrete, inspectable artifact for hot-spot analysis instead of a vague performance complaint.",
+    "useWhen": [
+      "Summarizing CPU or memory profile data.",
+      "Communicating a performance finding to a team.",
+      "Comparing performance before and after a change."
+    ],
+    "example": {
+      "weak": "Find the hot spot in this service.",
+      "strong": "Generate a CPU flame graph from perf samples under load and identify the widest frame above 5% of samples; propose a fix."
+    },
+    "sources": [
+      {
+        "title": "Brendan Gregg — Flame Graphs",
+        "url": "https://www.brendangregg.com/flamegraphs.html"
+      }
+    ],
+    "related": [
+      "profiling"
+    ]
+  },
+  {
+    "slug": "latency-vs-throughput",
+    "term": "Latency vs throughput",
+    "aliases": [
+      "latency and throughput"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "optimize",
+      "explain",
+      "review"
+    ],
+    "summary": "Latency is time per request; throughput is requests per unit time. They are not the same.",
+    "body": "Latency measures how long one operation takes; throughput measures how many complete per second. Optimizing one can hurt the other (e.g., batching raises throughput but adds latency). Report both, including percentiles (p50/p95/p99) for latency, and state the trade-off explicitly.",
+    "why": "Naming both metrics prevents the model from conflating 'fast' with 'high volume' and prompts percentile reporting and explicit trade-offs.",
+    "useWhen": [
+      "Defining or reviewing performance requirements.",
+      "Designing batching, caching, or concurrency changes.",
+      "Reporting benchmark results."
+    ],
+    "example": {
+      "weak": "Make the API faster and handle more traffic.",
+      "strong": "Target p99 latency under 200 ms and throughput of 1000 rps for latency vs throughput; note that batching improves throughput but adds up to 50 ms latency."
+    },
+    "sources": [
+      {
+        "title": "Google SRE Book — Service Level Objectives",
+        "url": "https://sre.google/sre-book/service-level-objectives/"
+      }
+    ],
+    "related": [
+      "caching"
+    ]
+  },
+  {
+    "slug": "caching",
+    "term": "Caching",
+    "aliases": [
+      "cache"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "build",
+      "optimize",
+      "design"
+    ],
+    "summary": "Store the result of an expensive computation so repeated requests are cheaper.",
+    "body": "Caching trades memory for speed and freshness: define a key, TTL, eviction policy, and invalidation strategy. Consider cache stampede, stale data, and consistency. Cache at the right layer (HTTP, app, DB, CDN) and measure hit rate. Invalidation is the hard part.",
+    "why": "Asking for caching forces explicit key, TTL, and invalidation decisions, preventing a cache that is never invalidated or has no eviction.",
+    "useWhen": [
+      "Optimizing repeated reads or expensive computations.",
+      "Designing read-heavy services.",
+      "Reviewing latency or database load issues."
+    ],
+    "example": {
+      "weak": "Cache the user profile.",
+      "strong": "Cache the user profile in Redis keyed by user_id with a 5-minute TTL and invalidate on profile update; track hit rate."
+    },
+    "sources": [
+      {
+        "title": "AWS — Caching",
+        "url": "https://aws.amazon.com/caching/"
+      }
+    ],
+    "related": [
+      "latency-vs-throughput",
+      "n-plus-one-query"
+    ]
+  },
+  {
+    "slug": "n-plus-one-query",
+    "term": "N+1 query",
+    "aliases": [
+      "N+1 problem"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "debug",
+      "optimize",
+      "review"
+    ],
+    "summary": "One query fetches N parents, then N more queries fetch each parent's children.",
+    "body": "The N+1 pattern issues 1 query plus N follow-up queries, often hidden in ORM lazy loading, causing linear DB round trips. Fix with eager loading, joins, or batching. Detect via query logging and ORM profiling; verify with counts in tests.",
+    "why": "Naming N+1 identifies the exact anti-pattern and its fix (eager loading/join), instead of vague 'optimize queries' advice.",
+    "useWhen": [
+      "Reviewing ORM code or loops that query inside loops.",
+      "Investigating slow list pages or endpoints.",
+      "Writing tests that assert query counts."
+    ],
+    "example": {
+      "weak": "The orders page is slow.",
+      "strong": "Fix the N+1 query on the orders page: eager-load line items in the initial query instead of lazy-loading per order; assert one query in tests."
+    },
+    "sources": [
+      {
+        "title": "PlanetScale — What is the N+1 query problem?",
+        "url": "https://planetscale.com/blog/what-is-n-plus-1-query-problem"
+      }
+    ],
+    "related": [
+      "database-index",
+      "caching"
+    ]
+  },
+  {
+    "slug": "database-index",
+    "term": "Database index",
+    "aliases": [
+      "index"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "build",
+      "optimize",
+      "design"
+    ],
+    "summary": "A data structure that speeds up lookups and sorting at the cost of write overhead and storage.",
+    "body": "Indexes (B-tree, hash, GIN, BRIN, etc.) let the DB find rows without scanning. They help reads and ORDER BY but slow writes and consume space. Choose columns by query patterns, verify with EXPLAIN, and avoid over-indexing. PostgreSQL documents index types and trade-offs.",
+    "why": "Asking for an index prompts analysis of query patterns and verification with a query plan, rather than guessing or indexing everything.",
+    "useWhen": [
+      "Designing a schema for known query patterns.",
+      "Optimizing slow SELECTs or sorts.",
+      "Reviewing migration scripts."
+    ],
+    "example": {
+      "weak": "Add an index to make this faster.",
+      "strong": "Add a composite index on (customer_id, created_at) to support the orders-by-customer query; verify with EXPLAIN that it uses an index scan."
+    },
+    "sources": [
+      {
+        "title": "PostgreSQL Docs — Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes.html"
+      }
+    ],
+    "related": [
+      "n-plus-one-query",
+      "schema-migration"
+    ]
+  },
+  {
+    "slug": "data-model",
+    "term": "Data model",
+    "aliases": [
+      "domain model"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "design",
+      "build",
+      "explain"
+    ],
+    "summary": "The structure of entities, relationships, and constraints representing a domain.",
+    "body": "A data model defines entities, attributes, relationships, and invariants for a domain, independent of storage. Good models make constraints explicit and align with use cases. They guide schema design, APIs, and validation. Revisit as requirements change.",
+    "why": "Asking for a data model forces explicit entities and invariants before code, reducing ad-hoc schemas and inconsistent validation.",
+    "useWhen": [
+      "Designing a new feature or service.",
+      "Reviewing schema or API design.",
+      "Communicating domain concepts to a team."
+    ],
+    "example": {
+      "weak": "Store orders in the database.",
+      "strong": "Define the data model: Order (id, customer, status, totals), OrderLine (product, qty, price), with invariants: status transitions and total = sum(lines)."
+    },
+    "sources": [
+      {
+        "title": "Martin Fowler — Data Model",
+        "url": "https://martinfowler.com/bliki/DataModel.html"
+      }
+    ],
+    "related": [
+      "schema-migration",
+      "normalization",
+      "acid"
+    ]
+  },
+  {
+    "slug": "schema-migration",
+    "term": "Schema migration",
+    "aliases": [
+      "database migration"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "build",
+      "refactor",
+      "design"
+    ],
+    "summary": "A versioned, reversible change to a database schema applied in sequence.",
+    "body": "Schema migrations evolve tables, columns, indexes, and constraints safely across environments. Prefer expand/contract (additive then remove) to avoid downtime. Make them idempotent where possible, versioned, and tested; include rollback. Martin Fowler describes evolutionary database design.",
+    "why": "Asking for a schema migration specifies versioned, reversible, zero-downtime changes, preventing ad-hoc ALTERs that break deployments.",
+    "useWhen": [
+      "Changing a production database schema.",
+      "Planning backward-compatible releases.",
+      "Reviewing database change scripts."
+    ],
+    "example": {
+      "weak": "Add a column to the users table.",
+      "strong": "Write a schema migration: add nullable column email_verified_at, backfill in batches, then add NOT NULL in a later migration (expand/contract)."
+    },
+    "sources": [
+      {
+        "title": "Martin Fowler — Evolutionary Database Design",
+        "url": "https://martinfowler.com/articles/evodb.html"
+      }
+    ],
+    "related": [
+      "data-model",
+      "normalization",
+      "database-index"
+    ]
+  },
+  {
+    "slug": "normalization",
+    "term": "Normalization",
+    "aliases": [
+      "database normalization"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "design",
+      "build",
+      "review"
+    ],
+    "summary": "Organizing tables to reduce redundancy and prevent update anomalies.",
+    "body": "Normalization (1NF, 2NF, 3NF, BCNF) structures data so each fact is stored once, reducing inconsistency and write anomalies. Denormalize deliberately for read performance when needed, with a clear trade-off. Apply based on access patterns, not by default.",
+    "why": "Naming normalization prompts deliberate structure and anomaly prevention, instead of ad-hoc duplicated columns.",
+    "useWhen": [
+      "Designing a relational schema.",
+      "Reviewing redundant or inconsistent data storage.",
+      "Deciding whether to denormalize for performance."
+    ],
+    "example": {
+      "weak": "Store the customer name on every order row.",
+      "strong": "Normalize: keep customer name in customers; orders reference customer_id; denormalize only a cached display name if profiling shows a join bottleneck (normalization)."
+    },
+    "sources": [
+      {
+        "title": "Wikipedia — Database normalization",
+        "url": "https://en.wikipedia.org/wiki/Database_normalization"
+      }
+    ],
+    "related": [
+      "data-model",
+      "schema-migration",
+      "acid"
+    ]
+  },
+  {
+    "slug": "acid",
+    "term": "ACID",
+    "aliases": [
+      "ACID properties"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "design",
+      "build",
+      "explain"
+    ],
+    "summary": "Atomicity, Consistency, Isolation, Durability — the guarantees of a database transaction.",
+    "body": "ACID defines transactional guarantees: all-or-nothing (atomicity), valid state (consistency), concurrent isolation, and persistence after commit (durability). Strong ACID simplifies reasoning but can limit scalability and availability in distributed systems; choose isolation level and storage accordingly.",
+    "why": "Naming ACID lets the model state exact guarantees and isolation level, instead of vague 'consistent data' claims.",
+    "useWhen": [
+      "Designing data integrity requirements.",
+      "Choosing a database or transaction strategy.",
+      "Explaining correctness guarantees to stakeholders."
+    ],
+    "example": {
+      "weak": "Make sure the transfer is safe.",
+      "strong": "Wrap the debit and credit in a single ACID transaction at SERIALIZABLE isolation so a crash or concurrency cannot leave partial state."
+    },
+    "sources": [
+      {
+        "title": "Wikipedia — ACID",
+        "url": "https://en.wikipedia.org/wiki/ACID"
+      }
+    ],
+    "related": [
+      "eventual-consistency"
+    ]
+  },
+  {
+    "slug": "rest",
+    "term": "REST",
+    "aliases": [
+      "Representational State Transfer"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "design",
+      "build",
+      "explain"
+    ],
+    "summary": "An architectural style using resources, representations, and uniform HTTP methods.",
+    "body": "REST (Fielding) emphasizes stateless client-server interaction, a uniform interface (resources identified by URIs, manipulated via representations), cacheability, and layered systems. It is an architectural style, not a protocol; many 'REST' APIs are actually RPC over HTTP. Design resources and status codes deliberately.",
+    "why": "Naming REST with its constraints prevents the model from labeling any JSON-over-HTTP endpoint as REST and prompts resource-oriented design.",
+    "useWhen": [
+      "Designing or reviewing an HTTP API.",
+      "Choosing between REST, RPC, and GraphQL.",
+      "Documenting API architecture."
+    ],
+    "example": {
+      "weak": "Make a REST API for users.",
+      "strong": "Design a REST API: resources /users and /users/{id}, GET/POST/PUT/DELETE with proper status codes, stateless requests, and cacheable GET responses."
+    },
+    "sources": [
+      {
+        "title": "Fielding — REST Architectural Style (dissertation)",
+        "url": "https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm"
+      }
+    ],
+    "related": [
+      "graphql",
+      "grpc",
+      "openapi",
+      "api-versioning"
+    ]
+  },
+  {
+    "slug": "graphql",
+    "term": "GraphQL",
+    "aliases": [
+      "GQL"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "design",
+      "build",
+      "explain"
+    ],
+    "summary": "A query language for APIs where clients request exactly the fields they need.",
+    "body": "GraphQL exposes a typed schema and lets clients compose queries, reducing over/under-fetching. It supports mutations and subscriptions. Trade-offs: N+1 resolvers, caching complexity, and query cost/depth limits. Use persisted queries and depth/complexity limits in production.",
+    "why": "Naming GraphQL specifies client-driven field selection and schema typing, prompting resolver and cost-control design rather than generic API advice.",
+    "useWhen": [
+      "Designing APIs with heterogeneous client data needs.",
+      "Reducing over-fetching in mobile or web clients.",
+      "Reviewing API flexibility and performance."
+    ],
+    "example": {
+      "weak": "Let the client get user data.",
+      "strong": "Expose a GraphQL schema with a User type and a user(id) query; enforce query depth <= 5 and complexity <= 1000; use DataLoader to avoid N+1."
+    },
+    "sources": [
+      {
+        "title": "GraphQL — Learn",
+        "url": "https://graphql.org/learn/"
+      }
+    ],
+    "related": [
+      "rest",
+      "grpc",
+      "n-plus-one-query",
+      "openapi"
+    ]
+  },
+  {
+    "slug": "grpc",
+    "term": "gRPC",
+    "aliases": [
+      "gRPC Remote Procedure Call"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "design",
+      "build",
+      "explain"
+    ],
+    "summary": "A high-performance RPC framework using HTTP/2 and Protocol Buffers.",
+    "body": "gRPC uses HTTP/2 multiplexing and binary protobuf messages, supporting streaming and code generation. It suits low-latency service-to-service communication. Trade-offs: browser support (needs gRPC-Web), binary debugging, and schema evolution discipline. Use deadlines, retries, and load balancing.",
+    "why": "Naming gRPC specifies binary, HTTP/2-based RPC with codegen, prompting decisions about streaming, deadlines, and schema compatibility.",
+    "useWhen": [
+      "Designing internal service-to-service APIs.",
+      "Needing streaming or low-latency RPC.",
+      "Choosing between REST and RPC."
+    ],
+    "example": {
+      "weak": "Make an API between the services.",
+      "strong": "Use gRPC with a protobuf UserService; enable server streaming for events, set per-call deadlines, and use client-side load balancing."
+    },
+    "sources": [
+      {
+        "title": "gRPC — What is gRPC?",
+        "url": "https://grpc.io/docs/what-is-grpc/"
+      }
+    ],
+    "related": [
+      "rest",
+      "graphql",
+      "openapi"
+    ]
+  },
+  {
+    "slug": "openapi",
+    "term": "OpenAPI",
+    "aliases": [
+      "OpenAPI Specification",
+      "OAS"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "design",
+      "build",
+      "review"
+    ],
+    "summary": "A standard, machine-readable description of an HTTP API.",
+    "body": "OpenAPI (formerly Swagger) describes endpoints, parameters, schemas, and responses in YAML/JSON, enabling code generation, docs, and contract testing. It is the de facto standard for HTTP API descriptions. Keep the spec in sync with implementation via linting and CI checks.",
+    "why": "Asking for OpenAPI specifies a machine-readable contract, enabling generation and validation instead of prose documentation.",
+    "useWhen": [
+      "Designing or documenting an HTTP API.",
+      "Generating clients, servers, or tests.",
+      "Reviewing API contracts."
+    ],
+    "example": {
+      "weak": "Document the API.",
+      "strong": "Write an OpenAPI 3.1 spec for /users with request/response schemas and examples; validate it in CI and generate the client SDK."
+    },
+    "sources": [
+      {
+        "title": "OpenAPI Initiative",
+        "url": "https://www.openapis.org/"
+      }
+    ],
+    "related": [
+      "rest",
+      "json-schema",
+      "api-versioning"
+    ]
+  },
+  {
+    "slug": "webhook",
+    "term": "Webhook",
+    "aliases": [
+      "web hook"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "build",
+      "design",
+      "secure"
+    ],
+    "summary": "An HTTP callback sent by a system when an event occurs.",
+    "body": "Webhooks push event notifications to a subscriber's URL, inverting polling. Design for reliability: signed payloads, idempotency keys, retries with backoff, and timeout handling. Secure endpoints verify signatures and reject replays. Document event schemas.",
+    "why": "Naming webhook specifies push-based event delivery with reliability and security concerns, instead of vague 'notify the other system'.",
+    "useWhen": [
+      "Integrating systems via events instead of polling.",
+      "Designing async notifications between services.",
+      "Reviewing inbound callback handlers."
+    ],
+    "example": {
+      "weak": "Notify the billing service when an order is paid.",
+      "strong": "Send a signed webhook to the billing service on order.paid with an idempotency key; retry with exponential backoff and log delivery status."
+    },
+    "sources": [
+      {
+        "title": "OWASP Cheat Sheet — Webhook Security",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html"
+      }
+    ],
+    "related": [
+      "rest",
+      "circuit-breaker"
+    ]
+  },
+  {
+    "slug": "api-versioning",
+    "term": "API versioning",
+    "aliases": [
+      "versioning"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "design",
+      "build",
+      "review"
+    ],
+    "summary": "Managing changes to an API without breaking existing clients.",
+    "body": "API versioning strategies include URL path (v1), header, query param, and content negotiation. Prefer additive changes and deprecation windows; document breaking changes. Avoid premature versioning; use feature flags or new endpoints when possible. Plan sunset timelines.",
+    "why": "Asking for API versioning prompts an explicit compatibility strategy and deprecation plan instead of silent breaking changes.",
+    "useWhen": [
+      "Evolving a public or multi-client API.",
+      "Planning a breaking change.",
+      "Reviewing API lifecycle and deprecation."
+    ],
+    "example": {
+      "weak": "Add a new field to the user response.",
+      "strong": "Add the field as optional and document it; if breaking, release /v2/users, keep /v1 for 6 months (API versioning), and announce deprecation."
+    },
+    "sources": [
+      {
+        "title": "Microsoft — API versioning",
+        "url": "https://learn.microsoft.com/en-us/azure/api-management/api-management-versions"
+      }
+    ],
+    "related": [
+      "rest",
+      "openapi",
+      "webhook"
+    ]
+  },
+  {
+    "slug": "json-schema",
+    "term": "JSON Schema",
+    "aliases": [
+      "JSONSchema"
+    ],
+    "domain": "software",
+    "type": "format",
+    "tags": [
+      "build",
+      "test",
+      "review"
+    ],
+    "summary": "A vocabulary for annotating and validating the structure of JSON documents.",
+    "body": "JSON Schema defines types, required fields, constraints, and composition for JSON. Use it for request/response validation, config validation, and code generation. Validate at boundaries; keep schemas versioned and tested. It pairs with OpenAPI.",
+    "why": "Naming JSON Schema specifies machine-validated contracts, preventing hand-rolled, inconsistent validation logic.",
+    "useWhen": [
+      "Validating API payloads or configuration files.",
+      "Generating forms or code from schemas.",
+      "Reviewing input validation."
+    ],
+    "example": {
+      "weak": "Check that the request body is valid.",
+      "strong": "Validate the request body against the JSON Schema (required: email, age >= 0); return 400 with field-level errors on failure."
+    },
+    "sources": [
+      {
+        "title": "JSON Schema",
+        "url": "https://json-schema.org/"
+      }
+    ],
+    "related": [
+      "openapi",
+      "rest",
+      "parameterized-query"
+    ]
+  },
+  {
+    "slug": "cap-theorem",
+    "term": "CAP theorem",
+    "aliases": [
+      "Brewer's theorem"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "design",
+      "reason",
+      "explain"
+    ],
+    "summary": "A distributed data store cannot simultaneously guarantee consistency, availability, and partition tolerance.",
+    "body": "CAP (Brewer) states that under a network partition you must choose consistency or availability. Real systems make nuanced trade-offs and often achieve 'good enough' consistency. The theorem is a simplification; modern discussions consider latency (PACELC) and tunable consistency. Use it to frame trade-offs, not as a rigid rule.",
+    "why": "Naming CAP theorem frames distributed storage trade-offs explicitly, while noting its simplifications avoids over-literal design decisions.",
+    "useWhen": [
+      "Choosing consistency/availability trade-offs for a data store.",
+      "Designing distributed systems or databases.",
+      "Explaining system limitations to stakeholders."
+    ],
+    "example": {
+      "weak": "Make the database consistent and always available.",
+      "strong": "Acknowledge CAP theorem: under a partition, choose strong consistency for balances (sacrifice availability) and eventual consistency for recommendations."
+    },
+    "sources": [
+      {
+        "title": "Gilbert & Lynch — Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services",
+        "url": "https://doi.org/10.1145/564585.564601"
+      }
+    ],
+    "related": [
+      "eventual-consistency",
+      "sharding",
+      "replication"
+    ]
+  },
+  {
+    "slug": "eventual-consistency",
+    "term": "Eventual consistency",
+    "aliases": [
+      "eventual consistency model"
+    ],
+    "domain": "software",
+    "type": "principle",
+    "tags": [
+      "design",
+      "build",
+      "explain"
+    ],
+    "summary": "Replicas converge to the same value given no new updates, after some time.",
+    "body": "Eventual consistency allows temporary divergence between replicas for higher availability and lower latency, with convergence later. It suits caches, feeds, and counters; not money or inventory without compensation. Define convergence bounds, conflict resolution, and user-visible staleness.",
+    "why": "Naming eventual consistency makes staleness and convergence explicit, prompting conflict-resolution and user-impact design.",
+    "useWhen": [
+      "Designing replicated or cached data.",
+      "Choosing consistency levels for a feature.",
+      "Explaining read-after-write behavior."
+    ],
+    "example": {
+      "weak": "Show the latest like count.",
+      "strong": "Use eventual consistency for like counts: replicate asynchronously, converge within 5 s, and show 'updating...' if stale."
+    },
+    "sources": [
+      {
+        "title": "Werner Vogels — Eventually Consistent",
+        "url": "https://www.allthingsdistributed.com/2008/12/eventually_consistent.html"
+      }
+    ],
+    "related": [
+      "cap-theorem",
+      "replication",
+      "sharding"
+    ]
+  },
+  {
+    "slug": "sharding",
+    "term": "Sharding",
+    "aliases": [
+      "data sharding",
+      "partitioning"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "design",
+      "optimize",
+      "build"
+    ],
+    "summary": "Splitting a dataset across multiple databases or nodes by a shard key.",
+    "body": "Sharding scales writes and storage by partitioning data (e.g., by tenant or id range). It complicates joins, transactions, and rebalancing. Choose a shard key with even distribution and query locality; plan resharding and cross-shard operations carefully.",
+    "why": "Asking for sharding prompts explicit shard-key and cross-shard trade-off analysis instead of 'just add more DBs'.",
+    "useWhen": [
+      "Scaling a database beyond a single node.",
+      "Designing multi-tenant data storage.",
+      "Reviewing data growth and hot spots."
+    ],
+    "example": {
+      "weak": "Scale the users table.",
+      "strong": "Shard users by user_id hash into 16 shards (sharding); keep tenant-scoped queries on one shard; document cross-shard aggregation as a separate job."
+    },
+    "sources": [
+      {
+        "title": "MongoDB — Sharding",
+        "url": "https://www.mongodb.com/docs/manual/sharding/"
+      }
+    ],
+    "related": [
+      "replication",
+      "cap-theorem"
+    ]
+  },
+  {
+    "slug": "replication",
+    "term": "Replication",
+    "aliases": [
+      "data replication"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "design",
+      "build",
+      "optimize"
+    ],
+    "summary": "Maintaining copies of data on multiple nodes for availability and read scaling.",
+    "body": "Replication (sync or async, primary-replica or multi-leader) improves read throughput and fault tolerance. Trade-offs: replication lag, conflict resolution, and write amplification. Define RPO/RTO, lag monitoring, and failover procedures.",
+    "why": "Naming replication makes lag, failover, and conflict resolution explicit, avoiding assumptions of instant consistency.",
+    "useWhen": [
+      "Designing for high availability or read scaling.",
+      "Planning disaster recovery.",
+      "Reviewing data durability."
+    ],
+    "example": {
+      "weak": "Make the database highly available.",
+      "strong": "Use primary-replica replication with synchronous commit to one replica (RPO ~0) and async to two more; monitor lag and test failover quarterly."
+    },
+    "sources": [
+      {
+        "title": "PostgreSQL Docs — High Availability",
+        "url": "https://www.postgresql.org/docs/current/high-availability.html"
+      }
+    ],
+    "related": [
+      "sharding",
+      "eventual-consistency",
+      "cap-theorem"
+    ]
+  },
+  {
+    "slug": "race-condition",
+    "term": "Race condition",
+    "aliases": [
+      "data race"
+    ],
+    "domain": "software",
+    "type": "phrase",
+    "tags": [
+      "debug",
+      "test",
+      "review"
+    ],
+    "summary": "A bug where outcome depends on the unpredictable timing of concurrent operations.",
+    "body": "Race conditions arise from unsynchronized access to shared mutable state. They are intermittent and hard to reproduce. Prevention: synchronization (locks, atomics), immutability, message passing, or transactional isolation. Test with stress and sanitizers.",
+    "why": "Naming race condition focuses on concurrency and shared state, prompting synchronization or redesign rather than retry logic.",
+    "useWhen": [
+      "Reviewing concurrent or async code.",
+      "Debugging intermittent failures.",
+      "Designing shared-state updates."
+    ],
+    "example": {
+      "weak": "Fix the flaky counter.",
+      "strong": "Eliminate the race condition on the counter by using an atomic increment (or a mutex); add a stress test with 100 threads."
+    },
+    "sources": [
+      {
+        "title": "Wikipedia — Race condition",
+        "url": "https://en.wikipedia.org/wiki/Race_condition"
+      }
+    ],
+    "related": [
+      "deadlock"
+    ]
+  },
+  {
+    "slug": "deadlock",
+    "term": "Deadlock",
+    "aliases": [
+      "dead lock"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "debug",
+      "design",
+      "review"
+    ],
+    "summary": "Two or more threads wait forever for resources held by each other.",
+    "body": "Deadlock requires mutual exclusion, hold-and-wait, no preemption, and circular wait. Prevention: lock ordering, timeouts, avoiding nested locks, or using higher-level concurrency primitives. Detect via lock graphs and thread dumps.",
+    "why": "Naming deadlock prompts lock-ordering and timeout design, instead of adding more locks that worsen the problem.",
+    "useWhen": [
+      "Designing locking or resource acquisition.",
+      "Debugging hung processes or threads.",
+      "Reviewing nested lock usage."
+    ],
+    "example": {
+      "weak": "The service hangs under load.",
+      "strong": "Check for deadlock: capture thread dumps, identify circular wait on locks A and B, and fix by imposing a global lock acquisition order."
+    },
+    "sources": [
+      {
+        "title": "Wikipedia — Deadlock",
+        "url": "https://en.wikipedia.org/wiki/Deadlock"
+      }
+    ],
+    "related": [
+      "race-condition"
+    ]
+  },
+  {
+    "slug": "circuit-breaker",
+    "term": "Circuit breaker",
+    "aliases": [
+      "circuit breaker pattern"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "design",
+      "build",
+      "optimize"
+    ],
+    "summary": "Stop calling a failing dependency for a while to prevent cascading failures.",
+    "body": "A circuit breaker wraps calls to a remote service; after a failure threshold it opens and fails fast, then probes with half-open trials. It protects resources and gives the dependency time to recover. Martin Fowler documents states (closed/open/half-open) and tuning. Combine with timeouts and bulkheads.",
+    "why": "Asking for a circuit breaker specifies fail-fast behavior and recovery probing, preventing retries that pile onto an outage.",
+    "useWhen": [
+      "Calling remote services that can fail or hang.",
+      "Preventing cascading failures in distributed systems.",
+      "Reviewing timeout and retry strategies."
+    ],
+    "example": {
+      "weak": "Handle errors from the payment service.",
+      "strong": "Wrap payment calls in a circuit breaker: open after 5 failures in 10s, fail fast for 30s, then half-open probe; log state changes."
+    },
+    "sources": [
+      {
+        "title": "Martin Fowler — CircuitBreaker",
+        "url": "https://martinfowler.com/bliki/CircuitBreaker.html"
+      }
+    ],
+    "related": [
+      "rate-limiting",
+      "message-queue"
+    ]
+  },
+  {
+    "slug": "message-queue",
+    "term": "Message queue",
+    "aliases": [
+      "message broker"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "design",
+      "build",
+      "optimize"
+    ],
+    "summary": "An asynchronous buffer that decouples producers from consumers.",
+    "body": "Message queues (RabbitMQ, SQS, Kafka) decouple components, smooth load spikes, and enable retry and scaling. Design for idempotency, ordering, dead-letter queues, and backpressure. Monitor depth and lag. Choose semantics (at-least-once vs exactly-once) deliberately.",
+    "why": "Naming message queue specifies async decoupling and its operational concerns (DLQ, ordering, idempotency), not just 'send a message'.",
+    "useWhen": [
+      "Decoupling services or smoothing traffic spikes.",
+      "Designing reliable async processing.",
+      "Reviewing synchronous call chains."
+    ],
+    "example": {
+      "weak": "Send emails in the background.",
+      "strong": "Publish order events to a message queue with at-least-once delivery, a dead-letter queue after 3 retries, and idempotent consumers."
+    },
+    "sources": [
+      {
+        "title": "AWS — What is a message queue?",
+        "url": "https://aws.amazon.com/message-queue/"
+      }
+    ]
+  },
+  {
+    "slug": "microservices",
+    "term": "Microservices",
+    "aliases": [
+      "micro-services"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "design",
+      "build",
+      "review"
+    ],
+    "summary": "An architecture of small, independently deployable services organized around business capabilities.",
+    "body": "Microservices enable independent scaling and deployment but add network, data, and operational complexity. They require service discovery, observability, and clear boundaries. Not a default: start with a modular monolith unless independent scaling or team autonomy demands it.",
+    "why": "Naming microservices prompts explicit boundary, data, and operational design, and the trade-off discussion instead of 'split everything'.",
+    "useWhen": [
+      "Evaluating service decomposition.",
+      "Designing team ownership and deployment boundaries.",
+      "Reviewing a monolith split plan."
+    ],
+    "example": {
+      "weak": "Split the app into microservices.",
+      "strong": "Propose microservices only where needed: extract billing into its own service with its own DB; keep the rest a modular monolith until scale demands."
+    },
+    "sources": [
+      {
+        "title": "Martin Fowler — Microservices",
+        "url": "https://martinfowler.com/articles/microservices.html"
+      }
+    ]
+  },
+  {
+    "slug": "idiomatic",
+    "term": "Idiomatic",
+    "aliases": [
+      "idiomatic code"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "review",
+      "refactor",
+      "build"
+    ],
+    "summary": "Code written in the style and conventions natural to its language and ecosystem.",
+    "body": "Idiomatic code uses language features, standard library, and community conventions (naming, error handling, structure) so it reads naturally to practitioners. It reduces surprise and maintenance cost. Ask for idiomatic code per language; avoid transliterating patterns from another language.",
+    "why": "Asking for idiomatic code tells the model to follow language conventions, avoiding foreign patterns and unnecessary abstractions.",
+    "useWhen": [
+      "Writing or reviewing code in a specific language.",
+      "Refactoring code ported from another language.",
+      "Setting coding standards."
+    ],
+    "example": {
+      "weak": "Write this in Python.",
+      "strong": "Write this in idiomatic Python: use context managers, comprehensions where clear, and pathlib; follow PEP 8 naming."
+    },
+    "sources": [
+      {
+        "title": "Wikipedia — Programming idiom",
+        "url": "https://en.wikipedia.org/wiki/Programming_idiom"
+      }
+    ],
+    "related": [
+      "pythonic",
+      "dependency-injection"
+    ]
+  },
+  {
+    "slug": "pythonic",
+    "term": "Pythonic",
+    "aliases": [
+      "pythonic code"
+    ],
+    "domain": "software",
+    "type": "word",
+    "tags": [
+      "review",
+      "refactor",
+      "build"
+    ],
+    "summary": "Code that follows Python's conventions, idioms, and standard library.",
+    "body": "Pythonic code favors readability, explicitness, and use of built-ins (comprehensions, generators, context managers, EAFP). It avoids Java/C-style patterns where Python has simpler constructs. The Zen of Python (PEP 20) captures the philosophy. Ask for Pythonic to steer generated code toward native idioms.",
+    "why": "Naming Pythonic invokes Python's specific idioms and PEP 20, steering the model away from verbose, foreign-language-style code.",
+    "useWhen": [
+      "Writing or reviewing Python code.",
+      "Refactoring Python that looks like Java or C.",
+      "Setting Python style expectations."
+    ],
+    "example": {
+      "weak": "Make this Python code cleaner.",
+      "strong": "Rewrite this Pythonically: use a dict comprehension and context manager; prefer EAFP over LBYL."
+    },
+    "sources": [
+      {
+        "title": "PEP 20 — The Zen of Python",
+        "url": "https://peps.python.org/pep-0020/"
+      }
+    ],
+    "related": [
+      "idiomatic",
+      "dependency-injection"
+    ]
+  },
+  {
+    "slug": "dependency-injection",
+    "term": "Dependency injection",
+    "aliases": [
+      "DI"
+    ],
+    "domain": "software",
+    "type": "technique",
+    "tags": [
+      "design",
+      "build",
+      "refactor"
+    ],
+    "summary": "Passing a component's dependencies in from outside rather than constructing them itself.",
+    "body": "Dependency injection (Fowler) decouples a class from concrete implementations by injecting dependencies via constructor, setter, or interface. It improves testability and configuration flexibility. Prefer constructor injection for required deps; use interfaces to enable substitution.",
+    "why": "Asking for dependency injection specifies inversion of control and testable seams, preventing hard-coded new() calls inside business logic.",
+    "useWhen": [
+      "Designing classes that need external services or config.",
+      "Improving testability of business logic.",
+      "Refactoring tightly coupled code."
+    ],
+    "example": {
+      "weak": "The service creates its own database client.",
+      "strong": "Refactor to dependency injection: accept a DatabaseClient interface via constructor; wire the concrete client in composition root; inject a fake in tests."
+    },
+    "sources": [
+      {
+        "title": "Martin Fowler — Inversion of Control Containers and the Dependency Injection pattern",
+        "url": "https://martinfowler.com/articles/injection.html"
+      }
+    ],
+    "related": [
+      "idiomatic"
+    ]
+  }
+]

@@ -1,0 +1,1547 @@
+[
+  {
+    "slug": "hero-section",
+    "term": "Hero section",
+    "aliases": [
+      "hero banner",
+      "above-the-fold hero"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "generate"
+    ],
+    "summary": "The first, full-width block at the top of a page that states the offer and the next action.",
+    "body": "A hero section usually combines a headline, a short supporting line, a primary call to action and often one image. It is the first thing a visitor parses, so it carries the value proposition and the main conversion path. Keep it focused: one message, one primary action.",
+    "why": "Naming the hero section tells the model to design the first screen as a unit with a clear hierarchy and a single primary action, instead of scattering the offer across the page.",
+    "useWhen": [
+      "Drafting a landing page and you want the first screen to carry the offer.",
+      "Reviewing a page where the main message is buried below the fold."
+    ],
+    "example": {
+      "weak": "Design a landing page for our app.",
+      "strong": "Design a landing page whose hero section states the value proposition in one headline, names the audience, and has one primary call to action above the fold."
+    },
+    "sources": [
+      {
+        "title": "Above the fold (MDN glossary concept)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Viewport"
+      }
+    ],
+    "related": [
+      "above-the-fold",
+      "value-proposition",
+      "call-to-action"
+    ]
+  },
+  {
+    "slug": "above-the-fold",
+    "term": "Above the fold",
+    "aliases": [
+      "first screen",
+      "above fold"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "optimize"
+    ],
+    "summary": "The part of a page visible without scrolling when it first loads.",
+    "body": "Above the fold is the viewport-sized area rendered on first paint. It is not a fixed pixel line: it shifts with device, window size and zoom. Place the value proposition, primary navigation and primary call to action there, and defer heavy or secondary content below it.",
+    "why": "Specifying above-the-fold content forces the model to prioritise the first screen and to treat everything else as secondary, which improves both perceived performance and clarity.",
+    "useWhen": [
+      "You need the offer and primary action visible immediately.",
+      "You are deciding what to load first for Core Web Vitals."
+    ],
+    "example": {
+      "weak": "Put the important stuff at the top.",
+      "strong": "Keep the value proposition, primary call to action and trust badge above the fold; move the feature grid and testimonials below the fold."
+    },
+    "sources": [
+      {
+        "title": "Viewport (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Viewport"
+      }
+    ],
+    "related": [
+      "hero-section",
+      "core-web-vitals",
+      "lcp"
+    ]
+  },
+  {
+    "slug": "call-to-action",
+    "term": "Call to action",
+    "aliases": [
+      "CTA",
+      "primary CTA"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "generate",
+      "optimize"
+    ],
+    "summary": "A prompt that tells the visitor the single next step you want them to take.",
+    "body": "A call to action is usually a button or link with an action verb, such as 'Start free trial' or 'Download the guide'. Each page should have one primary call to action with the strongest visual weight; secondary actions stay visually quieter. Vague labels like 'Submit' or 'Click here' underperform.",
+    "why": "Naming a call to action makes the model commit to one primary action and a verb-led label, instead of offering several equal-weight buttons.",
+    "useWhen": [
+      "You want one dominant next step on a page.",
+      "You are auditing a page with too many competing buttons."
+    ],
+    "example": {
+      "weak": "Add a button.",
+      "strong": "Add one primary call to action labelled 'Start free trial' with high contrast; make 'See pricing' a text link beside it."
+    },
+    "sources": [
+      {
+        "title": "Affordance (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Affordance"
+      }
+    ],
+    "related": [
+      "hero-section",
+      "value-proposition"
+    ]
+  },
+  {
+    "slug": "value-proposition",
+    "term": "Value proposition",
+    "aliases": [
+      "unique value proposition",
+      "UVP"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "generate",
+      "explain"
+    ],
+    "summary": "A short statement of what you offer, for whom, and why it is better than the alternative.",
+    "body": "A value proposition names the outcome for a specific audience and the reason to choose you over the next option. It is not a slogan or a feature list. Put it in the headline or first line of the hero section, then support it with proof.",
+    "why": "Asking for a value proposition forces the model to state audience, outcome and differentiator explicitly, instead of listing features.",
+    "useWhen": [
+      "Drafting a hero section or landing page headline.",
+      "Reviewing copy that lists features but never states the benefit."
+    ],
+    "example": {
+      "weak": "Write copy for our product page.",
+      "strong": "Write a value proposition for our CI tool for solo developers: faster feedback, no config, and a price under $10/month."
+    },
+    "sources": [
+      {
+        "title": "Information architecture (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Information_architecture"
+      }
+    ],
+    "related": [
+      "hero-section",
+      "social-proof"
+    ]
+  },
+  {
+    "slug": "social-proof",
+    "term": "Social proof",
+    "aliases": [
+      "trust signals",
+      "credibility markers"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "generate",
+      "optimize"
+    ],
+    "summary": "Evidence that other people or organisations already trust and use the product.",
+    "body": "Social proof includes testimonials, customer logos, review counts, case studies and usage numbers. Place it near the claim it supports and keep it specific: a named quote with a role beats an anonymous five-star rating. Do not invent numbers.",
+    "why": "Naming social proof tells the model to add concrete, attributable evidence instead of unsupported claims.",
+    "useWhen": [
+      "A page makes claims that need backing.",
+      "You want to reduce perceived risk near a call to action."
+    ],
+    "example": {
+      "weak": "Say people like our product.",
+      "strong": "Add social proof under the hero: three named customer quotes with roles and one logo row of companies using the product."
+    },
+    "sources": [
+      {
+        "title": "Accessibility (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Accessibility"
+      }
+    ],
+    "related": [
+      "value-proposition",
+      "call-to-action"
+    ]
+  },
+  {
+    "slug": "visual-hierarchy",
+    "term": "Visual hierarchy",
+    "aliases": [
+      "visual order",
+      "visual priority"
+    ],
+    "domain": "website",
+    "type": "principle",
+    "tags": [
+      "design",
+      "review",
+      "optimize"
+    ],
+    "summary": "The order in which a viewer notices elements, controlled by size, weight, colour and position.",
+    "body": "Visual hierarchy ranks elements so the eye lands on the most important first: headline, then subhead, then body, then metadata. Use contrast in size and weight, not colour alone, and keep one dominant element per view. Test by squinting: the hierarchy should survive.",
+    "why": "Asking for visual hierarchy makes the model assign explicit priority and size relationships instead of making everything equally loud.",
+    "useWhen": [
+      "A layout feels flat or everything competes for attention.",
+      "You are specifying spacing and type for a new component."
+    ],
+    "example": {
+      "weak": "Make it look nice.",
+      "strong": "Establish visual hierarchy: 32px bold headline, 18px subhead, 16px body, muted 14px metadata; one primary button per section."
+    },
+    "sources": [
+      {
+        "title": "CSS (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/CSS"
+      }
+    ],
+    "related": [
+      "whitespace",
+      "typography-scale",
+      "grid-system"
+    ]
+  },
+  {
+    "slug": "whitespace",
+    "term": "Whitespace",
+    "aliases": [
+      "negative space",
+      "white space"
+    ],
+    "domain": "website",
+    "type": "word",
+    "tags": [
+      "design",
+      "review",
+      "optimize"
+    ],
+    "summary": "Empty space between and around elements that groups content and gives it room to breathe.",
+    "body": "Whitespace is not wasted space; it separates groups, signals relationships and reduces cognitive load. Use consistent spacing tokens rather than ad hoc gaps. Cramped layouts read as cheaper and harder to scan.",
+    "why": "Naming whitespace makes the model treat spacing as a deliberate design decision with a scale, instead of filling every gap.",
+    "useWhen": [
+      "A page feels crowded or hard to scan.",
+      "You are defining a spacing scale for a design system."
+    ],
+    "example": {
+      "weak": "Add some padding.",
+      "strong": "Apply whitespace using the spacing scale: 24px between cards, 16px inside cards, 48px between sections; no element closer than 8px to its neighbour."
+    },
+    "sources": [
+      {
+        "title": "Whitespace (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Whitespace"
+      }
+    ],
+    "related": [
+      "visual-hierarchy",
+      "grid-system",
+      "cognitive-load"
+    ]
+  },
+  {
+    "slug": "typography-scale",
+    "term": "Typography scale",
+    "aliases": [
+      "type scale",
+      "modular scale"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "build",
+      "optimize"
+    ],
+    "summary": "A fixed set of font sizes and line heights used consistently across a site.",
+    "body": "A typography scale defines a small number of sizes, usually based on a ratio such as 1.25 or 1.333, with matching line heights. It prevents arbitrary sizes and keeps hierarchy legible. Pair it with a typeface choice and a line-length limit of roughly 45 to 75 characters.",
+    "why": "Asking for a typography scale forces the model to choose a coherent size ramp and line heights instead of inventing per-element sizes.",
+    "useWhen": [
+      "You are setting up a design system or style guide.",
+      "Text sizes vary inconsistently across a page."
+    ],
+    "example": {
+      "weak": "Make the text look good.",
+      "strong": "Use a 1.25 typography scale: 14, 16, 20, 25, 31, 39px with line heights 1.5, 1.4, 1.3; body line length capped at 65 characters."
+    },
+    "sources": [
+      {
+        "title": "CSS (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/CSS"
+      }
+    ],
+    "related": [
+      "visual-hierarchy",
+      "whitespace",
+      "design-tokens"
+    ]
+  },
+  {
+    "slug": "grid-system",
+    "term": "Grid system",
+    "aliases": [
+      "layout grid",
+      "column grid"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "build",
+      "optimize"
+    ],
+    "summary": "A set of columns and gutters that aligns content into a consistent layout.",
+    "body": "A grid system divides the viewport into columns with fixed gutters and margins. Common choices are 12 columns on desktop and 4 on mobile. Aligning to the grid keeps edges tidy and makes responsive behaviour predictable. Use CSS grid or a container with max-width and auto margins.",
+    "why": "Naming a grid system makes the model align elements to columns and gutters instead of placing them by eye.",
+    "useWhen": [
+      "You are laying out a page or component set.",
+      "Elements drift out of alignment across breakpoints."
+    ],
+    "example": {
+      "weak": "Lay out the page.",
+      "strong": "Use a 12-column grid system with 24px gutters and 32px margins; collapse to 4 columns below 768px."
+    },
+    "sources": [
+      {
+        "title": "CSS grid layout (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout"
+      }
+    ],
+    "related": [
+      "responsive-design",
+      "breakpoint",
+      "whitespace"
+    ]
+  },
+  {
+    "slug": "responsive-design",
+    "term": "Responsive design",
+    "aliases": [
+      "RWD",
+      "responsive web design"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "build",
+      "optimize"
+    ],
+    "summary": "A layout that adapts to screen size using fluid grids, flexible images and media queries.",
+    "body": "Responsive design avoids separate mobile and desktop sites. It uses relative units, flexible images and CSS media queries to reflow content. Test at real device widths, not just a few breakpoints, and avoid horizontal scrolling at any width.",
+    "why": "Specifying responsive design tells the model to build one adaptive layout instead of a fixed-width desktop page.",
+    "useWhen": [
+      "You are building a page that must work on phone, tablet and desktop.",
+      "A layout breaks or scrolls sideways on small screens."
+    ],
+    "example": {
+      "weak": "Make it work on mobile.",
+      "strong": "Implement responsive design: fluid 12-column grid, images with max-width 100%, and media queries at 640, 768 and 1024px."
+    },
+    "sources": [
+      {
+        "title": "Responsive web design (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Responsive_web_design"
+      }
+    ],
+    "related": [
+      "mobile-first",
+      "breakpoint",
+      "grid-system"
+    ]
+  },
+  {
+    "slug": "breakpoint",
+    "term": "Breakpoint",
+    "aliases": [
+      "media query breakpoint",
+      "screen size threshold"
+    ],
+    "domain": "website",
+    "type": "parameter",
+    "tags": [
+      "design",
+      "build",
+      "debug"
+    ],
+    "summary": "A viewport width at which the layout changes to suit a different screen size.",
+    "body": "A breakpoint is a width where CSS media queries switch the layout, typography or navigation. Choose breakpoints from content, not devices: add one where the design breaks. Keep the set small, for example 640, 768 and 1024px, and document them as tokens.",
+    "why": "Naming breakpoints makes the model define explicit thresholds and the changes at each, instead of vague 'mobile vs desktop'.",
+    "useWhen": [
+      "You are writing media queries for a responsive layout.",
+      "A component needs different behaviour on small screens."
+    ],
+    "example": {
+      "weak": "Make it responsive.",
+      "strong": "Set breakpoints at 640px (stack columns), 768px (two columns) and 1024px (full nav); document them as design tokens."
+    },
+    "sources": [
+      {
+        "title": "Media query (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Media_query"
+      }
+    ],
+    "related": [
+      "responsive-design",
+      "mobile-first",
+      "grid-system"
+    ]
+  },
+  {
+    "slug": "mobile-first",
+    "term": "Mobile-first",
+    "aliases": [
+      "mobile first design",
+      "small-screen first"
+    ],
+    "domain": "website",
+    "type": "principle",
+    "tags": [
+      "design",
+      "build",
+      "optimize"
+    ],
+    "summary": "Designing and building for the smallest screen first, then enhancing for larger ones.",
+    "body": "Mobile-first starts with the constraints of a small viewport and touch input, then adds layout, hover states and richer media at larger breakpoints. It tends to produce simpler, faster pages and prevents desktop-only assumptions. Use min-width media queries.",
+    "why": "Specifying mobile-first makes the model start with the constrained case and layer up, which usually reduces complexity and payload.",
+    "useWhen": [
+      "Most traffic is mobile or you want a lean baseline.",
+      "You are writing CSS and need a clear query direction."
+    ],
+    "example": {
+      "weak": "Make it responsive.",
+      "strong": "Build mobile-first: base styles for 360px, then min-width: 768px for tablet and 1024px for desktop; lazy-load desktop-only imagery."
+    },
+    "sources": [
+      {
+        "title": "Mobile first (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Mobile_First"
+      }
+    ],
+    "related": [
+      "responsive-design",
+      "breakpoint"
+    ]
+  },
+  {
+    "slug": "design-system",
+    "term": "Design system",
+    "aliases": [
+      "component system",
+      "UI kit"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "build",
+      "review"
+    ],
+    "summary": "A shared set of components, tokens and rules that keeps a product's UI consistent.",
+    "body": "A design system is more than a component library: it includes tokens, typography, spacing, colour, motion and usage rules. It lets designers and developers ship consistent UI faster and gives AI tools a concrete vocabulary to reuse. Document states and accessibility behaviour.",
+    "why": "Naming a design system tells the model to reuse existing components and tokens instead of inventing new ones.",
+    "useWhen": [
+      "You are scaling UI across multiple pages or teams.",
+      "You want generated UI to match an existing look."
+    ],
+    "example": {
+      "weak": "Build the settings page.",
+      "strong": "Build the settings page using the design system: existing card, form and button components, 8px spacing tokens, and the documented error state."
+    },
+    "sources": [
+      {
+        "title": "CSS (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/CSS"
+      }
+    ],
+    "related": [
+      "design-tokens"
+    ]
+  },
+  {
+    "slug": "design-tokens",
+    "term": "Design tokens",
+    "aliases": [
+      "design variables",
+      "theme tokens"
+    ],
+    "domain": "website",
+    "type": "parameter",
+    "tags": [
+      "design",
+      "build",
+      "refactor"
+    ],
+    "summary": "Named values for colour, spacing, type and radius that feed components and themes.",
+    "body": "Design tokens store visual decisions as named variables, such as colour.brand.500 or space.4, so a change propagates everywhere. They enable theming, dark mode and consistent spacing. Keep names semantic, not literal, and version them with the design system.",
+    "why": "Asking for design tokens makes the model reference shared variables instead of hard-coded values.",
+    "useWhen": [
+      "You are theming or supporting dark mode.",
+      "You want one source of truth for colour and spacing."
+    ],
+    "example": {
+      "weak": "Use our brand blue.",
+      "strong": "Use design tokens: colour.brand.500 for primary actions, space.4 for card padding, radius.md for corners."
+    },
+    "sources": [
+      {
+        "title": "CSS custom properties (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/--*"
+      }
+    ],
+    "related": [
+      "design-system",
+      "dark-mode",
+      "typography-scale"
+    ]
+  },
+  {
+    "slug": "bento-grid",
+    "term": "Bento grid",
+    "aliases": [
+      "bento layout",
+      "tile grid"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "generate",
+      "optimize"
+    ],
+    "summary": "A tiled layout of varied-size cards that forms a neat rectangular grid.",
+    "body": "A bento grid arranges cards of different sizes into a compact, gap-free rectangle, often used for feature overviews. It works best with a small number of items and clear labels. Avoid nesting cards inside cards and keep each tile to one idea.",
+    "why": "Naming a bento grid makes the model produce a tidy tiled overview instead of a long undifferentiated list.",
+    "useWhen": [
+      "You are summarising features on a landing page.",
+      "You want a compact, scannable feature overview."
+    ],
+    "example": {
+      "weak": "List our features.",
+      "strong": "Present features in a bento grid: one large tile for the headline feature, four small tiles, all edges aligned to a 4-column grid with 16px gaps."
+    },
+    "sources": [
+      {
+        "title": "CSS grid layout (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout"
+      }
+    ],
+    "related": [
+      "grid-system",
+      "whitespace",
+      "visual-hierarchy"
+    ]
+  },
+  {
+    "slug": "dark-mode",
+    "term": "Dark mode",
+    "aliases": [
+      "dark theme",
+      "night mode"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "build",
+      "optimize"
+    ],
+    "summary": "An alternative colour scheme with a dark background and light text.",
+    "body": "Dark mode reduces glare in low light and can save power on OLED screens. Implement it with CSS custom properties and the prefers-color-scheme media query, and let users override the system choice. Check contrast in both themes and avoid pure black backgrounds.",
+    "why": "Specifying dark mode makes the model theme with tokens and media queries instead of hard-coding a second palette.",
+    "useWhen": [
+      "You are adding a theme toggle or system-aware theming.",
+      "You are reviewing contrast in both colour schemes."
+    ],
+    "example": {
+      "weak": "Support dark mode.",
+      "strong": "Implement dark mode via prefers-color-scheme and a manual toggle, using design tokens; verify 4.5:1 contrast in both themes."
+    },
+    "sources": [
+      {
+        "title": "prefers-color-scheme (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme"
+      }
+    ],
+    "related": [
+      "design-tokens",
+      "contrast-ratio",
+      "accessibility"
+    ]
+  },
+  {
+    "slug": "affordance",
+    "term": "Affordance",
+    "aliases": [
+      "perceived affordance",
+      "signifier"
+    ],
+    "domain": "website",
+    "type": "principle",
+    "tags": [
+      "design",
+      "review",
+      "explain"
+    ],
+    "summary": "A visual cue that tells the user what an element can do.",
+    "body": "An affordance signals interaction through shape, shadow, colour or motion, such as a raised button or a link underline. Good affordances reduce guessing. Do not rely on colour alone, and keep disabled states clearly non-interactive.",
+    "why": "Naming affordance makes the model add cues that an element is interactive instead of flat, ambiguous boxes.",
+    "useWhen": [
+      "Users miss clickable elements.",
+      "You are designing buttons, links or cards."
+    ],
+    "example": {
+      "weak": "Make the cards clickable.",
+      "strong": "Give each card an affordance: hover lift, pointer cursor, visible focus ring and an underlined 'Open' link."
+    },
+    "sources": [
+      {
+        "title": "Affordance (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Affordance"
+      }
+    ],
+    "related": [
+      "focus-state",
+      "accessibility"
+    ]
+  },
+  {
+    "slug": "progressive-disclosure",
+    "term": "Progressive disclosure",
+    "aliases": [
+      "progressive reveal",
+      "staged disclosure"
+    ],
+    "domain": "website",
+    "type": "principle",
+    "tags": [
+      "design",
+      "optimize",
+      "explain"
+    ],
+    "summary": "Showing only what is needed now and revealing more on demand.",
+    "body": "Progressive disclosure hides advanced options behind a toggle, accordion or step, reducing initial cognitive load. The default view should complete the common task; advanced controls stay discoverable but quiet. Do not hide critical information.",
+    "why": "Asking for progressive disclosure makes the model stage complexity instead of dumping every option at once.",
+    "useWhen": [
+      "A form or settings page has many options.",
+      "New users are overwhelmed by advanced controls."
+    ],
+    "example": {
+      "weak": "Show all settings.",
+      "strong": "Use progressive disclosure: show five basic settings by default, hide advanced options behind 'Show advanced' expanded by default only for returning users."
+    },
+    "sources": [
+      {
+        "title": "HTML details element (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details"
+      }
+    ],
+    "related": [
+      "cognitive-load",
+      "onboarding-flow",
+      "information-architecture"
+    ]
+  },
+  {
+    "slug": "onboarding-flow",
+    "term": "Onboarding flow",
+    "aliases": [
+      "signup flow",
+      "first-run experience"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "generate",
+      "optimize"
+    ],
+    "summary": "The sequence that takes a new user from first visit to first value.",
+    "body": "An onboarding flow should reach the 'aha' moment quickly: minimal steps, clear progress, skippable extras, and a sample or empty state that shows what success looks like. Measure drop-off per step and remove anything not needed for first value.",
+    "why": "Naming an onboarding flow makes the model design a short, measurable path to first value instead of a long tour.",
+    "useWhen": [
+      "You are designing signup or first-run experience.",
+      "Users sign up but do not activate."
+    ],
+    "example": {
+      "weak": "Add a tour.",
+      "strong": "Design a three-step onboarding flow: create account, create first project, invite teammate; skip tour; show sample data on the empty dashboard."
+    },
+    "sources": [
+      {
+        "title": "HTML (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/HTML"
+      }
+    ],
+    "related": [
+      "progressive-disclosure"
+    ]
+  },
+  {
+    "slug": "information-architecture",
+    "term": "Information architecture",
+    "aliases": [
+      "IA",
+      "site structure"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "plan",
+      "review"
+    ],
+    "summary": "How content is organised, labelled and navigated so people can find it.",
+    "body": "Information architecture covers navigation, hierarchy, labelling and search. Good IA matches users' mental models and keeps important content within a few clicks. Test with card sorting and tree testing, and keep labels plain.",
+    "why": "Naming information architecture makes the model plan structure and navigation instead of only styling pages.",
+    "useWhen": [
+      "You are structuring a site or app.",
+      "Users cannot find content that exists."
+    ],
+    "example": {
+      "weak": "Organise the site.",
+      "strong": "Define the information architecture: top nav with 5 categories, left sidebar for docs, breadcrumbs, and a search box; max three clicks to any page."
+    },
+    "sources": [
+      {
+        "title": "Information architecture (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Information_architecture"
+      }
+    ],
+    "related": [
+      "semantic-html"
+    ]
+  },
+  {
+    "slug": "usability",
+    "term": "Usability",
+    "aliases": [
+      "ease of use",
+      "UX usability"
+    ],
+    "domain": "website",
+    "type": "word",
+    "tags": [
+      "design",
+      "test",
+      "review"
+    ],
+    "summary": "How easily and efficiently people can achieve their goals with an interface.",
+    "body": "Usability covers learnability, efficiency, memorability, errors and satisfaction. It is measured, not assumed: task success rate, time on task and error rate. Improve it by testing with real users and removing steps, jargon and ambiguity.",
+    "why": "Naming usability makes the model evaluate the interface against task outcomes instead of aesthetics.",
+    "useWhen": [
+      "You are reviewing a design or flow.",
+      "You want evidence-based improvements."
+    ],
+    "example": {
+      "weak": "Make it user-friendly.",
+      "strong": "Assess usability: task success rate above 90%, time on task under 2 minutes, and zero unhandled errors on the checkout flow."
+    },
+    "sources": [
+      {
+        "title": "Accessibility (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Accessibility"
+      }
+    ],
+    "related": [
+      "cognitive-load",
+      "accessibility"
+    ]
+  },
+  {
+    "slug": "cognitive-load",
+    "term": "Cognitive load",
+    "aliases": [
+      "mental effort",
+      "cognitive burden"
+    ],
+    "domain": "website",
+    "type": "principle",
+    "tags": [
+      "design",
+      "review",
+      "optimize"
+    ],
+    "summary": "The mental effort a user spends to understand and use an interface.",
+    "body": "High cognitive load comes from too many choices, unfamiliar terms, dense text and inconsistent patterns. Reduce it by chunking, plain language, progressive disclosure and familiar conventions. Measure with task success and hesitation, not opinion.",
+    "why": "Naming cognitive load makes the model simplify and chunk instead of adding more information.",
+    "useWhen": [
+      "A page or form feels overwhelming.",
+      "You are writing instructions or onboarding."
+    ],
+    "example": {
+      "weak": "Simplify the page.",
+      "strong": "Reduce cognitive load: split the form into three steps, use plain labels, and show one primary action per screen."
+    },
+    "sources": [
+      {
+        "title": "HTML (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/HTML"
+      }
+    ],
+    "related": [
+      "progressive-disclosure",
+      "usability",
+      "whitespace"
+    ]
+  },
+  {
+    "slug": "accessibility",
+    "term": "Accessibility",
+    "aliases": [
+      "a11y",
+      "inclusive design"
+    ],
+    "domain": "website",
+    "type": "word",
+    "tags": [
+      "design",
+      "build",
+      "review",
+      "secure"
+    ],
+    "summary": "Designing and building so people with disabilities can use the product.",
+    "body": "Accessibility (a11y) covers perception, operation, understanding and robustness. It is not a final polish: build it in from the start with semantic HTML, keyboard support, sufficient contrast and screen-reader testing. It also improves usability for everyone.",
+    "why": "Naming accessibility makes the model include semantic structure and keyboard support instead of div soup.",
+    "useWhen": [
+      "You are building or reviewing any UI.",
+      "You need to meet a compliance standard."
+    ],
+    "example": {
+      "weak": "Make it accessible.",
+      "strong": "Make the dialog accessible for accessibility: focus trap, ESC to close, labelled controls, 4.5:1 contrast, and screen-reader announcement on open."
+    },
+    "sources": [
+      {
+        "title": "Accessibility (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Accessibility"
+      }
+    ],
+    "related": [
+      "wcag",
+      "aria",
+      "semantic-html"
+    ]
+  },
+  {
+    "slug": "wcag",
+    "term": "WCAG",
+    "aliases": [
+      "Web Content Accessibility Guidelines",
+      "WCAG 2.2"
+    ],
+    "domain": "website",
+    "type": "principle",
+    "tags": [
+      "design",
+      "build",
+      "review",
+      "secure"
+    ],
+    "summary": "The W3C standard for making web content accessible, with testable success criteria.",
+    "body": "WCAG defines success criteria at levels A, AA and AAA across perceivable, operable, understandable and robust principles. Most legal and procurement targets aim for AA. Cite the specific criterion, such as 1.4.3 Contrast (Minimum), rather than 'WCAG compliant' alone.",
+    "why": "Naming WCAG makes the model target specific, testable criteria instead of vague accessibility claims.",
+    "useWhen": [
+      "You need to meet an accessibility target or law.",
+      "You are writing acceptance criteria for UI."
+    ],
+    "example": {
+      "weak": "Be WCAG compliant.",
+      "strong": "Meet WCAG 2.2 AA: 4.5:1 text contrast, 24px touch targets, keyboard operability, and visible focus indicators."
+    },
+    "sources": [
+      {
+        "title": "WCAG 2.2 (W3C)",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      }
+    ],
+    "related": [
+      "accessibility",
+      "contrast-ratio",
+      "touch-target"
+    ]
+  },
+  {
+    "slug": "aria",
+    "term": "ARIA",
+    "aliases": [
+      "WAI-ARIA",
+      "ARIA roles",
+      "ARIA attributes"
+    ],
+    "domain": "website",
+    "type": "principle",
+    "tags": [
+      "build",
+      "review",
+      "secure"
+    ],
+    "summary": "Attributes that convey roles, states and properties to assistive technologies.",
+    "body": "ARIA adds semantics where HTML alone is insufficient, such as custom widgets. The first rule of ARIA is not to use it when native HTML works. Overuse or incorrect use can harm accessibility. Prefer semantic elements, then add ARIA for the gaps.",
+    "why": "Naming ARIA makes the model reach for native semantics first and add ARIA only where needed.",
+    "useWhen": [
+      "You are building a custom widget.",
+      "You need to expose state to screen readers."
+    ],
+    "example": {
+      "weak": "Add ARIA.",
+      "strong": "Use a native button; if a custom div is unavoidable, add role='button', tabindex='0' and aria-pressed for the toggle state."
+    },
+    "sources": [
+      {
+        "title": "ARIA (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/ARIA"
+      }
+    ],
+    "related": [
+      "semantic-html",
+      "accessibility",
+      "screen-reader"
+    ]
+  },
+  {
+    "slug": "semantic-html",
+    "term": "Semantic HTML",
+    "aliases": [
+      "semantic markup",
+      "semantic elements"
+    ],
+    "domain": "website",
+    "type": "principle",
+    "tags": [
+      "build",
+      "review",
+      "secure",
+      "explain"
+    ],
+    "summary": "Using HTML elements for their meaning, not just their default appearance.",
+    "body": "Semantic HTML uses elements such as nav, main, article and button for their roles, giving search engines and assistive technologies structure for free. It improves SEO, accessibility and maintainability. Style with CSS rather than misusing elements.",
+    "why": "Asking for semantic HTML stops the model from building everything out of divs and spans.",
+    "useWhen": [
+      "You are writing or reviewing markup.",
+      "A page lacks structure for screen readers or search."
+    ],
+    "example": {
+      "weak": "Build the page.",
+      "strong": "Build with semantic HTML: header, nav, main, article, aside and footer; use button for actions and a for links."
+    },
+    "sources": [
+      {
+        "title": "Semantics (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics"
+      }
+    ],
+    "related": [
+      "aria",
+      "accessibility",
+      "alt-text"
+    ]
+  },
+  {
+    "slug": "alt-text",
+    "term": "Alt text",
+    "aliases": [
+      "alternative text",
+      "image alt",
+      "alt attribute"
+    ],
+    "domain": "website",
+    "type": "parameter",
+    "tags": [
+      "design",
+      "build",
+      "review",
+      "secure"
+    ],
+    "summary": "Text that describes an image for screen readers and when the image fails to load.",
+    "body": "Alt text should convey the purpose of the image in context, not a literal description. Decorative images get empty alt. Avoid 'image of' or keyword stuffing. Good alt text is concise and useful to someone who cannot see the image.",
+    "why": "Specifying alt text makes the model write purposeful descriptions instead of filenames or keyword lists.",
+    "useWhen": [
+      "You are adding images to a page.",
+      "You are auditing accessibility of media."
+    ],
+    "example": {
+      "weak": "Add alt text to the hero image.",
+      "strong": "Alt text for the hero image: 'Dashboard showing monthly revenue chart for a small business'."
+    },
+    "sources": [
+      {
+        "title": "img element (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img"
+      }
+    ],
+    "related": [
+      "accessibility",
+      "semantic-html",
+      "screen-reader"
+    ]
+  },
+  {
+    "slug": "focus-state",
+    "term": "Focus state",
+    "aliases": [
+      "focus indicator",
+      "focus ring"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "build",
+      "review"
+    ],
+    "summary": "The visible indicator showing which element currently has keyboard focus.",
+    "body": "A focus state must be clearly visible and not removed with outline: none. Style it to meet contrast requirements and make it consistent across components. It is essential for keyboard and screen-reader users and aids mouse users too.",
+    "why": "Naming a focus state prevents the model from removing outlines and leaving keyboard users lost.",
+    "useWhen": [
+      "You are styling interactive elements.",
+      "Keyboard users cannot see where they are."
+    ],
+    "example": {
+      "weak": "Style the buttons.",
+      "strong": "Style focus state: 2px solid outline with 2px offset, 3:1 contrast against adjacent colours, never removed."
+    },
+    "sources": [
+      {
+        "title": "CSS :focus (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:focus"
+      }
+    ],
+    "related": [
+      "keyboard-navigation",
+      "contrast-ratio",
+      "accessibility"
+    ]
+  },
+  {
+    "slug": "keyboard-navigation",
+    "term": "Keyboard navigation",
+    "aliases": [
+      "keyboard operability",
+      "tab order"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "build",
+      "review",
+      "secure"
+    ],
+    "summary": "Operating an interface using only the keyboard, with a logical tab order.",
+    "body": "Keyboard navigation requires all interactive elements to be reachable and operable via Tab, Enter, Space and arrows, in a logical order. Avoid positive tabindex values and keyboard traps. Test by unplugging the mouse.",
+    "why": "Specifying keyboard navigation makes the model implement operability and tab order instead of mouse-only behaviour.",
+    "useWhen": [
+      "You are building interactive components.",
+      "You are auditing accessibility of a flow."
+    ],
+    "example": {
+      "weak": "Make it work with keyboard.",
+      "strong": "Implement keyboard navigation: Tab through fields in visual order, Enter submits, Escape closes the modal, and no keyboard traps."
+    },
+    "sources": [
+      {
+        "title": "Keyboard-navigable widgets (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/Keyboard-navigable_JavaScript_widgets"
+      }
+    ],
+    "related": [
+      "focus-state",
+      "accessibility",
+      "aria"
+    ]
+  },
+  {
+    "slug": "screen-reader",
+    "term": "Screen reader",
+    "aliases": [
+      "assistive technology",
+      "AT",
+      "NVDA",
+      "VoiceOver"
+    ],
+    "domain": "website",
+    "type": "role",
+    "tags": [
+      "design",
+      "build",
+      "review",
+      "test"
+    ],
+    "summary": "Software that reads on-screen content aloud or via braille for blind and low-vision users.",
+    "body": "A screen reader relies on semantics, labels and structure rather than visual layout. Test with at least one screen reader and listen to the output: headings, landmarks and form labels should make sense in order. Do not duplicate visual text in aria-label unless needed.",
+    "why": "Naming screen reader makes the model consider announced order and labels, not just visual appearance.",
+    "useWhen": [
+      "You are writing or reviewing markup.",
+      "You need to verify accessibility of a flow."
+    ],
+    "example": {
+      "weak": "Make it accessible to screen readers.",
+      "strong": "Test the checkout with a screen reader: headings announce steps, form fields have labels, and the total is announced on update."
+    },
+    "sources": [
+      {
+        "title": "Screen reader (MDN glossary)",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Screen_reader"
+      }
+    ],
+    "related": [
+      "semantic-html",
+      "aria",
+      "accessibility"
+    ]
+  },
+  {
+    "slug": "contrast-ratio",
+    "term": "Contrast ratio",
+    "aliases": [
+      "colour contrast",
+      "luminance contrast"
+    ],
+    "domain": "website",
+    "type": "parameter",
+    "tags": [
+      "design",
+      "review",
+      "optimize"
+    ],
+    "summary": "The luminance difference between foreground and background, expressed as a ratio.",
+    "body": "WCAG requires at least 4.5:1 for normal text and 3:1 for large text at AA. Contrast ratio is computed from relative luminance, so colour alone is not enough; test both themes. Logos and inactive controls are exempt.",
+    "why": "Specifying a contrast ratio makes the model check measurable thresholds instead of eyeballing colour.",
+    "useWhen": [
+      "You are choosing text and background colours.",
+      "You are reviewing dark mode or brand colours."
+    ],
+    "example": {
+      "weak": "Make sure the text is readable.",
+      "strong": "Ensure body text has at least 4.5:1 contrast ratio against the background in both light and dark themes."
+    },
+    "sources": [
+      {
+        "title": "Understanding SC 1.4.3 Contrast (Minimum) (W3C)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+      }
+    ],
+    "related": [
+      "accessibility",
+      "wcag",
+      "dark-mode"
+    ]
+  },
+  {
+    "slug": "touch-target",
+    "term": "Touch target",
+    "aliases": [
+      "tap target",
+      "hit area"
+    ],
+    "domain": "website",
+    "type": "parameter",
+    "tags": [
+      "design",
+      "build",
+      "review"
+    ],
+    "summary": "The area a user can tap or click to activate a control.",
+    "body": "WCAG 2.5.8 requires targets of at least 24 by 24 CSS pixels, or sufficient spacing between smaller ones. Larger targets, around 44 by 44 pixels, suit touch better. Size the target, not just the visible icon, and avoid placing targets too close.",
+    "why": "Naming touch target makes the model size the interactive area, not just the icon.",
+    "useWhen": [
+      "You are designing for touch or mobile.",
+      "Small icons are hard to tap."
+    ],
+    "example": {
+      "weak": "Make the icon bigger.",
+      "strong": "Set the touch target to 44 by 44px with 8px spacing between targets, even if the icon is 20px."
+    },
+    "sources": [
+      {
+        "title": "Understanding SC 2.5.8 Target Size (Minimum) (W3C)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+      }
+    ],
+    "related": [
+      "wcag",
+      "accessibility",
+      "mobile-first"
+    ]
+  },
+  {
+    "slug": "search-intent",
+    "term": "Search intent",
+    "aliases": [
+      "user intent",
+      "query intent"
+    ],
+    "domain": "website",
+    "type": "principle",
+    "tags": [
+      "design",
+      "generate",
+      "optimize",
+      "explain"
+    ],
+    "summary": "The goal a searcher has when typing a query.",
+    "body": "Search intent is usually informational, navigational, commercial or transactional. Match the page type and content to the intent behind the target query, and do not optimise a page for a query whose intent it cannot satisfy. Check the current top results to infer intent.",
+    "why": "Specifying search intent makes the model align content and format with what the searcher wants.",
+    "useWhen": [
+      "You are planning SEO content.",
+      "A page ranks but does not convert."
+    ],
+    "example": {
+      "weak": "Write a page for 'best CRM'.",
+      "strong": "Target search intent 'commercial investigation': a comparison page with a table, pros and cons, and a clear recommendation."
+    },
+    "sources": [
+      {
+        "title": "Creating helpful, reliable, people-first content (Google)",
+        "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      }
+    ],
+    "related": [
+      "meta-title"
+    ]
+  },
+  {
+    "slug": "meta-title",
+    "term": "Meta title",
+    "aliases": [
+      "title tag",
+      "page title"
+    ],
+    "domain": "website",
+    "type": "parameter",
+    "tags": [
+      "design",
+      "build",
+      "optimize"
+    ],
+    "summary": "The title element of a page, shown as the clickable headline in search results.",
+    "body": "A meta title should be descriptive, concise and unique per page, and lead with the primary topic. Google may rewrite it, so make the main title clear and prominent on the page. Avoid keyword stuffing and boilerplate across pages.",
+    "why": "Naming the meta title makes the model write a specific, concise title instead of a generic one.",
+    "useWhen": [
+      "You are publishing or optimising a page.",
+      "Search results show vague or truncated titles."
+    ],
+    "example": {
+      "weak": "Add a title.",
+      "strong": "Set the meta title to 'Invoicing software for freelancers | Acme' and make the visible H1 match the main topic."
+    },
+    "sources": [
+      {
+        "title": "Influencing title links in Google Search",
+        "url": "https://developers.google.com/search/docs/appearance/title-link"
+      }
+    ],
+    "related": [
+      "meta-description",
+      "canonical-url",
+      "search-intent"
+    ]
+  },
+  {
+    "slug": "meta-description",
+    "term": "Meta description",
+    "aliases": [
+      "description tag",
+      "meta desc"
+    ],
+    "domain": "website",
+    "type": "parameter",
+    "tags": [
+      "design",
+      "build",
+      "optimize"
+    ],
+    "summary": "A short summary of a page shown under the title in search results.",
+    "body": "A meta description is a snippet hint, not a ranking factor. Write 120 to 160 characters that match the page and the query, include the key benefit, and make it unique. Google may replace it with on-page text, so keep the main content clear too.",
+    "why": "Specifying a meta description makes the model write a targeted snippet instead of leaving it blank.",
+    "useWhen": [
+      "You are publishing or optimising a page.",
+      "Search snippets are unhelpful or missing."
+    ],
+    "example": {
+      "weak": "Add a description.",
+      "strong": "Write a 150-character meta description summarising the page and the primary benefit, unique to this URL."
+    },
+    "sources": [
+      {
+        "title": "Influencing title links in Google Search",
+        "url": "https://developers.google.com/search/docs/appearance/title-link"
+      }
+    ],
+    "related": [
+      "meta-title",
+      "canonical-url",
+      "search-intent"
+    ]
+  },
+  {
+    "slug": "canonical-url",
+    "term": "Canonical URL",
+    "aliases": [
+      "rel canonical",
+      "canonical link"
+    ],
+    "domain": "website",
+    "type": "parameter",
+    "tags": [
+      "build",
+      "optimize",
+      "secure"
+    ],
+    "summary": "The preferred URL for a page when duplicate or similar URLs exist.",
+    "body": "A canonical URL tells search engines which version to index and to consolidate signals onto. Set it via a link element, HTTP header or sitemap, use absolute URLs, and keep it consistent. Add a self-referential canonical to the canonical page itself.",
+    "why": "Naming a canonical URL makes the model handle duplicates explicitly instead of leaving indexing to chance.",
+    "useWhen": [
+      "A page has multiple URLs or tracking parameters.",
+      "You are consolidating duplicate content."
+    ],
+    "example": {
+      "weak": "Fix duplicate pages.",
+      "strong": "Add a self-referential canonical URL with an absolute href to the preferred URL in the head of every variant."
+    },
+    "sources": [
+      {
+        "title": "Specify a canonical URL (Google)",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+      }
+    ],
+    "related": [
+      "meta-title"
+    ]
+  },
+  {
+    "slug": "structured-data",
+    "term": "Structured data",
+    "aliases": [
+      "schema markup",
+      "rich results markup",
+      "JSON-LD"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "build",
+      "optimize",
+      "generate"
+    ],
+    "summary": "Standardised markup that labels page content for search engines.",
+    "body": "Structured data uses schema.org vocabulary, usually in JSON-LD, to describe entities such as products, articles or events. It can enable rich results but must match visible content and follow guidelines. Validate with the Rich Results Test before shipping.",
+    "why": "Asking for structured data makes the model emit machine-readable entity markup instead of plain text.",
+    "useWhen": [
+      "You want rich results in search.",
+      "You are marking up products, articles or events."
+    ],
+    "example": {
+      "weak": "Add schema.",
+      "strong": "Add JSON-LD structured data for Article with headline, author, datePublished and image; validate with the Rich Results Test."
+    },
+    "sources": [
+      {
+        "title": "Intro to structured data (Google)",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
+      },
+      {
+        "title": "Schema.org",
+        "url": "https://schema.org/"
+      }
+    ],
+    "related": [
+      "open-graph",
+      "meta-title",
+      "search-intent"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "term": "Open Graph",
+    "aliases": [
+      "OG tags",
+      "og:title",
+      "social preview tags"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "build",
+      "optimize",
+      "generate"
+    ],
+    "summary": "Meta tags that control how a page previews when shared on social platforms.",
+    "body": "Open Graph tags define title, type, image and URL for a page so social platforms render a rich preview. The four required properties are og:title, og:type, og:image and og:url. Add og:description and og:image:alt for better previews, and keep images at recommended sizes.",
+    "why": "Naming Open Graph makes the model add the tags that produce a correct social preview instead of a bare link.",
+    "useWhen": [
+      "You are preparing a page for sharing.",
+      "Social previews look wrong or empty."
+    ],
+    "example": {
+      "weak": "Make it shareable.",
+      "strong": "Add Open Graph tags: og:title, og:type 'website', og:url, og:image 1200x630, and og:image:alt."
+    },
+    "sources": [
+      {
+        "title": "The Open Graph protocol",
+        "url": "https://ogp.me/"
+      }
+    ],
+    "related": [
+      "structured-data",
+      "meta-title",
+      "meta-description"
+    ]
+  },
+  {
+    "slug": "core-web-vitals",
+    "term": "Core Web Vitals",
+    "aliases": [
+      "CWV",
+      "web vitals"
+    ],
+    "domain": "website",
+    "type": "phrase",
+    "tags": [
+      "optimize",
+      "test",
+      "review"
+    ],
+    "summary": "Google's three metrics for loading, interactivity and visual stability.",
+    "body": "Core Web Vitals are LCP, INP and CLS. Good thresholds are LCP under 2.5s, INP under 200ms and CLS under 0.1, measured at the 75th percentile. They apply to all pages and feed into Google's page experience signals. Optimise the largest contentful element, responsiveness and layout stability together.",
+    "why": "Naming Core Web Vitals makes the model target measurable thresholds instead of vague 'fast'.",
+    "useWhen": [
+      "You are setting performance budgets.",
+      "You are auditing page experience for SEO."
+    ],
+    "example": {
+      "weak": "Make the site fast.",
+      "strong": "Hit Core Web Vitals: LCP under 2.5s, INP under 200ms, CLS under 0.1 at the 75th percentile on mobile."
+    },
+    "sources": [
+      {
+        "title": "Web Vitals (web.dev)",
+        "url": "https://web.dev/articles/vitals"
+      }
+    ],
+    "related": [
+      "lcp",
+      "cls",
+      "inp"
+    ]
+  },
+  {
+    "slug": "lcp",
+    "term": "LCP",
+    "aliases": [
+      "Largest Contentful Paint"
+    ],
+    "domain": "website",
+    "type": "parameter",
+    "tags": [
+      "optimize",
+      "test",
+      "review"
+    ],
+    "summary": "The time until the largest visible content element has rendered.",
+    "body": "LCP measures loading performance of the main content, such as a hero image or heading. Good is 2.5s or less. Improve it with fast server response, optimised images, preloading the LCP resource and removing render-blocking assets.",
+    "why": "Naming LCP makes the model optimise the largest element's load time, not just total bytes.",
+    "useWhen": [
+      "The main content appears slowly.",
+      "You are setting a loading performance budget."
+    ],
+    "example": {
+      "weak": "Speed up the page.",
+      "strong": "Optimise LCP: preload the hero image, serve WebP, and remove render-blocking CSS so LCP is under 2.5s."
+    },
+    "sources": [
+      {
+        "title": "Largest Contentful Paint (web.dev)",
+        "url": "https://web.dev/articles/lcp"
+      }
+    ],
+    "related": [
+      "core-web-vitals",
+      "cls"
+    ]
+  },
+  {
+    "slug": "cls",
+    "term": "CLS",
+    "aliases": [
+      "Cumulative Layout Shift"
+    ],
+    "domain": "website",
+    "type": "parameter",
+    "tags": [
+      "optimize",
+      "test",
+      "review"
+    ],
+    "summary": "A score of how much the page layout shifts during loading.",
+    "body": "CLS measures visual stability; good is 0.1 or less. Common causes are images without dimensions, late-injected content and web fonts. Reserve space with width and height, use skeleton screens and avoid inserting content above existing content.",
+    "why": "Naming CLS makes the model reserve space and avoid late layout shifts.",
+    "useWhen": [
+      "Content jumps as the page loads.",
+      "You are improving visual stability."
+    ],
+    "example": {
+      "weak": "Stop the page jumping.",
+      "strong": "Fix CLS: set width and height on images, reserve space for ads, and use font-display swap; target CLS under 0.1."
+    },
+    "sources": [
+      {
+        "title": "Cumulative Layout Shift (web.dev)",
+        "url": "https://web.dev/articles/cls"
+      }
+    ],
+    "related": [
+      "core-web-vitals",
+      "lcp"
+    ]
+  },
+  {
+    "slug": "inp",
+    "term": "INP",
+    "aliases": [
+      "Interaction to Next Paint"
+    ],
+    "domain": "website",
+    "type": "parameter",
+    "tags": [
+      "optimize",
+      "test",
+      "review"
+    ],
+    "summary": "How quickly the page responds to user interactions.",
+    "body": "INP measures responsiveness across the whole visit, not just the first input; good is 200ms or less. Improve it by reducing main-thread work, breaking up long tasks, and optimising event handlers. It replaced First Input Delay as a Core Web Vital.",
+    "why": "Naming INP makes the model care about responsiveness throughout the session, not just first load.",
+    "useWhen": [
+      "Buttons or inputs feel sluggish.",
+      "You are optimising runtime performance."
+    ],
+    "example": {
+      "weak": "Make interactions faster.",
+      "strong": "Improve INP: break long tasks, defer non-critical JS, and keep event handlers under 50ms; target INP under 200ms."
+    },
+    "sources": [
+      {
+        "title": "Interaction to Next Paint (web.dev)",
+        "url": "https://web.dev/articles/inp"
+      }
+    ],
+    "related": [
+      "core-web-vitals"
+    ]
+  }
+]

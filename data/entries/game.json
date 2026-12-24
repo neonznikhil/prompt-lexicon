@@ -1,0 +1,1562 @@
+[
+  {
+    "slug": "core-loop",
+    "term": "Core loop",
+    "aliases": [
+      "core gameplay loop"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "plan",
+      "reason"
+    ],
+    "summary": "The short, repeatable cycle of actions a player performs most often: act, get feedback, earn reward, decide again.",
+    "body": "The core loop is the smallest repeating unit of play (e.g. explore, fight, loot, upgrade). It defines what the player does second-to-second and minute-to-minute. When prompting, naming the core loop forces the model to design mechanics that reinforce it rather than bolt on unrelated systems.",
+    "why": "A named loop gives a single axis to evaluate every feature against: does it feed the loop or distract from it? Without it, designs sprawl into disconnected systems.",
+    "useWhen": [
+      "Designing a new game or mode and need to state what the player actually does.",
+      "Reviewing a feature list for scope creep.",
+      "Writing a GDD section on moment-to-moment play."
+    ],
+    "example": {
+      "weak": "Make a fun roguelike.",
+      "strong": "Design a 90-second core loop: enter a room, fight enemies, collect shards, spend shards on a perk, repeat; every system must feed this loop."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout) - MDA and loops",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "game-loop",
+      "progression-system",
+      "reward-schedule",
+      "pacing"
+    ]
+  },
+  {
+    "slug": "game-loop",
+    "term": "Game loop",
+    "aliases": [
+      "main loop"
+    ],
+    "domain": "game",
+    "type": "technique",
+    "tags": [
+      "build",
+      "optimize"
+    ],
+    "summary": "The program's repeating cycle each frame: read input, update simulation, render output.",
+    "body": "A game loop never blocks on input; it continuously processes input, advances AI and physics, then renders. The Update Method pattern gives each entity one update() call per frame. Asking for a fixed-timestep loop prevents the spiral of death when frames drop.",
+    "why": "Naming the loop and its order (input -> update -> render) makes timing, determinism and frame-rate independence explicit, which an agent otherwise guesses at.",
+    "useWhen": [
+      "Implementing the engine or runtime of a game.",
+      "Debugging frame hitches or non-deterministic simulation.",
+      "Specifying update order between AI, physics and rendering."
+    ],
+    "example": {
+      "weak": "Make the game run smoothly.",
+      "strong": "Implement a fixed 60 Hz game loop: process input, update with a fixed delta, render with interpolation; cap catch-up to avoid the spiral of death."
+    },
+    "sources": [
+      {
+        "title": "Game Loop - Game Programming Patterns",
+        "url": "https://gameprogrammingpatterns.com/game-loop.html"
+      },
+      {
+        "title": "Update Method - Game Programming Patterns",
+        "url": "https://gameprogrammingpatterns.com/update-method.html"
+      }
+    ],
+    "related": [
+      "core-loop",
+      "frame-data",
+      "ecs"
+    ]
+  },
+  {
+    "slug": "game-feel",
+    "term": "Game feel",
+    "aliases": [
+      "gamefeel",
+      "virtual sensation"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "review",
+      "optimize"
+    ],
+    "summary": "The tactile, moment-to-moment sensation of controlling a virtual object, created by input, response and polish.",
+    "body": "Steve Swink defines game feel as real-time control of virtual objects in a simulated space, with interactions emphasized by polish. Good feel comes from predictable input interpretation, immediate feedback, appropriate weight and a low skill floor with a high skill ceiling. It is the hidden language that makes controls feel right.",
+    "why": "Naming game feel makes an agent tune input latency, response and weight instead of only adding content.",
+    "useWhen": [
+      "Reviewing why controls feel floaty or unresponsive.",
+      "Specifying a movement or combat prototype.",
+      "Writing acceptance criteria for a playable build."
+    ],
+    "example": {
+      "weak": "Make jumping feel better.",
+      "strong": "Improve game feel of the jump: cut input latency under 80ms, add coyote time and jump buffering, and tune gravity so the apex hangs briefly."
+    },
+    "sources": [
+      {
+        "title": "Game Feel: The Secret Ingredient - Game Developer",
+        "url": "https://www.gamedeveloper.com/design/game-feel-the-secret-ingredient"
+      },
+      {
+        "title": "Game Feel - Steve Swink (Taylor & Francis)",
+        "url": "https://www.taylorfrancis.com/books/mono/10.1201/9781482267334/game-feel-steve-swink"
+      }
+    ],
+    "related": [
+      "game-juice",
+      "coyote-time",
+      "input-buffering",
+      "hit-stop",
+      "screen-shake"
+    ]
+  },
+  {
+    "slug": "game-juice",
+    "term": "Game juice",
+    "aliases": [
+      "juice",
+      "juiciness"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "optimize",
+      "generate"
+    ],
+    "summary": "Excessive, immediate feedback layered on an action - particles, sound, shake, squash - that amplifies feel without changing rules.",
+    "body": "Juice is moment-to-moment feedback abundant relative to input: screen shake, hit stop, particles, squash and stretch, floating numbers. It changes nothing about mechanics but a great deal about perceived impact. Overuse produces noise, so scale juice to action weight and keep it readable.",
+    "why": "Asking for juice names concrete feedback layers an agent can add; 'make it satisfying' alone does not.",
+    "useWhen": [
+      "Polishing a combat, pickup or UI interaction.",
+      "Specifying feedback for an action that currently feels weightless.",
+      "Auditing a build for missing or excessive feedback."
+    ],
+    "example": {
+      "weak": "Make hits satisfying.",
+      "strong": "Add game juice to the sword hit: 4-frame hit stop, small screen shake, spark particles, hit-flash on the target, and a pitched impact sound."
+    },
+    "sources": [
+      {
+        "title": "Good Game Feel: An Empirically Grounded Framework for Juicy Design - DiGRA",
+        "url": "https://dl.digra.org/index.php/dl/article/download/936/936"
+      }
+    ],
+    "related": [
+      "game-feel",
+      "hit-stop",
+      "screen-shake"
+    ]
+  },
+  {
+    "slug": "feedback-loop",
+    "term": "Feedback loop",
+    "aliases": [
+      "positive feedback loop",
+      "negative feedback loop"
+    ],
+    "domain": "game",
+    "type": "principle",
+    "tags": [
+      "design",
+      "reason",
+      "optimize"
+    ],
+    "summary": "A cycle where an action's outcome changes the conditions for the next action, amplifying or dampening progress.",
+    "body": "Positive feedback loops reward success with more power (snowballing); negative feedback loops help trailing players catch up. Designing loops intentionally controls pacing and fairness. Prompting for 'negative feedback' explicitly asks the model to add catch-up mechanics rather than let winners run away.",
+    "why": "Naming loop direction makes an agent add rubber-banding or compounding deliberately instead of by accident.",
+    "useWhen": [
+      "Balancing multiplayer or competitive modes.",
+      "Diagnosing runaway leaders or stalled progress.",
+      "Designing economy or progression systems."
+    ],
+    "example": {
+      "weak": "Keep the match close.",
+      "strong": "Add a negative feedback loop: players behind by 20% gain a 10% resource bonus until they close the gap, preventing runaway leads."
+    },
+    "sources": [
+      {
+        "title": "MDA: A Formal Approach to Game Design and Game Research",
+        "url": "https://cdn.aaai.org/Workshops/2004/WS-04-04/WS04-04-001.pdf"
+      }
+    ],
+    "related": [
+      "game-balance",
+      "economy-design",
+      "difficulty-curve"
+    ]
+  },
+  {
+    "slug": "player-agency",
+    "term": "Player agency",
+    "aliases": [
+      "agency"
+    ],
+    "domain": "game",
+    "type": "principle",
+    "tags": [
+      "design",
+      "review"
+    ],
+    "summary": "The degree to which a player's choices meaningfully affect outcomes in the game.",
+    "body": "Agency is not freedom of action but consequence: choices must matter. High agency comes from clear options, readable outcomes and reversible mistakes where appropriate. Prompting for agency pushes designs away from cutscenes and toward systems the player can manipulate.",
+    "why": "Naming agency makes an agent preserve player control and avoid scripting solutions that remove choice.",
+    "useWhen": [
+      "Reviewing a narrative or tutorial that takes control away.",
+      "Designing quest or encounter solutions.",
+      "Evaluating whether a mechanic offers real decisions."
+    ],
+    "example": {
+      "weak": "Make the story interactive.",
+      "strong": "Preserve player agency: every story beat offers at least two meaningful choices with different mechanical outcomes, not just dialogue flavor."
+    },
+    "sources": [
+      {
+        "title": "MDA: A Formal Approach to Game Design and Game Research",
+        "url": "https://cdn.aaai.org/Workshops/2004/WS-04-04/WS04-04-001.pdf"
+      }
+    ],
+    "related": [
+      "branching-narrative",
+      "emergent-gameplay",
+      "quest-design"
+    ]
+  },
+  {
+    "slug": "game-balance",
+    "term": "Game balance",
+    "aliases": [
+      "balancing"
+    ],
+    "domain": "game",
+    "type": "principle",
+    "tags": [
+      "design",
+      "test",
+      "optimize"
+    ],
+    "summary": "Tuning mechanics, numbers and options so no single choice dominates and the intended experience holds.",
+    "body": "Balance covers fairness, variety of viable strategies and intended difficulty. It is measured by playtesting, not by spreadsheets alone. Prompting for balance asks the model to list counters, dominant strategies and edge cases rather than declare numbers.",
+    "why": "Naming balance makes an agent surface dominant strategies and counters instead of shipping one optimal path.",
+    "useWhen": [
+      "Tuning weapons, classes or builds.",
+      "Reviewing a design for a dominant strategy.",
+      "Writing test plans for competitive modes."
+    ],
+    "example": {
+      "weak": "Balance the weapons.",
+      "strong": "Balance the three weapons for game balance: each has a clear counter and no single option wins in all ranges; list the dominant strategy you are preventing."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "difficulty-curve",
+      "feedback-loop",
+      "playtesting",
+      "economy-design"
+    ]
+  },
+  {
+    "slug": "difficulty-curve",
+    "term": "Difficulty curve",
+    "aliases": [
+      "difficulty ramp"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "test",
+      "optimize"
+    ],
+    "summary": "How challenge changes over time, typically rising with occasional relief to avoid fatigue.",
+    "body": "A difficulty curve is not a straight line; it uses spikes, plateaus and valleys to teach, test and reward. It should track player skill growth and introduce one new demand at a time. Prompting for a curve makes the model plan teaching and testing phases.",
+    "why": "Naming the curve forces an agent to sequence introductions and tests instead of front-loading complexity.",
+    "useWhen": [
+      "Planning level or encounter order.",
+      "Reviewing a tutorial that overwhelms early.",
+      "Defining acceptance criteria for a demo."
+    ],
+    "example": {
+      "weak": "Make the game get harder.",
+      "strong": "Shape a difficulty curve: teach jump in level 1, test it in level 2, add enemies in level 3 with a recovery valley before the boss."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "onboarding",
+      "encounter-design",
+      "game-balance",
+      "pacing"
+    ]
+  },
+  {
+    "slug": "progression-system",
+    "term": "Progression system",
+    "aliases": [
+      "progression"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "plan"
+    ],
+    "summary": "How a player grows in power, options or mastery over time: levels, skills, gear, unlocks.",
+    "body": "Progression systems pace reward and create goals. They can be vertical (stats) or horizontal (new abilities). Tying progression to the core loop keeps motivation high. Prompting for a system asks the model to define sources, sinks and gates.",
+    "why": "Naming progression makes an agent define what grows, how fast and what it unlocks instead of vague 'leveling'.",
+    "useWhen": [
+      "Designing RPG, roguelite or live-service growth.",
+      "Reviewing whether unlocks feed the core loop.",
+      "Specifying reward economy."
+    ],
+    "example": {
+      "weak": "Add leveling.",
+      "strong": "Design a horizontal progression system: 12 unlockable abilities gated by shard count, each adding a new verb rather than raw stats."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "reward-schedule",
+      "core-loop",
+      "economy-design"
+    ]
+  },
+  {
+    "slug": "reward-schedule",
+    "term": "Reward schedule",
+    "aliases": [
+      "reinforcement schedule"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "optimize"
+    ],
+    "summary": "The timing and predictability of rewards: fixed, variable, interval or ratio.",
+    "body": "Reward schedules shape engagement: variable ratio schedules sustain play, fixed schedules create predictable milestones. Choice of schedule affects retention and perceived fairness. Prompting for a schedule makes the model state cadence and variance explicitly.",
+    "why": "Naming a schedule makes an agent justify cadence and variance instead of dumping rewards.",
+    "useWhen": [
+      "Designing loot, XP or achievement cadence.",
+      "Tuning retention in a live game.",
+      "Reviewing reward frequency for fatigue."
+    ],
+    "example": {
+      "weak": "Give rewards often.",
+      "strong": "Use a variable-ratio reward schedule for loot drops averaging 1 in 8 kills, with a pity timer guaranteeing a drop within 16 kills."
+    },
+    "sources": [
+      {
+        "title": "MDA: A Formal Approach to Game Design and Game Research",
+        "url": "https://cdn.aaai.org/Workshops/2004/WS-04-04/WS04-04-001.pdf"
+      }
+    ],
+    "related": [
+      "progression-system"
+    ]
+  },
+  {
+    "slug": "risk-reward",
+    "term": "Risk-reward",
+    "aliases": [
+      "risk vs reward"
+    ],
+    "domain": "game",
+    "type": "principle",
+    "tags": [
+      "design",
+      "reason"
+    ],
+    "summary": "Pairing a potential gain with a meaningful cost or danger so the player must decide.",
+    "body": "Risk-reward is the engine of interesting decisions: higher reward must carry higher risk, and both must be legible before commitment. It underlies gambling, extraction and push-your-luck mechanics. Prompting for risk-reward makes the model define both sides of the trade.",
+    "why": "Naming risk-reward forces an agent to specify cost and payoff, preventing one-sided incentives.",
+    "useWhen": [
+      "Designing pickups, bets or extraction loops.",
+      "Reviewing a mechanic with no downside.",
+      "Balancing high-value rewards."
+    ],
+    "example": {
+      "weak": "Make a risky pickup.",
+      "strong": "Risk-reward pickup: carry 3x loot but move 20% slower and lose everything on death; clearly telegraph the trade before pickup."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "core-loop",
+      "game-balance",
+      "encounter-design"
+    ]
+  },
+  {
+    "slug": "onboarding",
+    "term": "Onboarding",
+    "aliases": [
+      "new player experience",
+      "NPE"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "test"
+    ],
+    "summary": "How a game teaches its rules and controls to a new player without blocking play.",
+    "body": "Good onboarding teaches through play, introducing one concept at a time with safe failure. It avoids text walls and lets players skip. Prompting for onboarding makes the model plan a teaching sequence with practice and mastery gates.",
+    "why": "Naming onboarding makes an agent design a teach-by-doing flow instead of a text tutorial.",
+    "useWhen": [
+      "Designing first levels or tutorials.",
+      "Reviewing early-game drop-off.",
+      "Writing acceptance criteria for a demo."
+    ],
+    "example": {
+      "weak": "Add a tutorial.",
+      "strong": "Onboarding: a no-fail first room teaching movement, then a jump gap with a safe pit, then a single enemy; no text, only prompts."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "difficulty-curve",
+      "level-design",
+      "player-agency"
+    ]
+  },
+  {
+    "slug": "level-design",
+    "term": "Level design",
+    "aliases": [
+      "map design"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "build"
+    ],
+    "summary": "Shaping spaces, routes and encounters to guide, challenge and reward the player.",
+    "body": "Level design arranges geometry, pacing, sightlines and encounters. Greyboxing first, then dressing. It encodes difficulty and teaching in space. Prompting for level design asks for flow, landmarks and encounter placement rather than art.",
+    "why": "Naming level design makes an agent plan spatial flow and teaching instead of asset lists.",
+    "useWhen": [
+      "Planning a level or arena.",
+      "Reviewing a space for readability.",
+      "Specifying a greybox layout."
+    ],
+    "example": {
+      "weak": "Design a dungeon level.",
+      "strong": "Level design: a linear greybox with three teaching encounters, a central landmark for orientation, and a shortcut unlocking after the boss."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "greybox-level",
+      "encounter-design",
+      "pacing",
+      "onboarding"
+    ]
+  },
+  {
+    "slug": "greybox-level",
+    "term": "Greybox (blockout)",
+    "aliases": [
+      "blockout",
+      "greyboxing",
+      "greybox"
+    ],
+    "domain": "game",
+    "type": "technique",
+    "tags": [
+      "design",
+      "build",
+      "test"
+    ],
+    "summary": "A rough, untextured 3D layout used to test gameplay, scale and flow before art.",
+    "body": "Greyboxing uses simple shapes to validate traversal, sightlines and encounter spacing cheaply. It is the primary tool for playtesting a level before art investment. Prompting for a greybox tells the model to prioritize playability over visuals.",
+    "why": "Naming greybox makes an agent deliver a playable layout first, avoiding art-locked rework.",
+    "useWhen": [
+      "Prototyping a level or arena.",
+      "Testing traversal and encounter timing.",
+      "Scoping a vertical slice."
+    ],
+    "example": {
+      "weak": "Build the first level.",
+      "strong": "Greybox the first level with primitives only: validate jump distances, enemy sightlines and a 3-minute clear time before any art pass."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "level-design",
+      "playtesting",
+      "vertical-slice"
+    ]
+  },
+  {
+    "slug": "pacing",
+    "term": "Pacing",
+    "aliases": [
+      "game pacing"
+    ],
+    "domain": "game",
+    "type": "principle",
+    "tags": [
+      "design",
+      "review"
+    ],
+    "summary": "The rhythm of tension and release across minutes and hours of play.",
+    "body": "Pacing alternates high-intensity encounters with rest, exploration and reward. Good pacing prevents fatigue and boredom. Prompting for pacing asks the model to plan tension arcs, not just content volume.",
+    "why": "Naming pacing makes an agent sequence highs and lows instead of constant peak intensity.",
+    "useWhen": [
+      "Structuring a level or act.",
+      "Reviewing a game that feels exhausting or flat.",
+      "Planning encounter order."
+    ],
+    "example": {
+      "weak": "Keep the action going.",
+      "strong": "Pacing: pace the act as combat spike, exploration valley, miniboss spike, safe room with upgrades, then boss spike."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "encounter-design",
+      "difficulty-curve",
+      "level-design"
+    ]
+  },
+  {
+    "slug": "encounter-design",
+    "term": "Encounter design",
+    "aliases": [
+      "combat encounter"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "build"
+    ],
+    "summary": "Crafting a specific combat or challenge scenario: enemies, terrain, objectives and win conditions.",
+    "body": "Encounter design combines enemy composition, arena, objectives and constraints to create a readable, fair challenge. It should teach or test one idea at a time. Prompting for an encounter asks the model to specify composition and win condition.",
+    "why": "Naming encounter design makes an agent define composition and goal instead of 'add enemies'.",
+    "useWhen": [
+      "Designing a boss or ambush.",
+      "Reviewing a fight that feels chaotic.",
+      "Specifying arena layout and enemy mix."
+    ],
+    "example": {
+      "weak": "Put some enemies in the room.",
+      "strong": "Encounter design: 3 melee + 1 ranged in a corridor with cover; win condition is reach the door; teaches flanking."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "level-design",
+      "difficulty-curve",
+      "pacing",
+      "risk-reward"
+    ]
+  },
+  {
+    "slug": "emergent-gameplay",
+    "term": "Emergent gameplay",
+    "aliases": [
+      "emergence"
+    ],
+    "domain": "game",
+    "type": "principle",
+    "tags": [
+      "design",
+      "reason"
+    ],
+    "summary": "Unscripted, interesting situations arising from interacting systems rather than scripted events.",
+    "body": "Emergence comes from systems that interact in unanticipated ways, giving players authorship. It favors systemic design over scripted set pieces. Prompting for emergence asks the model to design interacting systems and avoid hard-coded solutions.",
+    "why": "Naming emergence makes an agent build systems that combine, not just scripted sequences.",
+    "useWhen": [
+      "Designing sandbox or systemic games.",
+      "Reviewing a game that feels on-rails.",
+      "Specifying AI and physics interactions."
+    ],
+    "example": {
+      "weak": "Add more scripted events.",
+      "strong": "Emergent gameplay: fire spreads, enemies flee, water conducts electricity; three systems interact to create unscripted solutions."
+    },
+    "sources": [
+      {
+        "title": "MDA: A Formal Approach to Game Design and Game Research",
+        "url": "https://cdn.aaai.org/Workshops/2004/WS-04-04/WS04-04-001.pdf"
+      }
+    ],
+    "related": [
+      "player-agency"
+    ]
+  },
+  {
+    "slug": "mda-framework",
+    "term": "MDA framework",
+    "aliases": [
+      "Mechanics Dynamics Aesthetics"
+    ],
+    "domain": "game",
+    "type": "principle",
+    "tags": [
+      "design",
+      "reason",
+      "explain"
+    ],
+    "summary": "A lens splitting a game into Mechanics (rules), Dynamics (runtime behavior) and Aesthetics (player experience).",
+    "body": "MDA (Hunicke, LeBlanc, Zubek) separates what designers build (mechanics) from what emerges (dynamics) and what players feel (aesthetics). It also notes the reverse perspective: players experience aesthetics first. Use it to align team vocabulary and diagnose mismatches.",
+    "why": "Naming MDA gives an agent a shared framework to discuss mechanics vs experience without conflating them.",
+    "useWhen": [
+      "Reviewing a design doc's vocabulary.",
+      "Diagnosing why mechanics do not produce intended feel.",
+      "Teaching or documenting a game system."
+    ],
+    "example": {
+      "weak": "Make the game fun.",
+      "strong": "Apply the MDA framework: mechanics are dash cooldown and i-frames; dynamics are aggressive play; aesthetics target challenge and mastery."
+    },
+    "sources": [
+      {
+        "title": "MDA: A Formal Approach to Game Design and Game Research",
+        "url": "https://cdn.aaai.org/Workshops/2004/WS-04-04/WS04-04-001.pdf"
+      }
+    ],
+    "related": [
+      "game-feel",
+      "game-balance",
+      "core-loop"
+    ]
+  },
+  {
+    "slug": "environmental-storytelling",
+    "term": "Environmental storytelling",
+    "aliases": [
+      "env storytelling"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "generate"
+    ],
+    "summary": "Conveying narrative through spaces, props and traces rather than dialogue or cutscenes.",
+    "body": "Environmental storytelling places clues in the world so players reconstruct events. It rewards observation and preserves agency. Prompting for it asks the model to specify props, placement and readable clues instead of exposition.",
+    "why": "Naming it makes an agent design spaces that tell stories instead of writing exposition.",
+    "useWhen": [
+      "Designing levels or worlds with lore.",
+      "Reducing dialogue exposition.",
+      "Planning readable spaces."
+    ],
+    "example": {
+      "weak": "Tell the backstory.",
+      "strong": "Environmental storytelling: a barricaded room, scattered children's toys and a single adult skeleton imply a failed refuge; no dialogue."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "narrative-design",
+      "level-design"
+    ]
+  },
+  {
+    "slug": "narrative-design",
+    "term": "Narrative design",
+    "aliases": [
+      "game narrative"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "plan"
+    ],
+    "summary": "Structuring story, themes and delivery so narrative supports gameplay rather than interrupting it.",
+    "body": "Narrative design integrates story with mechanics, pacing and player agency. It decides what is told, when and how, including through systems. Prompting for it asks the model to align narrative beats with gameplay beats.",
+    "why": "Naming narrative design makes an agent tie story to mechanics and pacing instead of bolting on cutscenes.",
+    "useWhen": [
+      "Planning a story-driven game.",
+      "Reviewing cutscene-heavy flow.",
+      "Aligning narrative beats with levels."
+    ],
+    "example": {
+      "weak": "Add a story.",
+      "strong": "Narrative design: each chapter's theme is expressed by a new mechanic; story beats land at level transitions, not mid-combat."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "environmental-storytelling",
+      "branching-narrative",
+      "quest-design",
+      "pacing"
+    ]
+  },
+  {
+    "slug": "quest-design",
+    "term": "Quest design",
+    "aliases": [
+      "mission design"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "build"
+    ],
+    "summary": "Structuring objectives, steps, rewards and failure states into a completable player goal.",
+    "body": "Good quest design has clear goals, readable progress, meaningful choices and fair failure. It avoids fetch-only padding. Prompting for quest design asks the model to define objective, steps, reward and failure.",
+    "why": "Naming quest design makes an agent specify structure and stakes instead of 'add a quest'.",
+    "useWhen": [
+      "Designing side or main quests.",
+      "Reviewing repetitive fetch quests.",
+      "Specifying quest logs and tracking."
+    ],
+    "example": {
+      "weak": "Add a side quest.",
+      "strong": "Quest design: objective is rescue the smith; 3 optional steps each with a reward; failure returns to quest giver with a retry."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "narrative-design",
+      "dialogue-tree",
+      "branching-narrative",
+      "player-agency"
+    ]
+  },
+  {
+    "slug": "dialogue-tree",
+    "term": "Dialogue tree",
+    "aliases": [
+      "conversation tree"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "build",
+      "generate"
+    ],
+    "summary": "A branching graph of NPC lines and player responses that drives conversation and choices.",
+    "body": "Dialogue trees encode conversation flow, conditions and consequences. Keep nodes short and choices meaningful; avoid binary good/evil. Prompting for a tree asks the model to include conditions, flags and outcomes.",
+    "why": "Naming dialogue tree makes an agent output structured nodes with conditions instead of prose.",
+    "useWhen": [
+      "Writing NPC conversations.",
+      "Implementing branching dialogue.",
+      "Specifying localization keys."
+    ],
+    "example": {
+      "weak": "Write NPC dialogue.",
+      "strong": "Dialogue tree: 6 nodes, player choices gated by a 'has key' flag, one choice sets 'ally' flag affecting quest reward."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "branching-narrative",
+      "quest-design"
+    ]
+  },
+  {
+    "slug": "branching-narrative",
+    "term": "Branching narrative",
+    "aliases": [
+      "branching story"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "plan"
+    ],
+    "summary": "A story that splits into different paths based on player choices, with converging or diverging outcomes.",
+    "body": "Branching narrative trades authorial control for agency. Manage scope by converging branches at shared beats. Prompting for branching asks the model to define decision points, consequences and merge points.",
+    "why": "Naming branching makes an agent plan scope and merge points instead of unbounded paths.",
+    "useWhen": [
+      "Designing choice-driven stories.",
+      "Scoping narrative production.",
+      "Reviewing choice consequences."
+    ],
+    "example": {
+      "weak": "Make choices matter.",
+      "strong": "Branching narrative: 3 decision points, each with 2 outcomes; branches merge at act boundaries to keep scope manageable."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "dialogue-tree",
+      "player-agency",
+      "narrative-design"
+    ]
+  },
+  {
+    "slug": "behaviour-tree",
+    "term": "Behaviour tree",
+    "aliases": [
+      "behavior tree",
+      "BT"
+    ],
+    "domain": "game",
+    "type": "technique",
+    "tags": [
+      "build",
+      "design"
+    ],
+    "summary": "A hierarchical AI model of selectors and sequences that returns success, failure or running each tick.",
+    "body": "Behaviour trees compose conditions and actions via Sequence (all must succeed) and Selector (first success). They scale better than finite state machines for complex AI. Unreal and many engines ship them. Prompting for a BT asks for node types and tick policy.",
+    "why": "Naming behaviour tree makes an agent produce a node graph with clear semantics instead of ad-hoc if-chains.",
+    "useWhen": [
+      "Designing NPC or enemy AI.",
+      "Implementing Unreal Engine AI.",
+      "Specifying AI debug visualization."
+    ],
+    "example": {
+      "weak": "Make enemy AI.",
+      "strong": "Behaviour tree: Selector of 'attack if in range' sequence and 'chase if seen' sequence, else patrol; tick at 10 Hz."
+    },
+    "sources": [
+      {
+        "title": "Behavior Trees in Unreal Engine - Epic Docs",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/behavior-trees-in-unreal-engine"
+      },
+      {
+        "title": "Behavior Tree Starter Kit - Game AI Pro",
+        "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf"
+      }
+    ],
+    "related": [
+      "utility-ai",
+      "pathfinding",
+      "navigation-mesh"
+    ]
+  },
+  {
+    "slug": "utility-ai",
+    "term": "Utility AI",
+    "aliases": [
+      "utility-based AI"
+    ],
+    "domain": "game",
+    "type": "technique",
+    "tags": [
+      "build",
+      "design"
+    ],
+    "summary": "AI that scores candidate actions by context and picks the highest utility, enabling smooth, emergent decisions.",
+    "body": "Utility AI evaluates each action's score from game state, then selects or blends. It handles nuanced, multi-factor choices better than rigid trees. Prompting for utility AI asks the model to define scoring functions and normalization.",
+    "why": "Naming utility AI makes an agent define scoring and normalization instead of hard-coded priorities.",
+    "useWhen": [
+      "Designing companion or enemy decision-making.",
+      "Handling multiple competing goals.",
+      "Specifying AI tuning knobs."
+    ],
+    "example": {
+      "weak": "Make smart AI.",
+      "strong": "Utility AI: score flee, attack and heal by (threat, health, ammo); normalize to 0-1 and pick highest with 0.2 hysteresis."
+    },
+    "sources": [
+      {
+        "title": "Game AI Pro - Behavior Tree Starter Kit",
+        "url": "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf"
+      }
+    ],
+    "related": [
+      "behaviour-tree",
+      "player-agency"
+    ]
+  },
+  {
+    "slug": "pathfinding",
+    "term": "Pathfinding (A*)",
+    "aliases": [
+      "A*",
+      "A-star"
+    ],
+    "domain": "game",
+    "type": "technique",
+    "tags": [
+      "build",
+      "optimize"
+    ],
+    "summary": "Finding the shortest traversable route between two points, commonly via the A* search algorithm.",
+    "body": "A* uses a heuristic to guide graph search toward the goal, balancing optimality and speed. In games it runs over a navigation mesh or grid. Prompting for A* asks the model to state graph, heuristic and update frequency.",
+    "why": "Naming pathfinding and A* makes an agent specify graph and heuristic instead of vague 'move to'.",
+    "useWhen": [
+      "Implementing NPC movement.",
+      "Optimizing many agents.",
+      "Debugging stuck or jittery movement."
+    ],
+    "example": {
+      "weak": "Make enemies chase the player.",
+      "strong": "Pathfinding with A* over the navmesh, Manhattan heuristic, repath every 0.25s or on target move > 2m."
+    },
+    "sources": [
+      {
+        "title": "Game Programming Patterns - Update Method",
+        "url": "https://gameprogrammingpatterns.com/update-method.html"
+      }
+    ],
+    "related": [
+      "navigation-mesh",
+      "behaviour-tree"
+    ]
+  },
+  {
+    "slug": "navigation-mesh",
+    "term": "Navigation mesh",
+    "aliases": [
+      "navmesh",
+      "nav mesh"
+    ],
+    "domain": "game",
+    "type": "technique",
+    "tags": [
+      "build",
+      "optimize"
+    ],
+    "summary": "A simplified walkable-surface representation used for pathfinding and agent movement.",
+    "body": "A navmesh abstracts level geometry into convex polygons agents can traverse, enabling efficient pathfinding and dynamic obstacles. Unity, Unreal and Godot provide navmesh systems. Prompting for navmesh asks the model to handle baking and dynamic updates.",
+    "why": "Naming navmesh makes an agent plan baking and dynamic obstacles instead of per-frame raycasts.",
+    "useWhen": [
+      "Implementing AI movement in 3D levels.",
+      "Handling dynamic obstacles.",
+      "Debugging agents falling or getting stuck."
+    ],
+    "example": {
+      "weak": "Make AI walk around.",
+      "strong": "Build a navmesh covering walkable surfaces; rebake on door open; agents query paths with 0.5m radius."
+    },
+    "sources": [
+      {
+        "title": "Unreal Engine Behavior Trees docs",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/behavior-trees-in-unreal-engine"
+      }
+    ],
+    "related": [
+      "pathfinding",
+      "behaviour-tree"
+    ]
+  },
+  {
+    "slug": "procedural-generation",
+    "term": "Procedural generation",
+    "aliases": [
+      "PCG",
+      "procgen"
+    ],
+    "domain": "game",
+    "type": "technique",
+    "tags": [
+      "design",
+      "build",
+      "generate"
+    ],
+    "summary": "Creating content algorithmically rather than by hand, often seeded for reproducibility.",
+    "body": "Procedural generation trades authorship for variety and replayability. It needs seeds, fairness guarantees and readable rules. Prompting for PCG asks the model to define inputs, constraints and validation (e.g. reachable exit).",
+    "why": "Naming PCG makes an agent specify seed, fairness and constraints instead of 'random levels'.",
+    "useWhen": [
+      "Designing roguelikes or sandbox worlds.",
+      "Generating levels, loot or terrain.",
+      "Specifying reproducible runs."
+    ],
+    "example": {
+      "weak": "Generate random dungeons.",
+      "strong": "Procedural generation: seed-based room graph with guaranteed path to boss, key before lock, and a pity timer for loot."
+    },
+    "sources": [
+      {
+        "title": "Procedural Content Generation Overview - Unreal Engine",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-overview-for-unreal-engine"
+      }
+    ],
+    "related": [
+      "level-design"
+    ]
+  },
+  {
+    "slug": "hitbox-hurtbox",
+    "term": "Hitbox/hurtbox",
+    "aliases": [
+      "hitbox",
+      "hurtbox"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "build",
+      "debug",
+      "test"
+    ],
+    "summary": "The attacking collision volume (hitbox) and the receiving volume (hurtbox) that determine hits.",
+    "body": "Separating hitbox (weapon/attack) from hurtbox (body/vulnerable area) allows generous input feel and precise damage. Sizes often differ from visuals. Prompting for hitboxes asks the model to specify sizes, timing and active frames.",
+    "why": "Naming hitbox/hurtbox makes an agent define collision volumes and active frames instead of 'collision'.",
+    "useWhen": [
+      "Implementing combat.",
+      "Debugging hits that miss or feel unfair.",
+      "Tuning fighting-game feel."
+    ],
+    "example": {
+      "weak": "Make attacks hit.",
+      "strong": "Hitbox/hurtbox: attack hitbox active frames 5-9, 1.2x visual size; hurtbox excludes arms; log misses for tuning."
+    },
+    "sources": [
+      {
+        "title": "Game Feel Explained: Juice, Coyote Time, Hit Stop and Frame Data",
+        "url": "https://scholarsail.com/reference/game-design/design/game-feel"
+      }
+    ],
+    "related": [
+      "frame-data",
+      "invincibility-frames"
+    ]
+  },
+  {
+    "slug": "frame-data",
+    "term": "Frame data",
+    "aliases": [
+      "frame advantage"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "debug",
+      "test"
+    ],
+    "summary": "Per-move timing in frames: startup, active, recovery and advantage on hit or block.",
+    "body": "Frame data quantifies move speed and safety, essential for fighting and action games. It lets designers compare moves and balance. Prompting for frame data asks the model to output timing tables.",
+    "why": "Naming frame data makes an agent produce measurable timing instead of 'fast/slow'.",
+    "useWhen": [
+      "Balancing combat moves.",
+      "Writing fighting-game specs.",
+      "Debugging animation-cancel windows."
+    ],
+    "example": {
+      "weak": "Make the attack fast.",
+      "strong": "Frame data: startup 6f, active 4f, recovery 12f; +4 on hit, -2 on block; document in a table."
+    },
+    "sources": [
+      {
+        "title": "Game Feel Explained: Juice, Coyote Time, Hit Stop and Frame Data",
+        "url": "https://scholarsail.com/reference/game-design/design/game-feel"
+      }
+    ],
+    "related": [
+      "hitbox-hurtbox",
+      "invincibility-frames",
+      "input-buffering"
+    ]
+  },
+  {
+    "slug": "invincibility-frames",
+    "term": "Invincibility frames",
+    "aliases": [
+      "i-frames",
+      "iframes"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "build"
+    ],
+    "summary": "A brief window after an action or hit where the player cannot take damage.",
+    "body": "I-frames make dodges and attacks feel fair and enable skill expression. Duration and cancel windows define risk. Prompting for i-frames asks the model to specify duration and cancel rules.",
+    "why": "Naming i-frames makes an agent define duration and cancels instead of 'dodge'.",
+    "useWhen": [
+      "Designing dodge or roll mechanics.",
+      "Tuning combat fairness.",
+      "Specifying cancel windows."
+    ],
+    "example": {
+      "weak": "Add a dodge.",
+      "strong": "Invincibility frames: 12 i-frames starting frame 3 of the 18-frame dodge; cannot cancel until frame 15."
+    },
+    "sources": [
+      {
+        "title": "Game Feel Explained: Juice, Coyote Time, Hit Stop and Frame Data",
+        "url": "https://scholarsail.com/reference/game-design/design/game-feel"
+      }
+    ],
+    "related": [
+      "frame-data",
+      "hitbox-hurtbox",
+      "hit-stop"
+    ]
+  },
+  {
+    "slug": "input-buffering",
+    "term": "Input buffering",
+    "aliases": [
+      "input buffer"
+    ],
+    "domain": "game",
+    "type": "technique",
+    "tags": [
+      "build",
+      "optimize"
+    ],
+    "summary": "Remembering a button press made slightly too early and executing it at the first valid moment.",
+    "body": "Input buffering forgives mistimed presses, making controls feel responsive. A short buffer (a few frames) is enough. Prompting for buffering asks the model to define buffer length and which actions are buffered.",
+    "why": "Naming input buffering makes an agent add forgiveness instead of strict single-frame checks.",
+    "useWhen": [
+      "Implementing jump or attack responsiveness.",
+      "Debugging dropped inputs.",
+      "Tuning platformer feel."
+    ],
+    "example": {
+      "weak": "Make jumps responsive.",
+      "strong": "Input buffering: store jump press for 6 frames; execute on first grounded frame; clear after use."
+    },
+    "sources": [
+      {
+        "title": "Coyote Time & Input Buffering - Phaser tutorials",
+        "url": "https://phaser.io/tutorials/game-mechanics/coyote-time-and-input-buffering"
+      },
+      {
+        "title": "Game Feel Explained: Juice, Coyote Time, Hit Stop and Frame Data",
+        "url": "https://scholarsail.com/reference/game-design/design/game-feel"
+      }
+    ],
+    "related": [
+      "coyote-time",
+      "game-feel",
+      "frame-data"
+    ]
+  },
+  {
+    "slug": "coyote-time",
+    "term": "Coyote time",
+    "aliases": [
+      "coyote jump"
+    ],
+    "domain": "game",
+    "type": "technique",
+    "tags": [
+      "build",
+      "optimize"
+    ],
+    "summary": "A short grace window after leaving a ledge during which a jump still registers.",
+    "body": "Coyote time forgives late jumps, making platforming feel fair. It must only apply to walking off edges, not jumps, to avoid free double jumps. Prompting for coyote time asks the model to define the window and edge cases.",
+    "why": "Naming coyote time makes an agent add a defined grace window instead of strict ground checks.",
+    "useWhen": [
+      "Implementing platformer movement.",
+      "Debugging missed jumps at edges.",
+      "Tuning jump feel."
+    ],
+    "example": {
+      "weak": "Fix missed jumps.",
+      "strong": "Coyote time: allow jump for 6 frames after walking off a ledge; disable after an explicit jump."
+    },
+    "sources": [
+      {
+        "title": "Coyote Time & Input Buffering - Phaser tutorials",
+        "url": "https://phaser.io/tutorials/game-mechanics/coyote-time-and-input-buffering"
+      },
+      {
+        "title": "Game Feel Explained: Juice, Coyote Time, Hit Stop and Frame Data",
+        "url": "https://scholarsail.com/reference/game-design/design/game-feel"
+      }
+    ],
+    "related": [
+      "input-buffering",
+      "game-feel",
+      "frame-data"
+    ]
+  },
+  {
+    "slug": "hit-stop",
+    "term": "Hit stop",
+    "aliases": [
+      "hit pause",
+      "hitlag",
+      "freeze frames"
+    ],
+    "domain": "game",
+    "type": "technique",
+    "tags": [
+      "design",
+      "optimize"
+    ],
+    "summary": "Freezing action for a few frames on impact to give hits weight and readability.",
+    "body": "Hit stop pauses attacker and target (or whole game) briefly on connect. Scale duration to impact weight. Keep input alive during the pause. Prompting for hit stop asks the model to define duration and scope.",
+    "why": "Naming hit stop makes an agent add impact weight instead of letting hits pass through.",
+    "useWhen": [
+      "Tuning combat impact.",
+      "Designing fighting or action games.",
+      "Reviewing weightless hits."
+    ],
+    "example": {
+      "weak": "Make hits feel heavy.",
+      "strong": "Hit stop: freeze attacker and target for 4 frames on light hit, 8 on heavy; keep input buffering active."
+    },
+    "sources": [
+      {
+        "title": "Game Feel Explained: Juice, Coyote Time, Hit Stop and Frame Data",
+        "url": "https://scholarsail.com/reference/game-design/design/game-feel"
+      }
+    ],
+    "related": [
+      "game-juice",
+      "invincibility-frames",
+      "frame-data"
+    ]
+  },
+  {
+    "slug": "screen-shake",
+    "term": "Screen shake",
+    "aliases": [
+      "camera shake"
+    ],
+    "domain": "game",
+    "type": "technique",
+    "tags": [
+      "design",
+      "optimize"
+    ],
+    "summary": "Displacing the camera by a small decaying random offset on impact to amplify perceived force.",
+    "body": "Screen shake amplifies event force but must be proportional and optional (accessibility). Keep magnitude small and decay fast. Prompting for screen shake asks the model to define magnitude, duration and toggle.",
+    "why": "Naming screen shake makes an agent add proportional feedback and an accessibility toggle.",
+    "useWhen": [
+      "Polishing impacts and explosions.",
+      "Tuning game juice.",
+      "Reviewing motion-sickness risk."
+    ],
+    "example": {
+      "weak": "Shake the screen on hit.",
+      "strong": "Screen shake: 2px for sword, 8px for explosion, 0.15s decay, with an accessibility toggle to disable."
+    },
+    "sources": [
+      {
+        "title": "Game Feel Explained: Juice, Coyote Time, Hit Stop and Frame Data",
+        "url": "https://scholarsail.com/reference/game-design/design/game-feel"
+      }
+    ],
+    "related": [
+      "game-juice",
+      "hit-stop"
+    ]
+  },
+  {
+    "slug": "economy-design",
+    "term": "Economy design",
+    "aliases": [
+      "game economy"
+    ],
+    "domain": "game",
+    "type": "phrase",
+    "tags": [
+      "design",
+      "optimize"
+    ],
+    "summary": "Designing sources, sinks and currencies so the game economy stays healthy and meaningful.",
+    "body": "Economy design tracks where currency enters and leaves, prevents inflation and keeps decisions meaningful. Prompting for it asks the model to define sources, sinks, ratios and faucets.",
+    "why": "Naming economy design makes an agent define sources and sinks instead of 'add gold'.",
+    "useWhen": [
+      "Designing currency and shops.",
+      "Balancing live-service economies.",
+      "Reviewing inflation or scarcity."
+    ],
+    "example": {
+      "weak": "Add gold and a shop.",
+      "strong": "Economy design: gold faucet from combat, sink via upgrades and repairs; target 10-min loop earning one upgrade."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "feedback-loop",
+      "progression-system",
+      "game-balance"
+    ]
+  },
+  {
+    "slug": "playtesting",
+    "term": "Playtesting",
+    "aliases": [
+      "play test"
+    ],
+    "domain": "game",
+    "type": "technique",
+    "tags": [
+      "test",
+      "review"
+    ],
+    "summary": "Watching real players play to find confusion, difficulty spikes and unintended strategies.",
+    "body": "Playtesting validates design assumptions with evidence. It should be early, frequent and focused on questions. Prompting for playtesting asks the model to define hypotheses and metrics.",
+    "why": "Naming playtesting makes an agent plan validation instead of shipping untested design.",
+    "useWhen": [
+      "Validating a prototype or level.",
+      "Tuning difficulty and onboarding.",
+      "Reviewing a design before production."
+    ],
+    "example": {
+      "weak": "Test the game.",
+      "strong": "Playtesting: 5 sessions, measure completion time and deaths per section, hypothesis that level 2 teaches the dash."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "greybox-level",
+      "difficulty-curve",
+      "game-balance"
+    ]
+  },
+  {
+    "slug": "vertical-slice",
+    "term": "Vertical slice",
+    "aliases": [
+      "vertical slice build"
+    ],
+    "domain": "game",
+    "type": "format",
+    "tags": [
+      "plan",
+      "build",
+      "test"
+    ],
+    "summary": "A small, complete slice of the game containing all systems at production quality to prove feasibility.",
+    "body": "A vertical slice demonstrates the full pipeline - gameplay, art, audio, UI - in one representative level. It de-risks production. Prompting for a vertical slice asks the model to define scope and quality bar.",
+    "why": "Naming vertical slice makes an agent scope a complete proof instead of a prototype.",
+    "useWhen": [
+      "Pitching or greenlighting a project.",
+      "Planning production milestones.",
+      "Defining done for a demo."
+    ],
+    "example": {
+      "weak": "Build a demo.",
+      "strong": "Vertical slice: one 10-minute level with final art, audio, UI and one boss, proving the core loop end-to-end."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "greybox-level",
+      "prototype",
+      "gdd"
+    ]
+  },
+  {
+    "slug": "prototype",
+    "term": "Prototype",
+    "aliases": [
+      "game prototype"
+    ],
+    "domain": "game",
+    "type": "format",
+    "tags": [
+      "build",
+      "test",
+      "design"
+    ],
+    "summary": "A quick, disposable build to test one idea or mechanic before committing to production.",
+    "body": "Prototypes answer a specific question cheaply and are meant to be thrown away. They should not be production code. Prompting for a prototype asks the model to state the question and timebox.",
+    "why": "Naming prototype makes an agent timebox and target a question instead of overbuilding.",
+    "useWhen": [
+      "Testing a mechanic or feel.",
+      "De-risking before production.",
+      "Exploring design space."
+    ],
+    "example": {
+      "weak": "Build the game.",
+      "strong": "Prototype in 3 days: test whether the dash-attack core loop is fun, ignoring art and menus."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "vertical-slice",
+      "greybox-level",
+      "playtesting"
+    ]
+  },
+  {
+    "slug": "gdd",
+    "term": "Game design document (GDD)",
+    "aliases": [
+      "GDD"
+    ],
+    "domain": "game",
+    "type": "format",
+    "tags": [
+      "plan",
+      "design",
+      "explain"
+    ],
+    "summary": "A living document describing a game's concept, mechanics, systems and production plan.",
+    "body": "A GDD aligns the team and evolves with the project. Keep it concise and sectioned by system. Prompting for a GDD asks the model to produce structured sections rather than prose.",
+    "why": "Naming GDD makes an agent output a structured spec instead of a vague pitch.",
+    "useWhen": [
+      "Starting a project or feature.",
+      "Aligning a team.",
+      "Scoping production."
+    ],
+    "example": {
+      "weak": "Write a game design doc.",
+      "strong": "GDD: sections for core loop, mechanics, progression, level list, AI, UI, audio, with open questions marked."
+    },
+    "sources": [
+      {
+        "title": "Game Design Workshop (GDC 2009 handout)",
+        "url": "https://media.gdcvault.com/gdc09/slides/Handout.pdf"
+      }
+    ],
+    "related": [
+      "core-loop",
+      "vertical-slice",
+      "prototype"
+    ]
+  },
+  {
+    "slug": "ecs",
+    "term": "ECS",
+    "aliases": [
+      "entity component system"
+    ],
+    "domain": "game",
+    "type": "technique",
+    "tags": [
+      "build",
+      "optimize"
+    ],
+    "summary": "An architecture where entities are IDs, components are data and systems process matching sets.",
+    "body": "ECS separates data from behavior for cache-friendly, scalable simulation. Unity DOTS and Unreal MassEntity are implementations. Prompting for ECS asks the model to define components, systems and data flow.",
+    "why": "Naming ECS makes an agent design data-oriented systems instead of monolithic objects.",
+    "useWhen": [
+      "Scaling to thousands of entities.",
+      "Implementing Unity DOTS or Unreal Mass.",
+      "Refactoring object-heavy code."
+    ],
+    "example": {
+      "weak": "Make it fast.",
+      "strong": "ECS: entities are IDs; Position/Velocity components; MovementSystem processes all entities with both; use archetype storage."
+    },
+    "sources": [
+      {
+        "title": "Overview of Mass Entity in Unreal Engine",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/overview-of-mass-entity-in-unreal-engine?lang=en-US"
+      },
+      {
+        "title": "On DOTS: Entity Component System - Unity",
+        "url": "https://blog.unity.com/technology/on-dots-entity-component-system"
+      }
+    ],
+    "related": [
+      "game-loop",
+      "blueprint-unreal"
+    ]
+  },
+  {
+    "slug": "blueprint-unreal",
+    "term": "Blueprint (Unreal)",
+    "aliases": [
+      "Blueprint visual scripting"
+    ],
+    "domain": "game",
+    "type": "technique",
+    "tags": [
+      "build",
+      "design",
+      "generate"
+    ],
+    "summary": "Unreal's node-based visual scripting system for creating gameplay without C++ code.",
+    "body": "Blueprints let designers build gameplay logic visually, with typed variables and execution wires. Best for event-driven logic; heavy per-frame math belongs in C++. Prompting for Blueprints asks the model to specify node graphs and performance boundaries.",
+    "why": "Naming Blueprint makes an agent design event-driven node graphs and note C++ boundaries.",
+    "useWhen": [
+      "Implementing gameplay in Unreal.",
+      "Prototyping without C++.",
+      "Specifying designer-facing systems."
+    ],
+    "example": {
+      "weak": "Make it in Unreal.",
+      "strong": "Blueprint (Unreal): event-driven pickup logic in Blueprint; damage calculation in C++ for performance."
+    },
+    "sources": [
+      {
+        "title": "Introduction to Blueprints Visual Scripting in Unreal Engine",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/introduction-to-blueprints-visual-scripting-in-unreal-engine?lang=en-US"
+      }
+    ],
+    "related": [
+      "behaviour-tree",
+      "ecs"
+    ]
+  }
+]

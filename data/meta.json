@@ -1,0 +1,8 @@
+{
+  "title": "Prompt Lexicon",
+  "tagline": "The right word changes the answer.",
+  "description": "An open-source, sourced dictionary of the words, constraints, roles and techniques that make AI prompts work — searchable by humans, consumable by agents.",
+  "featured": ["chain-of-thought", "idempotent", "negative-constraint", "rim-light", "ease-out", "core-web-vitals", "coyote-time"],
+  "github": "https://github.com/neonznikhil/prompt-lexicon",
+  "license": "Code MIT · Content CC BY 4.0"
+}
