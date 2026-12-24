@@ -601,6 +601,7 @@ ${urls.map((u) => `  <url><loc>https://neonznikhil.github.io${u}</loc></url>`).j
 </urlset>`;
 writeFileSync(join(DIST, "sitemap.xml"), sitemap);
 writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: https://neonznikhil.github.io/sitemap.xml\n`);
+writeFileSync(join(DIST, ".nojekyll"), "");
 
 // ---- check-dist helper data for build (none) ----
 console.log(`Built ${ENTRIES.length} entries, ${DOMAINS.length} domains, ${RECIPES.length} recipes -> ${DIST}`);
