@@ -1,0 +1,23 @@
+{
+  "name": "prompt-lexicon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The right word for better prompts — an open-source, sourced lexicon of precision words, constraints, roles and techniques for humans and AI agents.",
+  "license": "MIT",
+  "homepage": "https://neonznikhil.github.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/neonznikhil/prompt-lexicon.git"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "validate": "node scripts/validate-data.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "check": "npm run validate && npm test && npm run build && node scripts/check-dist.mjs",
+    "deploy": "node scripts/deploy-pages.mjs",
+    "check:sources": "node scripts/check-sources.mjs"
+  }
+}

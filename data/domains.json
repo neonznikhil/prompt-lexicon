@@ -1,0 +1,65 @@
+[
+  {
+    "id": "core",
+    "name": "Core Prompting",
+    "short": "Core",
+    "order": 1,
+    "color": "#2B3FF5",
+    "tagline": "Techniques and terms that work in any prompt.",
+    "description": "The load-bearing vocabulary of prompting itself — roles, reasoning moves, output formats, constraints and the named techniques from the research literature and the labs that build the models. Start here; these words travel into every other domain."
+  },
+  {
+    "id": "software",
+    "name": "Software Engineering",
+    "short": "Software",
+    "order": 2,
+    "color": "#0B7A4B",
+    "tagline": "The deepest shelf: words that make coding agents precise.",
+    "description": "Planning, debugging, testing, reviewing, refactoring, architecture, security, performance and the constraints that turn vague code requests into engineering briefs. The largest domain in the lexicon — built for developers and the coding agents that work alongside them."
+  },
+  {
+    "id": "website",
+    "name": "Websites & UI",
+    "short": "Web",
+    "order": 3,
+    "color": "#D9432F",
+    "tagline": "Design, UX, copy and SEO terms for pages that convert.",
+    "description": "From information architecture and WCAG to hero sections, type scales, Core Web Vitals and conversion copy — the working vocabulary of designers, developers and the AI tools that draft pages for them."
+  },
+  {
+    "id": "game",
+    "name": "Game Design",
+    "short": "Game",
+    "order": 4,
+    "color": "#B4690E",
+    "tagline": "Mechanics, feel, pacing and the language of play.",
+    "description": "Core loops, game feel, difficulty curves, encounter design, narrative structure, AI behaviour and engine vocabulary across Unity, Unreal and Godot — terms that steer generated design docs and code toward games that actually play well."
+  },
+  {
+    "id": "3d",
+    "name": "3D Modeling",
+    "short": "3D",
+    "order": 5,
+    "color": "#6D3BD4",
+    "tagline": "Topology, materials, lighting and rendering vocabulary.",
+    "description": "The words 3D artists use in Blender, Maya, Houdini and real-time pipelines: quad topology, edge loops, PBR materials, UV seams, geometry nodes, HDRI lighting, path tracing. Use them to brief generators, scripts and 3D-aware assistants precisely."
+  },
+  {
+    "id": "animation",
+    "name": "Animation & Motion",
+    "short": "Motion",
+    "order": 6,
+    "color": "#C22577",
+    "tagline": "Timing, easing, weight and the principles of motion.",
+    "description": "The twelve principles, easing curves, keyframes, walk cycles, camera moves and motion-design terms for CSS, GSAP, Lottie, Rive and character animation — so generated motion feels weighted and intentional instead of linear."
+  },
+  {
+    "id": "images",
+    "name": "Image Generation",
+    "short": "Images",
+    "order": 7,
+    "color": "#087E8B",
+    "tagline": "Photography, lighting, art style and model parameters.",
+    "description": "Camera angles, lenses, lighting setups, art movements, film stocks and the parameters of Midjourney, Stable Diffusion, Flux and DALL·E — plus the modern natural-language approach that beats keyword soup."
+  }
+]
