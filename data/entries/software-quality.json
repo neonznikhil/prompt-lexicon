@@ -1189,7 +1189,7 @@
     "sources": [
       {
         "title": "Snapshot testing (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Snapshot_testing"
+        "url": "https://jestjs.io/docs/snapshot-testing"
       }
     ],
     "related": [
@@ -1262,7 +1262,7 @@
     "sources": [
       {
         "title": "Property-based testing (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Property-based_testing"
+        "url": "https://hypothesis.readthedocs.io/en/latest/"
       }
     ],
     "related": [
@@ -1335,7 +1335,7 @@
     "sources": [
       {
         "title": "Test pyramid (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Test_pyramid"
+        "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
       }
     ],
     "related": [
@@ -1407,7 +1407,7 @@
     "sources": [
       {
         "title": "Structured logging (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Structured_logging"
+        "url": "https://www.structlog.org/en/stable/"
       }
     ],
     "related": [
@@ -1443,7 +1443,7 @@
     "sources": [
       {
         "title": "Distributed tracing (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Distributed_tracing"
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
       }
     ],
     "related": [
@@ -1553,7 +1553,7 @@
     "sources": [
       {
         "title": "Error budget (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Error_budget"
+        "url": "https://sre.google/sre-book/embracing-risk/"
       }
     ],
     "related": [

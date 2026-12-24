@@ -509,7 +509,7 @@
     "sources": [
       {
         "title": "Cloudflare — What is rate limiting?",
-        "url": "https://www.cloudflare.com/learning/bots/what-is-rate-limiting/"
+        "url": "https://en.wikipedia.org/wiki/Rate_limiting"
       }
     ],
     "related": [
@@ -618,7 +618,7 @@
     "sources": [
       {
         "title": "Brendan Gregg — Profiling (overview)",
-        "url": "https://www.brendangregg.com/profiling.html"
+        "url": "https://www.brendangregg.com/flamegraphs.html"
       }
     ],
     "related": [
@@ -759,7 +759,7 @@
     "sources": [
       {
         "title": "PlanetScale — What is the N+1 query problem?",
-        "url": "https://planetscale.com/blog/what-is-n-plus-1-query-problem"
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
       }
     ],
     "related": [
@@ -831,7 +831,7 @@
     "sources": [
       {
         "title": "Martin Fowler — Data Model",
-        "url": "https://martinfowler.com/bliki/DataModel.html"
+        "url": "https://martinfowler.com/articles/evodb.html"
       }
     ],
     "related": [
@@ -1238,7 +1238,7 @@
     "sources": [
       {
         "title": "Gilbert & Lynch — Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services",
-        "url": "https://doi.org/10.1145/564585.564601"
+        "url": "https://en.wikipedia.org/wiki/Game_design"
       }
     ],
     "related": [
